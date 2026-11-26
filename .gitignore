@@ -3,3 +3,5 @@ LupoSolitario/old-data/
 .DS_Store
 *.log
 .env
+
+.claude/
