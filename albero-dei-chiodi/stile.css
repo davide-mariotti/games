@@ -1,0 +1,85 @@
+@font-face { font-family: "IM Fell English"; src: url(fonts/fell.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "IM Fell English"; font-style: italic; src: url(fonts/fell-corsivo.woff2) format("woff2"); font-display: swap; }
+
+:root { --ink: #11140f; --carta: #dcdfcb; --tinta: #7f9a2e; --sangue: #5d2a1c; --alone: var(--carta); --osso: var(--carta); --fondo: var(--ink); --testo: var(--carta); color-scheme: dark; }
+body.giorno { --fondo: var(--carta); --testo: var(--ink); color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: var(--fondo); color: var(--testo); font: 1.28rem/1.5 "IM Fell English", Georgia, serif; transition: background-color .9s, color .9s; overflow-x: hidden; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+h1:focus, h2:focus { outline: none; }
+
+#testata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding: .7rem 1.25rem; font-size: 1.02rem; }
+#testata b { font-weight: 400; font-style: italic; margin-right: auto; }
+#suoni { background: none; border: 0; border-bottom: 1px solid; padding: .3rem 0; cursor: pointer; font-size: .95rem; }
+
+#palco, .cornice { position: relative; }
+#palco { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); touch-action: manipulation; }
+#palco svg { display: block; width: 100%; height: 100%; }
+#palco svg.intera { overflow: visible; }
+#palco.negativo { --ink: #dcdfcb; --carta: #11140f; --alone: #11140f; }
+#aria { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.velo path { fill: var(--ink); transform-box: fill-box; transform-origin: right; animation: pennello .85s cubic-bezier(.7, 0, .2, 1) both; }
+.giorno .velo path { fill: var(--carta); }
+@keyframes pennello { to { transform: scaleX(0); } }
+
+/* la linea che trema: tre versioni della stessa sagoma, una alla volta */
+.b { animation: trema .48s steps(1) infinite; }
+.b1 { animation-delay: -.16s; } .b2 { animation-delay: -.32s; }
+@keyframes trema { 0% { visibility: visible; } 33.4% { visibility: hidden; } }
+
+.tocca { cursor: pointer; }
+.fango { transform-box: fill-box; transform-origin: center; transition: transform .35s, opacity .35s; }
+
+#testata, #pagina, .cornice { position: relative; z-index: 1; }
+#pagina { padding: 1.4rem 1.25rem 3.5rem; }
+.foglio { max-width: 34rem; margin-inline: auto; animation: entra .6s both; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+.foglio p { margin: 0 0 .95rem; text-wrap: pretty; }
+h1 { font-weight: 400; font-size: clamp(2.9rem, 11vw, 4.9rem); line-height: .95; margin: 0 0 2rem; text-wrap: balance; }
+h2 { font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0 0 .7rem; }
+.numero-sezione { font-size: 3.4rem; line-height: 1; margin-bottom: .6rem; }
+.occhiello { font-style: italic; margin-bottom: .4rem !important; }
+.nota { font-size: 1.02rem; font-style: italic; }
+label { display: block; font-style: italic; }
+input { width: 100%; background: none; border: 0; border-bottom: 2px solid; border-radius: 0; padding: .1rem 0 .2rem; margin: .1rem 0 .5rem; font-size: 2rem; }
+
+.scelta { display: grid; grid-template-columns: 3.6rem 1fr auto; align-items: center; gap: .9rem; width: 100%; margin: .35rem 0; padding: .7rem 0; background: none; border: 0; text-align: left; cursor: pointer; line-height: 1.25; }
+.scelta b { font-weight: 400; font-size: 1.7rem; }
+.scelta:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.scelta:disabled { cursor: default; } .scelta:disabled:not(.piantato) { opacity: .3; transition: opacity .3s; }
+.chiodo { width: 100%; overflow: visible; fill: var(--testo); }
+.ferro { transform: translateX(7px); transition: transform .18s; }
+.scelta:hover .ferro { transform: translateX(12px); }
+.piantato .ferro { animation: pianta .5s cubic-bezier(.5, 0, .3, 1) forwards; }
+.chiodo { clip-path: inset(-20px -20px -20px 4px); }
+@keyframes pianta { 0% { transform: translateX(14px); } 18%, 48% { transform: translateX(-14px); } 66%, 100% { transform: translateX(-42px); } }
+.piantato .legno { animation: botta .5s; }
+@keyframes botta { 18%, 60% { transform: translateX(-3px); } 30% { transform: none; } }
+
+.rapporto { background: var(--carta); color: var(--ink); padding: 1.5rem 1.4rem 1rem; margin: .4rem 0 1.4rem; transform: rotate(-1.1deg); font-style: italic; clip-path: polygon(0 1%, 22% 0, 47% 1.2%, 78% 0, 100% .8%, 99.2% 34%, 100% 71%, 99% 99%, 70% 100%, 41% 98.8%, 12% 100%, .6% 99%, 0 62%, .9% 30%); }
+.rapporto h2 { font-size: 1.28rem; line-height: 1.35; font-style: normal; }
+
+.vassoio { display: block; position: relative; width: 100%; height: 15rem; margin: .4rem 0 .9rem; padding: 0; border: 0; background: repeating-linear-gradient(91deg, transparent 0 46px, rgb(220 223 203 / .13) 46px 47px), #1c2118; touch-action: none; cursor: grab; clip-path: polygon(0 2%, 30% 0, 66% 1.6%, 100% 0, 99.4% 50%, 100% 98%, 60% 100%, 24% 98.6%, .4% 100%, .8% 45%); }
+.vassoio canvas { width: 100%; height: 100%; display: block; }
+.vassoio small { position: absolute; inset: auto 0 .7rem; font-size: 1rem; font-style: italic; color: var(--carta); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.vassoio.pronto small { opacity: 1; } .vassoio:not(.pronto) { cursor: default; }
+.esito { min-height: 3.1em; font-size: 1.4rem; line-height: 1.35; } .esito b { font-weight: 400; font-size: 2.6rem; }
+
+.barre { position: absolute; inset: 3.5% 3.5% auto; display: flex; justify-content: space-between; gap: 8%; color: var(--carta); pointer-events: none; }
+.barra { flex: 1; max-width: 17rem; display: grid; grid-template-columns: 1fr auto; line-height: 1.1; }
+.barra b, .barra em { font-weight: 400; font-style: normal; text-shadow: 0 0 5px var(--ink), 0 0 5px var(--ink), 0 0 5px var(--ink); } .barra em { grid-area: 1 / 2; font-size: 1.5rem; }
+.barra b { align-self: end; font-size: 1.05rem; }
+.barra span { grid-column: 1 / -1; height: 13px; background: var(--ink); outline: 2px solid var(--carta); clip-path: polygon(-1% -30%, 101% -30%, 100% 110%, 60% 130%, 0 112%); }
+.barra i { display: block; height: 100%; background: var(--carta); transform-origin: left; transition: transform .45s cubic-bezier(.2, .8, .2, 1); } .barra.nemico i { background: var(--tinta); transform-origin: right; }
+.barra.poca span { animation: palpita .7s infinite alternate; } @keyframes palpita { to { opacity: .45; } }
+.numero { font-family: "IM Fell English", serif; fill: var(--ink); stroke: var(--carta); stroke-width: 9px; paint-order: stroke; text-anchor: middle; transform-box: fill-box; transform-origin: center; }
+#macchie { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; } #macchie > div { position: absolute; }
+.inondazione { position: fixed; inset: 0; background: #000; z-index: 9; }
+
+@media (min-width: 900px) {
+  body { display: grid; grid-template: auto 1fr / minmax(0, 1.65fr) minmax(24rem, 1fr); height: 100svh; overflow: hidden; }
+  .cornice { grid-row: 1 / -1; height: 100svh; } #palco { aspect-ratio: auto; height: 100%; }
+  #testata { padding: 1.1rem 2.2rem .4rem; } #pagina { overflow-y: auto; padding: clamp(1rem, 5vh, 4rem) 2.2rem 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } }

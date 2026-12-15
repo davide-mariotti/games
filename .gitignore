@@ -5,3 +5,7 @@ LupoSolitario/old-data/
 .env
 
 .claude/
+
+# bozze con la trama: restano solo in locale
+albero-dei-chiodi/bozze/
+albero-dei-chiodi/immagini/
