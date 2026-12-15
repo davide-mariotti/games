@@ -6,15 +6,19 @@ function esitoRound(gap, n) {
   return [Math.max(0, Math.round(tot * 1.1)), dado === 10 ? 0 : Math.max(0, Math.min(8, Math.round((11 - tot) * 0.45)))];
 }
 
-class Scontro {
-  constructor(palco, macchie, eroe, nemico, calmo) {
-    Object.assign(this, { palco, macchie, eroe, nemico, calmo, fretta: 1, gelo: 0, seme: 1 });
+// Chi c'è di fronte: figura, posizione e grandezza sul palco
+const AVVERSARI = { fosso: [FOSSO, 915, 133, 1.25], sverre: [SVERRE, 905, 148, 1.2] };
+
+class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore), buio (la lampada si spegne a metà), spenta (buio da subito)
+  constructor(palco, macchie, eroe, nemico, calmo, opz = {}) {
+    Object.assign(this, { palco, macchie, eroe, nemico, calmo, opz, fretta: 1, gelo: 0, seme: 1 });
+    const [figN, nx, ny, nk] = AVVERSARI[opz.chi]; this.posto = [nx, ny, nk]; palco.classList.toggle('buio', !!opz.spenta);
     this.r = caso(77);
-    palco.innerHTML = `<svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" class="intera" aria-hidden="true"><g id="camera">${disegnaScena('arena')}<g id="pozze"></g><g id="ombraF"></g>
-      <g id="gN" transform="translate(915 133) scale(-1.25 1.25)"><g></g></g><g id="gE" transform="translate(95 148) scale(1.2)"><g></g></g><g id="effetti"></g>${disegnaScena('arenaDavanti')}</g></svg>
+    palco.innerHTML = `<svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" class="intera" aria-hidden="true"><g id="camera">${disegnaScena(opz.zuffa ? 'strada' : 'arena')}<g id="pozze"></g><g id="ombraF"></g>
+      <g id="gN" transform="translate(${nx} ${ny}) scale(${-nk} ${nk})"><g></g></g><g id="gE" transform="translate(95 148) scale(1.2)"><g></g></g><g id="effetti"></g>${opz.zuffa ? '' : disegnaScena('arenaDavanti')}</g></svg>
       <div class="barre"><div class="barra"><b></b><span><i></i></span><em></em></div><div class="barra nemico"><b></b><span><i></i></span><em></em></div></div>`;
     this.svg = palco.querySelector('svg'); this.camera = palco.querySelector('#camera'); this.fx = palco.querySelector('#effetti'); this.pozze = palco.querySelector('#pozze');
-    this.fE = new Figura(HALDEN, palco.querySelector('#gE g')); this.fN = new Figura(FOSSO, palco.querySelector('#gN g'));
+    this.fE = new Figura(opz.zuffa ? HALDEN_DISARMATO : HALDEN, palco.querySelector('#gE g')); this.fN = new Figura(figN, palco.querySelector('#gN g'));
     this.barre = [...palco.querySelectorAll('.barra')]; this.barre[0].querySelector('b').textContent = eroe.nome; this.barre[1].querySelector('b').textContent = nemico.nome;
     this.aggiorna(); this.onTocco = () => { this.fretta = 3.2; }; palco.addEventListener('pointerdown', this.onTocco);
     let prima = performance.now(); this.vivo = true; this.t = 0;
@@ -37,6 +41,7 @@ class Scontro {
     const mio = () => this.attacco(this.fE, this.fN, this.nemico, dN, 1), suo = () => this.attacco(this.fN, this.fE, this.eroe, dE, -1);
     const primo = dN >= dE ? mio : suo, secondo = dN >= dE ? suo : mio;
     await primo(); if (this.nemico.vita > 0 && this.eroe.vita > 0 && (dN >= dE ? dE : dN) > 0) await secondo();
+    if (this.opz.buio && !this.palco.classList.contains('buio') && this.nemico.vita > 0 && this.nemico.vita <= this.nemico.max / 2) { this.palco.classList.add('buio'); suoni.ferro(); this.scossa(8); this.spenta = true; await this.aspetta(500); }
     await this.aspetta(160); return [dN, dE];
   }
   async attacco(a, b, c, danno, verso) {
@@ -53,7 +58,8 @@ class Scontro {
   }
   nodo(d, f, dove = this.fx) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); p.setAttribute('style', `fill:${f};transform-box:fill-box;transform-origin:center`); dove.append(p); return p; }
   scossa(q) { const r = () => `${(Math.random() - 0.5) * q * 2}px,${(Math.random() - 0.5) * q}px`; this.anima(this.svg, [{ translate: r() }, { translate: r() }, { translate: r() }, { translate: r() }, { translate: '0 0' }].map((k) => ({ transform: `translate(${k.translate === '0 0' ? '0,0' : k.translate})` })), 260, { easing: 'linear' }); }
-  pennellata(x, y, verso, danno) { // il gancio lascia una pennellata larga, i denti tre unghiate
+  pennellata(x, y, verso, danno) { // il gancio lascia una pennellata larga, i denti tre unghiate, i pugni una botta
+    if (this.opz.zuffa) { const p = this.nodo(macchia(x, y, 34 + danno * 6, this.r, 11), 'var(--carta)'), an = this.anima(p, [{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(1.1)', opacity: 1, offset: 0.4 }, { transform: 'scale(1)', opacity: 0 }], 340); p.style.stroke = 'var(--ink)'; p.style.strokeWidth = 6; if (an) an.onfinish = () => p.remove(); else p.remove(); return; }
     const l = 125 + danno * 15, w = 10 + danno * 2.4, pezzi = [];
     if (verso > 0) { pezzi.push([taglio(x - l, y - l * 0.75, x + l, y + l * 0.6, w, -60), 'var(--ink)']); let setole = ''; for (let q = 0; q < 4; q++) setole += taglio(x - l * (0.7 - q * 0.1), y - l * 0.6 + q * 13, x + l * (0.8 - q * 0.12), y + l * 0.45 + q * 9, 1.8, -58 + q * 5); pezzi.push([setole, 'var(--carta)']); }
     else pezzi.push([[-1, 0, 1].map((q) => taglio(x + l * 0.75 + q * 34, y - l * 0.7 + q * 14, x - l * 0.75 + q * 34, y + l * 0.65 + q * 14, w * 0.55, 34)).join(''), 'var(--ink)']);
@@ -64,11 +70,12 @@ class Scontro {
     }
   }
   schizza(x, y, verso, danno) {
-    const col = verso > 0 ? 'var(--tinta)' : 'var(--ink)', r = this.r;
+    const col = this.opz.zuffa ? 'var(--carta)' : verso > 0 ? 'var(--tinta)' : 'var(--ink)', r = this.r;
     for (let i = 0; i < 4 + danno; i++) { // gocce in volo
       const s = 2.5 + r() * (3 + danno * 0.8), p = this.nodo(curva([[x - s, y], [x, y - s], [x + s * 1.6, y], [x, y + s]]), col), dx = verso * (40 + r() * 190), su = -40 - r() * 130;
       const an = this.anima(p, [{ transform: 'translate(0,0)' }, { transform: `translate(${dx * 0.6}px,${su}px)`, offset: 0.4, easing: 'ease-in' }, { transform: `translate(${dx}px,${240 - y + 290 + r() * 60}px)` }], 520 + r() * 260, { easing: 'ease-out' }); if (an) an.onfinish = () => p.remove(); else p.remove();
     }
+    if (this.opz.zuffa) return; // fango, niente sangue
     const pozza = this.nodo(macchia(x + verso * (30 + r() * 130), 528 + r() * 46, 7 + danno * 1.7, r, 5), verso > 0 ? 'var(--tinta)' : 'var(--carta)', this.pozze); pozza.style.transform = 'scaleY(.45)'; this.anima(pozza, [{ transform: 'scale(0)' }, { transform: 'scale(0)', offset: 0.5 }, { transform: 'scale(1,.45)' }], 820);
     if (danno >= 4) { // la macchia esce dal disegno e resta sulla pagina
       const q = 40 + danno * 11, d = document.createElement('div'); const largo = innerWidth >= 900; d.style.cssText = `left:${largo ? 60 + r() * 38 : 4 + r() * 92}%;top:${largo ? 40 + r() * 55 : 62 + r() * 34}%;width:${q * 3}px;height:${q * 3}px`;
@@ -81,12 +88,13 @@ class Scontro {
   async finale() {
     const vinto = this.nemico.vita <= 0, cade = vinto ? this.fN : this.fE; this.fretta = 1; if (this.calmo) cade.subito('terra'); else cade.posa('terra', 46, 9);
     await this.aspetta(420); suoni.tonfo(); this.scossa(12); await this.aspetta(620);
+    if (this.opz.zuffa) { if (vinto) this.fE.posa('stanco', 90, 13); return vinto; }
     if (vinto) { // la bestia si scioglie in inchiostro
       const g = this.palco.querySelector('#gN'), [x, y] = [720, 512], p = this.nodo(macchia(x, y, 120, this.r, 14), 'var(--ink)', this.pozze); this.anima(p, [{ transform: 'scale(0,.1)' }, { transform: 'scale(1.5,.34)' }], 1500); if (this.calmo) p.style.transform = 'scale(1.5,.34)';
-      const t0 = performance.now(); await new Promise((ok) => { const f = (t) => { const k = this.calmo ? 1 : Math.min(1, (t - t0) / 1300), e = k * k; g.setAttribute('transform', `translate(915 ${133 + (508 - 133) * e}) scale(${-1.25 - e * 0.25} ${1.25 * (1 - e) + 0.001})`); if (k < 1) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });
+      const t0 = performance.now(); await new Promise((ok) => { const f = (t) => { const k = this.calmo ? 1 : Math.min(1, (t - t0) / 1300), e = k * k; const [nx, ny, nk] = this.posto; g.setAttribute('transform', `translate(${nx} ${ny + (508 - ny) * e}) scale(${-nk - e * 0.25} ${nk * (1 - e) + 0.001})`); if (k < 1) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });
       g.remove(); this.fE.posa('stanco', 90, 13);
     } else { const i = document.createElement('div'); i.className = 'inondazione'; document.body.append(i); this.anima(i, [{ clipPath: 'circle(0% at 25% 30%)' }, { clipPath: 'circle(150% at 25% 30%)' }], 1300, { easing: 'ease-in' }); await this.aspetta(1350); setTimeout(() => i.animate([{ opacity: 1 }, { opacity: 0 }], 900).onfinish = () => i.remove(), 300); }
     return vinto;
   }
-  chiudi() { this.vivo = false; this.palco.removeEventListener('pointerdown', this.onTocco); [...this.macchie.children].forEach((d) => { d.animate([{ opacity: 1 }, { opacity: 0 }], 1600).onfinish = () => d.remove(); }); }
+  chiudi() { this.vivo = false; this.palco.classList.remove('buio'); this.palco.removeEventListener('pointerdown', this.onTocco); [...this.macchie.children].forEach((d) => { d.animate([{ opacity: 1 }, { opacity: 0 }], 1600).onfinish = () => d.remove(); }); }
 }

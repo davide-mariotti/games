@@ -1,0 +1,66 @@
+// Le regole senza schermo: cosa puoi fare e cosa ti succede. Le usa il gioco e le usa il controllo automatico.
+const ZAINO_MAX = 8, RUGGINE_MAX = 10, FIATO = 12;
+
+const nuovaScheda = (nome, attacco, vita, talenti) => ({
+  nome, attacco, vita, max: vita, rami: 15, ruggine: 2, talenti,
+  armi: ['gancio', 'coltello'], zaino: ['razione', 'razione', 'unguento'], cimeli: ['anello'],
+  segni: [], ricordano: {}, viste: [], dove: 'rapporto',
+});
+
+// "fiuto", "!venduto", "#300" (sezione già letta), "ruggine>=4"; più condizioni si uniscono con &
+function vale(s, cond) {
+  return !cond || cond.split('&').every((c) => {
+    if (c[0] === '!') return !vale(s, c.slice(1));
+    if (c[0] === '#') return s.viste.includes(c.slice(1));
+    const m = c.match(/^(ruggine|rami|vita)>=(\d+)$/);
+    return m ? s[m[1]] >= +m[2] : [s.talenti, s.segni, s.armi, s.zaino, s.cimeli, Object.keys(s.ricordano)].some((l) => l.includes(c));
+  });
+}
+
+// Applica gli effetti e restituisce cosa è cambiato, da mostrare sotto al testo: [[cosa, valore], ...]
+function effetti(s, fa) {
+  const avvisi = [], conta = (k, n) => {
+    const prima = s[k], [min, max] = { vita: [1, s.max], rami: [0, Infinity], ruggine: [0, RUGGINE_MAX] }[k]; // fuori dagli scontri non si muore mai
+    s[k] = Math.max(min, Math.min(max, prima + n)); if (s[k] !== prima) avvisi.push([k, s[k] - prima]);
+  };
+  for (const f of [fa || []].flat()) {
+    if (!vale(s, f.se)) continue;
+    for (const k of ['vita', 'rami', 'ruggine']) if (f[k]) conta(k, f[k]);
+    for (const o of f.lascia || []) for (const l of [s.armi, s.zaino, s.cimeli]) if (l.includes(o)) { l.splice(l.indexOf(o), 1); avvisi.push(['lascia', o]); }
+    for (const o of f.prendi || []) {
+      const dove = window.LIBRO.oggetti[o];
+      // ponytail: zaino pieno = l'oggetto resta lì. Nel primo capitolo non succede; quando succederà serve la scelta di cosa posare
+      if (dove === 'zaino' && s.zaino.length >= ZAINO_MAX) avvisi.push(['pieno', o]); else { s[dove].push(o); avvisi.push(['prendi', o]); }
+    }
+    for (const g of f.segni || []) if (!s.segni.includes(g)) s.segni.push(g);
+    for (const p of f.ricorda || []) if (!(p in s.ricordano)) { s.ricordano[p] = true; avvisi.push(['ricorda', p]); }
+    if (f.mangia) {
+      if (s.talenti.includes('lacci')) avvisi.push(['coniglio']);
+      else if (s.zaino.includes('razione')) { s.zaino.splice(s.zaino.indexOf('razione'), 1); avvisi.push(['mangia']); } else conta('vita', -3);
+    }
+  }
+  return avvisi;
+}
+
+const costo = (c) => [c.fa || []].flat().reduce((n, f) => n - Math.min(0, f.rami || 0), 0);
+const visibile = (s, c) => vale(s, c.se);
+const possibile = (s, c) => visibile(s, c) && (!c.talento || s.talenti.includes(c.talento)) && s.rami >= costo(c);
+
+// Si entra in una sezione: prima gli effetti della scelta, poi la pelle conciata, poi quelli della sezione
+function entra(s, id, scelta) {
+  const sez = window.LIBRO.sezioni[id], avvisi = effetti(s, scelta?.fa);
+  delete s.scontro; delete s.tiro; s.dove = id; if (!s.viste.includes(id)) s.viste.push(id);
+  if (s.talenti.includes('conciata') && !sez.scontro && !sez.fine && s.vita < s.max) avvisi.push(...effetti(s, { vita: 1 }));
+  return [...avvisi, ...effetti(s, sez.fa)];
+}
+
+// Attacco in uno scontro, con l'elenco di chi ha contribuito
+function attaccoIn(s, dati) {
+  const voci = [];
+  if (!dati.zuffa && s.talenti.includes('mano')) voci.push(['mano', 2]);
+  for (const b of dati.bonus || []) if (vale(s, b.se)) voci.push([b.nome, b.n]);
+  return [voci.reduce((n, v) => n + v[1], s.attacco), voci];
+}
+const bonusProva = (s, p) => p.bonus.filter((b) => vale(s, b.se)).map((b) => [b.nome, b.n]);
+// In una zuffa si perde il fiato; alla fine un terzo di quello perso diventa Vita
+const dopoZuffa = (s, fiato) => Math.max(1, s.vita - Math.round((FIATO - Math.max(0, fiato)) / 3));

@@ -9,8 +9,8 @@ const HALDEN = {
   terra: 300, centro: 105, seme: 7,
   pezzi: [
     { id: 'bracciaB', su: 'busto', perno: [88, 124], disegno: (r) => sagoma([[78, 116], [98, 116], [112, 150], [108, 172], [94, 172], [82, 150]], r) + segni(tratteggio(88, 126, 98, 158, 4, 9, 3, 1.1, r)) },
-    { id: 'manoB', su: 'bracciaB', perno: [102, 166], disegno: (r) => sagoma([[94, 160], [108, 158], [136, 168], [146, 174], [142, 184], [130, 184], [98, 178]], r)
-      + `<path ${INK} ${BORDO} d="${curva(irregolare([[138, 170, S], [150, 172, S], [196, 170, S], [204, 176, S], [192, 183, S], [150, 184, S], [138, 184, S]], r, 0.8))}"/>` + segni(taglio(152, 175, 196, 175, 1.5) + taglio(141, 171, 141, 183, 1) + taglio(146, 171, 146, 183, 1)) },
+    { id: 'manoB', su: 'bracciaB', perno: [102, 166], disegno: (r) => sagoma([[94, 160], [108, 158], [136, 168], [146, 174], [142, 184], [130, 184], [98, 178]], r),
+      ferro: (r) => `<path ${INK} ${BORDO} d="${curva(irregolare([[138, 170, S], [150, 172, S], [196, 170, S], [204, 176, S], [192, 183, S], [150, 184, S], [138, 184, S]], r, 0.8))}"/>` + segni(taglio(152, 175, 196, 175, 1.5) + taglio(141, 171, 141, 183, 1) + taglio(146, 171, 146, 183, 1)) },
     { id: 'gambaB', su: 'bacino', perno: [84, 222], disegno: (r) => sagoma([[70, 212], [100, 212], [98, 250], [92, 278], [96, 292], [104, 299, S], [62, 300, S], [64, 284], [68, 254]], r) + segni(tratteggio(72, 226, 70, 272, 5, 9, 2, 1.1, r)) },
     { id: 'gambaA', su: 'bacino', perno: [112, 222], disegno: (r) => sagoma([[96, 212], [130, 212], [132, 250], [126, 276], [134, 288], [150, 294], [152, 300, S], [102, 300, S], [102, 282], [98, 250]], r) + segni(tratteggio(106, 228, 104, 270, 6, 10, 3, 1.2, r) + taglio(104, 283, 128, 281, 1.1) + taglio(108, 295, 148, 296, 0.8)) },
     { id: 'busto', su: 'bacino', perno: [100, 218], disegno: (r, i) => sagoma([[90, 100], [72, 108], [58, 132], [54, 170], [56, 200], [46, 234, S], [54, 229, S], [58, 242, S], [66, 230, S], [74, 243, S], [80, 231, S], [92, 240, S], [98, 229, S], [106, 238, S], [112, 230, S], [124, 236, S], [136, 230, S], [142, 194], [144, 162], [138, 128], [124, 108], [112, 98]], r, 1.5)
@@ -35,9 +35,9 @@ const HALDEN = {
       + segni(taglio(136, 99, 133, 119, 1.8) + tratteggio(112, 96, 128, 118, 6, 5, 8, 0.8, r) + tratteggio(140, 103, 141, 117, 3, 3, 6, 0.7, r) + tratteggio(91, 60, 89, 92, 5, 8, 3, 0.9, r) + tratteggio(100, 50, 122, 46, 5, 3, 9, 0.8, r)) + '</g>' },
     { id: 'bracciaA', su: 'busto', perno: [112, 124], disegno: (r) => sagoma([[98, 112], [120, 110], [130, 124], [134, 152], [132, 172], [116, 176], [106, 158], [98, 134]], r) + segni(tratteggio(104, 122, 112, 162, 6, 11, 4, 1.2, r) + taglio(114, 168, 131, 165, 1.2)) },
     { id: 'manoA', su: 'bracciaA', perno: [124, 168], disegno: (r) => sagoma([[114, 162], [132, 160], [158, 158], [170, 156], [177, 163], [174, 173], [160, 176], [124, 180]], r)
-      + `<path ${CARTA} d="${curva(irregolare([[136, 161, S], [158, 160], [170, 158], [174.5, 164], [172, 171], [160, 174], [138, 176, S]], r, 0.6))}"/>` + segni(tratteggio(138, 163, 140, 174, 4, 7, 1, 0.9, r) + taglio(160, 161, 161, 173, 0.8) + taglio(165, 160, 166, 172, 0.8) + taglio(146, 165, 149, 168, 1.1) + taglio(152, 170, 155, 171, 1), INK)
+      + `<path ${CARTA} d="${curva(irregolare([[136, 161, S], [158, 160], [170, 158], [174.5, 164], [172, 171], [160, 174], [138, 176, S]], r, 0.6))}"/>` + segni(tratteggio(138, 163, 140, 174, 4, 7, 1, 0.9, r) + taglio(160, 161, 161, 173, 0.8) + taglio(165, 160, 166, 172, 0.8) + taglio(146, 165, 149, 168, 1.1) + taglio(152, 170, 155, 171, 1), INK),
       // il gancio da macello
-      + `<path ${INK} ${BORDO} d="${curva(irregolare([[160, 150, S], [168, 149, S], [169, 183, S], [161, 184, S]], r, 0.7))}"/>`
+      ferro: (r) => `<path ${INK} ${BORDO} d="${curva(irregolare([[160, 150, S], [168, 149, S], [169, 183, S], [161, 184, S]], r, 0.7))}"/>`
       + `<path ${INK} ${BORDO} d="M167 162L203 158C226 156 235 173 224 187C216 197 201 195 196 182C205 190 215 188 218 180C222 169 214 163 203 164L168 169Z"/>` + segni(taglio(174, 163.5, 208, 160, 0.9) + taglio(222, 167, 223, 183, 1, -3)) },
   ],
   pose: {
@@ -50,6 +50,37 @@ const HALDEN = {
     terra: { bacino: -84, busto: -6, testa: -14, bracciaA: -40, manoA: -20, bracciaB: 30, manoB: 10, gambaA: 8, gambaB: -8, x: -46, y: 58 },
   },
 };
+
+const HALDEN_DISARMATO = { ...HALDEN, disarmato: true };
+
+// Sverre Brack: stesso scheletro di Halden, vent'anni di meno e il doppio dei gomiti
+const SVERRE = {
+  terra: 300, centro: 105, seme: 41,
+  pezzi: [
+    { id: 'bracciaB', su: 'busto', perno: [88, 124], disegno: (r) => sagoma([[80, 115], [96, 115], [109, 148], [117, 154, S], [107, 172], [95, 172], [86, 150]], r) + segni(tratteggio(90, 126, 100, 158, 4, 7, 3, 1, r)) },
+    { id: 'manoB', su: 'bracciaB', perno: [102, 166], disegno: (r) => sagoma([[95, 161], [107, 158], [130, 164], [143, 164], [149, 173], [144, 184], [130, 185], [98, 177]], r) + segni(taglio(135, 169, 136, 181, 1) + taglio(140, 168, 141, 180, 1)) },
+    { id: 'gambaB', su: 'bacino', perno: [86, 222], disegno: (r) => sagoma([[76, 212], [97, 212], [94, 248], [98, 258], [90, 280], [96, 292], [108, 299, S], [64, 300, S], [70, 284], [74, 254]], r) + segni(taglio(72, 276, 94, 274, 1.2)) },
+    { id: 'gambaA', su: 'bacino', perno: [110, 222], disegno: (r) => sagoma([[98, 212], [122, 212], [122, 246], [128, 256], [119, 278], [128, 290], [146, 294], [150, 300, S], [98, 300, S], [100, 282], [102, 250]], r) + segni(tratteggio(106, 226, 106, 262, 5, 8, 3, 1.1, r) + taglio(100, 277, 122, 275, 1.3) + taglio(104, 295, 144, 296, 0.8)) },
+    { id: 'busto', su: 'bacino', perno: [100, 218], disegno: (r) => sagoma([[92, 100], [78, 108], [68, 132], [65, 168], [70, 196], [62, 236, S], [72, 230, S], [80, 239, S], [90, 231, S], [100, 240, S], [112, 232, S], [130, 238, S], [130, 196], [133, 160], [130, 128], [120, 108], [110, 99]], r, 1.4)
+      // gilet di tela, fiasca, cinghia
+      + `<path ${CARTA} d="${curva(irregolare([[112, 116, S], [127, 122, S], [129, 158, S], [126, 190, S], [112, 192, S], [108, 152, S]], r, 1))}"/>` + segni(tratteggio(115, 124, 114, 184, 7, 10, 2, 0.9, r) + [134, 150, 166, 180].map((y) => taglio(119, y, 122, y + 2, 1.5)).join(''), INK)
+      + segni(tratteggio(74, 126, 72, 190, 8, 10, 4, 1.1, r) + taglio(84, 108, 126, 176, 1.6, 3) + taglio(70, 197, 130, 193, 0.9, 3))
+      + `<path ${TINTA} d="${curva(irregolare([[86, 103, S], [116, 100, S], [125, 108], [119, 116], [104, 114], [88, 117]], r, 1.2))}${curva(irregolare([[86, 112, S], [98, 113, S], [92, 148, S], [82, 144, S]], r, 1.4))}"/>` },
+    { id: 'testa', su: 'busto', perno: [106, 104], disegno: (r) => sagoma([[94, 108], [91, 90], [90, 74], [96, 64], [134, 64], [138, 72], [139, 78], [150, 87, S], [140, 91], [141, 97, S], [137, 104], [126, 109], [112, 110]], r, 0.7)
+      + `<path ${CARTA} d="${curva(irregolare([[112, 68, S], [134, 68, S], [136, 78, S], [146.5, 86.5, S], [137, 89, S], [138, 95, S], [133, 102], [121, 103], [113, 94], [110, 80, S]], r, 0.5))}"/>`
+      // occhi grandi, sopracciglia alte, la guancia dove il fratello ha già dato
+      + segni(taglio(121, 70.5, 133, 70, 1.6, -2) + taglio(129, 92, 137.5, 92.5, 1.3, 1) + taglio(139, 85, 144, 86, 0.9) + taglio(114, 74, 113, 92, 0.8), INK) + `<circle ${INK} cx="130" cy="76.5" r="2.1"/>` + segni(taglio(125, 78.5, 134, 79, 0.8, 2), INK)
+      + `<path ${TINTA} d="${curva(irregolare([[114, 83], [123, 81], [126, 89], [117, 93]], r, 0.8))}"/>`
+      // cappello a tesa, capelli che scappano
+      + sagoma([[66, 70, S], [90, 62], [98, 40], [112, 34], [128, 40], [134, 60], [160, 66, S], [136, 70], [94, 72]], r, 1) + segni(taglio(98, 59, 132, 57, 1.8, 2) + tratteggio(102, 42, 104, 54, 3, 10, 2, 1, r) + tratteggio(95, 74, 93, 98, 4, 8, 4, 0.9, r)) },
+    { id: 'bracciaA', su: 'busto', perno: [110, 124], disegno: (r) => sagoma([[98, 112], [117, 110], [125, 126], [129, 150], [140, 160, S], [129, 173], [115, 175], [107, 156], [99, 134]], r) + segni(tratteggio(105, 122, 111, 160, 5, 9, 4, 1.1, r) + taglio(113, 168, 130, 164, 1.1)) },
+    { id: 'manoA', su: 'bracciaA', perno: [124, 168], disegno: (r) => sagoma([[114, 162], [130, 160], [154, 157], [168, 152], [180, 158], [182, 171], [172, 179], [158, 176], [124, 179]], r)
+      + `<path ${CARTA} d="${curva(irregolare([[134, 161, S], [154, 160], [168, 155], [178, 161], [178, 170], [170, 176], [158, 173], [136, 175, S]], r, 0.6))}"/>` + segni(taglio(166, 158, 168, 174, 0.9) + taglio(171, 158, 173, 173, 0.9) + taglio(160, 165, 170, 167, 1.1) + tratteggio(137, 163, 139, 173, 3, 7, 1, 0.8, r), INK) },
+  ],
+};
+// un pugno parte da dietro e arriva dritto; per il resto si muove come Halden
+SVERRE.pose = { ...HALDEN.pose, carica: { ...HALDEN.pose.carica, bracciaA: 46, manoA: -78, busto: -18 }, colpo: { ...HALDEN.pose.colpo, bracciaA: -66, manoA: 14, busto: 24 }, parata: { ...HALDEN.pose.parata, bracciaA: -70, manoA: -70 } };
+HALDEN_DISARMATO.pose = SVERRE.pose;
 
 const FOSSO = {
   terra: 300, centro: 160, seme: 23,
@@ -87,7 +118,7 @@ const FOSSO = {
 function corpoSvg(f, posa) {
   const giro = (id, perno) => (posa ? ` transform="${id === 'bacino' ? `translate(${f.pose[posa].x} ${f.pose[posa].y}) ` : ''}rotate(${f.pose[posa][id] || 0} ${String(perno).replace(',', ' ')})"` : '');
   const nodo = (id) => f.pezzi.filter((p) => p.su === id);
-  const disegna = (p, k) => `<g data-p="${p.id}" data-perno="${p.perno}"${giro(p.id, p.perno)}>${nodo(p.id).filter((c) => dietro(p, c)).map(disegna).join('')}${tremolo(f.seme + k + p.id.length * 13, p.disegno)}${nodo(p.id).filter((c) => !dietro(p, c)).map(disegna).join('')}</g>`;
+  const disegna = (p, k) => `<g data-p="${p.id}" data-perno="${p.perno}"${giro(p.id, p.perno)}>${nodo(p.id).filter((c) => dietro(p, c)).map(disegna).join('')}${tremolo(f.seme + k + p.id.length * 13, (r, i) => p.disegno(r, i) + (p.ferro && !f.disarmato ? p.ferro(r) : ''))}${nodo(p.id).filter((c) => !dietro(p, c)).map(disegna).join('')}</g>`;
   const dietro = (p, c) => f.pezzi.indexOf(c) < f.pezzi.indexOf(p); // chi viene prima nell'elenco sta dietro
   return `<g data-p="bacino" data-perno="${f.centro},225"${giro('bacino', `${f.centro},225`)}>${nodo('bacino').map(disegna).join('')}</g>`;
 }

@@ -14,19 +14,19 @@ function luce(cx, cy, R, r, giri = 5, schiaccia = 0.8) {
     const n = 64 + g * 12, q = R * (1.04 + g * 0.15);
     for (let i = 0; i < n; i++) { if (r() < g * 0.13) continue; const a = (i + r() * 0.8) / n * Math.PI * 2, l = R * (0.1 + r() * 0.07), c = Math.cos(a), s = Math.sin(a) * schiaccia; d += taglio(cx + c * q, cy + s * q, cx + c * (q + l), cy + s * (q + l), 3.4 - g * 0.5, 0); }
   }
-  return pieno(d, CARTA);
+  return `<path class="luce" ${CARTA} d="${d}"/>`;
 }
 const suolo = (y, r, f = INK, onda = 10) => { const p = [[-80, H + 80, S]]; for (let x = -80; x <= W + 80; x += 60) p.push([x, y + (r() - 0.5) * onda]); p.push([W + 80, H + 80, S]); return pieno(curva(p), f); };
 const asse = (x, y, w, h, r) => `<path ${INK} ${BORDO} d="${curva(irregolare([[x, y, S], [x + w, y, S], [x + w, y + h, S], [x, y + h, S]], r, 2.5, 40))}"/>` + segni(w > h ? tratteggio(x + 14, y + h * 0.35, x + w - 70, y + h * 0.65, Math.round(w / 45), 54, 1, 1.1, r) : tratteggio(x + w * 0.35, y + 14, x + w * 0.65, y + h - 70, Math.round(h / 45), 1, 54, 1.1, r));
 const albero = (x, y, alto, spess, r, livelli = 5) => pieno(ramo(x, y, -Math.PI / 2 + (r() - 0.5) * 0.25, alto, spess, r, livelli).join(''));
 const canne = (x1, x2, y, n, r, alt = 90) => { let d = ''; for (let i = 0; i < n; i++) { const x = x1 + (x2 - x1) * r(), h = alt * (0.5 + r() * 0.7), p = (r() - 0.5) * 34; d += taglio(x, y + 14, x + p, y - h, 2.1, (r() - 0.5) * 12); if (r() > 0.62) d += curva([[x + p - 3.5, y - h], [x + p, y - h - 22], [x + p + 3.5, y - h], [x + p, y - h + 5]]); } return d; };
 const figura = (f, posa, x, y, k, specchio = false) => `<g transform="translate(${x} ${y}) scale(${specchio ? -k : k} ${k})">${corpoSvg(f, posa)}</g>`;
-const lanterna = (x, y, r) => segni(`M${x - 1.5} -80L${x + 1.5} -80L${x + 1.5} ${y - 34}L${x - 1.5} ${y - 34}Z`, INK) + sagoma([[x - 13, y - 34, S], [x + 13, y - 34, S], [x + 20, y - 8, S], [x + 16, y + 16, S], [x - 16, y + 16, S], [x - 20, y - 8, S]], r, 1) + `<path ${TINTA} d="${curva([[x - 7, y + 8], [x - 8, y - 6], [x, y - 24], [x + 8, y - 6], [x + 7, y + 8]])}"/>` + segni(taglio(x - 11, y - 24, x - 14, y + 10, 1) + taglio(x + 11, y - 24, x + 14, y + 10, 1));
+const lanterna = (x, y, r) => segni(`M${x - 1.5} -80L${x + 1.5} -80L${x + 1.5} ${y - 34}L${x - 1.5} ${y - 34}Z`, INK) + sagoma([[x - 13, y - 34, S], [x + 13, y - 34, S], [x + 20, y - 8, S], [x + 16, y + 16, S], [x - 16, y + 16, S], [x - 20, y - 8, S]], r, 1) + `<path class="fiamma" ${TINTA} d="${curva([[x - 7, y + 8], [x - 8, y - 6], [x, y - 24], [x + 8, y - 6], [x + 7, y + 8]])}"/>` + segni(taglio(x - 11, y - 24, x - 14, y + 10, 1) + taglio(x + 11, y - 24, x + 14, y + 10, 1));
 const pelle = (x, y, k, r) => `<g transform="translate(${x} ${y}) scale(${k})">` + sagoma([[-6, 0, S], [6, 0, S], [16, 18], [44, 24, S], [34, 44], [30, 80], [46, 116, S], [22, 112], [8, 134], [2, 168, S], [-6, 132], [-24, 112], [-44, 118, S], [-30, 78], [-32, 42], [-46, 22, S], [-16, 18]], r, 2) + segni(tratteggio(-18, 34, -14, 104, 6, 12, 5, 1.2, r) + tratteggio(12, 30, 14, 96, 5, 11, 4, 1, r)) + '</g>';
 const chiodo = (x, y, ang, l, r) => { const c = Math.cos(ang), s = Math.sin(ang), x2 = x + c * l, y2 = y + s * l; return taglio(x, y, x2, y2, 1.9) + taglio(x2 - s * 5.5, y2 + c * 5.5, x2 + s * 5.5, y2 - c * 5.5, 3); };
 const finestra = (x, y, w, h) => pieno(rett(x, y, w, h), CARTA) + pieno(rett(x + w / 2 - 2, y, 4, h) + rett(x, y + h / 2 - 2, w, 4));
 const casa = (x, y, k, r, accesa = true) => `<g transform="translate(${x} ${y}) scale(${k})">` + sagoma([[-60, 0, S], [-58, -46, S], [-74, -42, S], [-8, -104, S], [4, -106, S], [72, -44, S], [57, -48, S], [60, 0, S]], r, 2) + segni(tratteggio(-58, -52, -6, -98, 6, 26, 24, 1.1, r) + tratteggio(8, -92, 50, -54, 4, 8, 12, 1, r)) + (accesa ? `<path ${TINTA} d="${rett(-34, -32, 18, 18)}${rett(16, -34, 18, 18)}"/>` : '') + '</g>';
-const falo = (x, y, k, r) => `<g transform="translate(${x} ${y}) scale(${k})">` + pieno(curva([[-22, 0], [-26, -24], [-14, -44, S], [-10, -32], [0, -78, S], [8, -42], [18, -56, S], [24, -22], [20, 0]]), TINTA) + pieno(curva([[-10, 0], [-11, -14], [-2, -36, S], [6, -18], [11, 0]]), CARTA) + pieno(taglio(-34, 6, 32, -4, 4) + taglio(-30, -5, 34, 7, 4)) + '</g>';
+const falo = (x, y, k, r) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="fiamma" style="animation-delay:-${n1(r() * 2)}s">` + pieno(curva([[-22, 0], [-26, -24], [-14, -44, S], [-10, -32], [0, -78, S], [8, -42], [18, -56, S], [24, -22], [20, 0]]), TINTA) + pieno(curva([[-10, 0], [-11, -14], [-2, -36, S], [6, -18], [11, 0]]), CARTA) + '</g>' + pieno(taglio(-34, 6, 32, -4, 4) + taglio(-30, -5, 34, 7, 4)) + '</g>';
 
 // L'orma: una mano grande più che una zampa.
 function orma(x, y, k, r, rot = 0) {
@@ -62,8 +62,10 @@ const SCENE = {
     + strato(0.6, pavimento(r) + asse(292, 500, 34, 160, r) + asse(806, 500, 34, 160, r) + asse(250, 466, 640, 40, r) + figura(FOSSO, 'terra', 800, 138, 1.06, true) + segni(macchia(620, 486, 13, r, 6) + taglio(618, 486, 622, 560, 5) + taglio(650, 486, 652, 530, 3.5), TINTA))
     + strato(1, pieno(curva([[-80, 660, S], [-80, 470], [0, 452], [84, 478], [100, 660, S]])) + segni(tratteggio(-40, 490, 60, 500, 6, 10, 90, 2, r))),
 
-  arena: (r) => strato(0, bottegaMuri(r)) + strato(0.2, bottegaTravi(r)) + strato(0.35, lanterna(500, 128, r) + asse(700, 420, 190, 22, r))
-    + strato(0.5, pavimento(r)),
+  // la lampada è per terra: la luce viene dal basso
+  arena: (r) => strato(0, fondo() + luce(470, 430, 340, r, 5, 0.86)) + strato(0.2, bottegaTravi(r)) + strato(0.35, `<g transform="rotate(-13 800 450)">${asse(660, 404, 300, 30, r)}${asse(706, 434, 24, 96, r)}</g>`)
+    + strato(0.5, pavimento(r) + `<g transform="translate(474 500) rotate(74)">${sagoma([[-13, -34, S], [13, -34, S], [20, -8, S], [16, 16, S], [-16, 16, S], [-20, -8, S]], r, 1)}<path class="fiamma" ${TINTA} d="${curva([[-7, 8], [-8, -6], [0, -24], [8, -6], [7, 8]])}"/></g>`),
+  cade: (r) => SCENE.arena(r) + strato(0.6, figura(HALDEN, 'carica', 110, 150, 1.2) + figura(FOSSO, 'carica', 900, 135, 1.25, true) + `<path ${TINTA} d="${macchia(700, 548, 22, r, 8)}"/>`) + SCENE.arenaDavanti(r),
   arenaDavanti: (r) => strato(1, pieno(curva([[-80, 660, S], [-80, 500], [-10, 486], [60, 520], [70, 660, S]]) + curva([[930, 660, S], [940, 540], [1000, 520], [1090, 530], [1090, 660, S]])) + segni(tratteggio(-50, 520, 30, 530, 5, 8, 70, 2, r))),
 
   brocca: (r) => strato(0, bottegaMuri(r)) + strato(0.2, bottegaTravi(r)) + strato(0.5, asse(-60, 508, 1120, 50, r) + figura(FOSSO, 'beve', 894, 38, 1.58, true))
@@ -71,12 +73,13 @@ const SCENE = {
 
   stretta: (r) => strato(0, bottegaMuri(r)) + strato(0.2, bottegaTravi(r)) + strato(0.45, figura(HALDEN, 'stanco', 210, 40, 1.5)) + strato(0.6, asse(250, 482, 700, 46, r) + asse(306, 520, 36, 160, r) + asse(850, 520, 36, 160, r) + figura(FOSSO, 'terra', 800, 154, 1.06, true)),
 
-  dito: (r) => strato(0, fondo(CARTA) + segni(tratteggio(20, 30, 20, 610, 34, 960, 8, 2.2, r), INK)) + strato(0.3, pieno(macchia(500, 340, 250, r, 22), TINTA))
+  dito: (r, pulito) => strato(0, fondo(CARTA) + segni(tratteggio(20, 30, 20, 610, 34, 960, 8, 2.2, r), INK)) + strato(0.3, pieno(macchia(500, 340, 250, r, 22), TINTA))
     + strato(0.6, `<g transform="rotate(-14 500 320)">` + sagoma([[176, 300], [196, 262, S], [214, 270, S], [226, 240, S], [246, 250, S], [262, 226, S], [320, 222], [390, 246], [450, 250], [520, 228], [590, 222], [660, 244], [706, 288], [708, 334], [670, 372], [590, 394], [520, 388], [450, 378], [380, 392], [320, 412], [268, 414, S], [250, 396, S], [236, 420, S], [214, 392, S], [196, 402, S], [186, 350]], r, 2.5)
       + pieno(tratteggio(280, 226, 640, 226, 26, -20, -26, 2.2, r) + tratteggio(290, 412, 640, 392, 22, -18, 26, 2.2, r))
       + segni(tratteggio(230, 270, 640, 256, 20, 14, 30, 1.9, r) + tratteggio(240, 372, 630, 356, 16, 20, 18, 1.5, r) + taglio(548, 236, 540, 380, 2.2, 9) + taglio(566, 234, 560, 382, 1.7, 9))
       + sagoma([[676, 262, S], [760, 250], [836, 280], [884, 340], [896, 400, S], [850, 372], [780, 352], [700, 356, S], [712, 310]], r, 1.5) + segni(tratteggio(704, 280, 820, 306, 5, 14, 34, 2, r)) + '</g>')
-    + `<g class="tocca" id="anello-sporco">${anelloSvg(402, 348, 92, r, 20)}<path ${TINTA} class="fango" d="${macchia(372, 330, 60, r, 8)}${macchia(440, 390, 46, r, 8)}${macchia(410, 290, 36, r, 6)}"/></g>`,
+    + (pulito ? segni(tratteggio(330, 300, 360, 420, 6, 60, -8, 2.6, r), INK) : `<g class="tocca">${anelloSvg(402, 348, 92, r, 20)}<path ${TINTA} class="fango" d="${macchia(372, 330, 60, r, 8)}${macchia(440, 390, 46, r, 8)}${macchia(410, 290, 36, r, 6)}"/></g>`),
+  ditoPulito: (r) => SCENE.dito(r, true),
 
   anelli: (r) => strato(0, fondo(CARTA) + segni(tratteggio(20, 30, 20, 610, 34, 960, 8, 2.2, r), INK)) + strato(0.2, pieno(macchia(500, 320, 270, r, 20), TINTA)) + strato(0.45, anelloSvg(352, 318, 144, r, 0)) + strato(0.7, anelloSvg(648, 318, 144, r, 0)),
 

@@ -1,20 +1,20 @@
 @font-face { font-family: "IM Fell English"; src: url(fonts/fell.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "IM Fell English"; font-style: italic; src: url(fonts/fell-corsivo.woff2) format("woff2"); font-display: swap; }
 
-:root { --ink: #11140f; --carta: #dcdfcb; --tinta: #7f9a2e; --sangue: #5d2a1c; --alone: var(--carta); --osso: var(--carta); --fondo: var(--ink); --testo: var(--carta); color-scheme: dark; }
+:root { --ink: #11140f; --carta: #dcdfcb; --tinta: #7f9a2e; --sangue: #5d2a1c; --ruggine: #a9592b; --alone: var(--carta); --osso: var(--carta); --fondo: var(--ink); --testo: var(--carta); color-scheme: dark; }
 body.giorno { --fondo: var(--carta); --testo: var(--ink); color-scheme: light; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--tinta) transparent; }
 body { margin: 0; min-height: 100svh; background: var(--fondo); color: var(--testo); font: 1.28rem/1.5 "IM Fell English", Georgia, serif; transition: background-color .9s, color .9s; overflow-x: hidden; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
 h1:focus, h2:focus { outline: none; }
 
-#testata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.1rem; padding: .7rem 1.25rem; font-size: 1.02rem; }
-#testata b { font-weight: 400; font-style: italic; margin-right: auto; }
-#suoni { background: none; border: 0; border-bottom: 1px solid; padding: .3rem 0; cursor: pointer; font-size: .95rem; }
+#testata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; padding: .7rem 1.25rem; font-size: 1.02rem; }
+#testata b, #testata #apri { font-weight: 400; margin-right: auto; } #testata b { font-style: italic; }
+#testata button { background: none; border: 0; border-bottom: 1px solid; padding: .3rem 0; cursor: pointer; font-size: .95rem; }
 
 #palco, .cornice { position: relative; }
-#palco { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ink); touch-action: manipulation; }
+#palco { aspect-ratio: 16 / 10; overflow: hidden; background: var(--fondo); touch-action: manipulation; }
 #palco svg { display: block; width: 100%; height: 100%; }
 #palco svg.intera { overflow: visible; }
 #palco.negativo { --ink: #dcdfcb; --carta: #11140f; --alone: #11140f; }
@@ -28,8 +28,26 @@ h1:focus, h2:focus { outline: none; }
 .b1 { animation-delay: -.16s; } .b2 { animation-delay: -.32s; }
 @keyframes trema { 0% { visibility: visible; } 33.4% { visibility: hidden; } }
 
+/* disegni vivi: fiamme, occhi, fiato */
+.luce { animation: tremola 2.3s steps(1) infinite; } @keyframes tremola { 0%, 100% { opacity: 1; } 43% { opacity: .95; } 57% { opacity: 1; } 71% { opacity: .92; } }
+.fiamma { transform-box: fill-box; transform-origin: 50% 100%; animation: fiamma .7s steps(1) infinite; } @keyframes fiamma { 0% { transform: none; } 35% { transform: scale(.93, 1.1) skewX(3deg); } 70% { transform: scale(1.05, .92) skewX(-3deg); } 100% { transform: scale(.97, 1.05) skewX(1deg); } }
+.occhio { transform-box: fill-box; transform-origin: center; animation: palpebra 4.7s steps(2) infinite; } @keyframes palpebra { 0%, 91%, 97%, 100% { transform: none; } 94% { transform: scaleY(.06); } }
+.respiro { transform-box: fill-box; transform-origin: 50% 100%; animation: respiro 4.4s steps(6) infinite; } @keyframes respiro { 50% { transform: scale(1.012, 1.022); } }
+.vapore { animation: vapore 3.4s steps(7) infinite; } @keyframes vapore { 0% { transform: translateY(12px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.battito { transform-box: fill-box; transform-origin: center; animation: battito 1.7s steps(2) infinite; } @keyframes battito { 0%, 46%, 100% { transform: none; opacity: .75; } 12% { transform: scale(1.06); opacity: 1; } 26% { transform: scale(1.01); opacity: .85; } 34% { transform: scale(1.04); opacity: 1; } }
+.goccia { animation: goccia 2.2s steps(6) infinite; } @keyframes goccia { 0% { transform: none; opacity: 0; } 25% { opacity: 1; } 80%, 100% { transform: translateY(90px); opacity: 0; } }
+/* a lampada spenta restano i contorni */
+#palco .luce, #palco .fiamma { transition: opacity .5s; }
+.buio .luce { opacity: .07; animation: none; } .buio .fiamma { opacity: 0; }
+
+/* gesti: --g va da 0 a 1 mentre il giocatore tocca */
 .tocca { cursor: pointer; }
-.fango { transform-box: fill-box; transform-origin: center; transition: transform .35s, opacity .35s; }
+.fango, .avanza, .sangue, .anello-stretto { transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .35s; }
+.fango { transform: scale(calc(1 - var(--g, 0))); }
+.sangue { transform: scale(var(--g, 0)); transform-origin: 50% 12%; }
+.anello-stretto { transform: translateX(calc(var(--g, 0) * 16px)) rotate(calc(var(--g, 0) * 7deg)); }
+.avanza { transform-origin: 50% 100%; transform: scale(calc(1 + var(--g, 0) * .34)); }
+.passo { opacity: clamp(0, calc((var(--g, 0) * 4 - var(--i) + .01) * 100), 1); transition: opacity .3s; }
 
 #testata, #pagina, .cornice { position: relative; z-index: 1; }
 #pagina { padding: 1.4rem 1.25rem 3.5rem; }
@@ -41,11 +59,15 @@ h2 { font-weight: 400; font-size: 2rem; line-height: 1.1; margin: 0 0 .7rem; }
 .numero-sezione { font-size: 3.4rem; line-height: 1; margin-bottom: .6rem; }
 .occhiello { font-style: italic; margin-bottom: .4rem !important; }
 .nota { font-size: 1.02rem; font-style: italic; }
+.avvisi { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 1.08rem; } .avvisi li { display: flex; align-items: center; gap: .55rem; animation: entra .5s .35s both; }
+.avvisi li::before { content: ""; width: .55rem; height: .55rem; background: var(--tinta); clip-path: polygon(10% 30%, 60% 0, 100% 45%, 70% 100%, 15% 85%); } .avvisi .male::before { background: var(--ruggine); }
 label { display: block; font-style: italic; }
 input { width: 100%; background: none; border: 0; border-bottom: 2px solid; border-radius: 0; padding: .1rem 0 .2rem; margin: .1rem 0 .5rem; font-size: 2rem; }
 
 .scelta { display: grid; grid-template-columns: 3.6rem 1fr auto; align-items: center; gap: .9rem; width: 100%; margin: .35rem 0; padding: .7rem 0; background: none; border: 0; text-align: left; cursor: pointer; line-height: 1.25; }
 .scelta b { font-weight: 400; font-size: 1.7rem; }
+.scelta small { display: block; font-size: 1rem; font-style: italic; opacity: .8; }
+.scelta.bestia .ferro { fill: var(--ruggine); }
 .scelta:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .scelta:disabled { cursor: default; } .scelta:disabled:not(.piantato) { opacity: .3; transition: opacity .3s; }
 .chiodo { width: 100%; overflow: visible; fill: var(--testo); }
@@ -77,9 +99,30 @@ input { width: 100%; background: none; border: 0; border-bottom: 2px solid; bord
 #macchie { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; } #macchie > div { position: absolute; }
 .inondazione { position: fixed; inset: 0; background: #000; z-index: 9; }
 
+/* talenti */
+.talenti { display: grid; gap: .1rem; margin: 0 0 1rem; }
+.talento { display: grid; grid-template-columns: 2.9rem 1fr; gap: .9rem; align-items: center; width: 100%; padding: .55rem .4rem; background: none; border: 0; text-align: left; cursor: pointer; line-height: 1.25; opacity: .72; transition: opacity .2s; }
+.talento small { display: block; font-size: 1rem; font-style: italic; } .talento:hover { opacity: 1; }
+.talento[aria-pressed="true"] { opacity: 1; background: var(--testo); color: var(--fondo); } .talento[aria-pressed="true"] .icona { fill: var(--fondo); }
+.talento:disabled { opacity: .3; cursor: default; }
+.icona { width: 100%; display: block; fill: currentColor; overflow: visible; } .icona .t { fill: var(--tinta); }
+
+/* scheda */
+#scheda { width: min(34rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 1.4rem 1.5rem 3rem; border: 0; background: var(--carta); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+#scheda[open] { animation: scheda .4s cubic-bezier(.2, .8, .2, 1); } @keyframes scheda { from { transform: translateX(60%) rotate(2deg); opacity: 0; } }
+#scheda::backdrop { background: rgb(17 20 15 / .72); }
+#scheda h2 { font-size: 2.7rem; margin: 0; overflow-wrap: anywhere; } #scheda h3 { font-weight: 400; font-style: italic; font-size: 1.15rem; margin: 1.5rem 0 .3rem; border-bottom: 1px solid; }
+.capo { display: grid; grid-template-columns: 9rem 1fr; gap: 1.1rem; align-items: end; } .ritratto { width: 100%; background: var(--ink); display: block; }
+.mangiata { color: var(--ruggine); display: inline-block; transform: rotate(-4deg) translateY(.06em); clip-path: polygon(0 0, 62% 0, 48% 38%, 100% 30%, 100% 100%, 40% 100%, 55% 70%, 0 62%); }
+.numeri { display: grid; gap: .1rem; margin: 0; } .numeri b { font-weight: 400; font-size: 1.5rem; }
+.chiodini { display: flex; gap: .15rem; margin: .5rem 0 .2rem; } .chiodini svg { width: 1.3rem; fill: var(--ink); } .chiodini .arrugginito { fill: var(--ruggine); }
+.voce { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: .8rem; align-items: center; padding: .4rem 0; line-height: 1.2; } .voce small { display: block; font-style: italic; font-size: .98rem; }
+#scheda button { background: none; border: 0; border-bottom: 1px solid; padding: .35rem 0; cursor: pointer; font-size: 1.05rem; } #scheda button:disabled { opacity: .45; border: 0; cursor: default; }
+.cima { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .8rem; }
+
 @media (min-width: 900px) {
   body { display: grid; grid-template: auto 1fr / minmax(0, 1.65fr) minmax(24rem, 1fr); height: 100svh; overflow: hidden; }
   .cornice { grid-row: 1 / -1; height: 100svh; } #palco { aspect-ratio: auto; height: 100%; }
   #testata { padding: 1.1rem 2.2rem .4rem; } #pagina { overflow-y: auto; padding: clamp(1rem, 5vh, 4rem) 2.2rem 3rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } .vapore, .goccia { opacity: 1; } }
