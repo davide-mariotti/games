@@ -1,21 +1,23 @@
 // Lo scontro: due figure con le molle, un dado per round, la pagina che si macchia.
 
 // gap = tuo Attacco - Attacco del nemico; n = cifra del dado (lo 0 vale 10). Restituisce [Vita persa dal nemico, Vita persa da te].
-function esitoRound(gap, n) {
+const MODI = { picchia: [1, 1], rischia: [1.5, 1.7], coperto: [0.45, 0.5] }; // quanto fai e quanto prendi
+function esitoRound(gap, n, modo = 'picchia') {
+  const [fai, prendi] = MODI[modo];
   const dado = n === 0 ? 10 : n, tot = dado + Math.max(-12, Math.min(12, gap)) / 2;
-  return [Math.max(0, Math.round(tot * 1.1)), dado === 10 ? 0 : Math.max(0, Math.min(8, Math.round((11 - tot) * 0.45)))];
+  return [Math.max(0, Math.round(tot * 1.1 * fai)), dado === 10 ? 0 : Math.round(Math.max(0, Math.min(8, Math.round((11 - tot) * 0.45))) * prendi)];
 }
 
 // Chi c'è di fronte: figura, posizione e grandezza sul palco
 const AVVERSARI = { fosso: [FOSSO, 915, 133, 1.25], sverre: [SVERRE, 905, 148, 1.2] };
 
-class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore), buio (la lampada si spegne a metà), spenta (buio da subito)
+class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore), buio (la lampada si spegne a metà), spenta (buio da subito), dove (la scena di sfondo)
   constructor(palco, macchie, eroe, nemico, calmo, opz = {}) {
     Object.assign(this, { palco, macchie, eroe, nemico, calmo, opz, fretta: 1, gelo: 0, seme: 1 });
     const [figN, nx, ny, nk] = AVVERSARI[opz.chi]; this.posto = [nx, ny, nk]; palco.classList.toggle('buio', !!opz.spenta);
     this.r = caso(77);
-    palco.innerHTML = `<svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" class="intera" aria-hidden="true"><g id="camera">${disegnaScena(opz.zuffa ? 'strada' : 'arena')}<g id="pozze"></g><g id="ombraF"></g>
-      <g id="gN" transform="translate(${nx} ${ny}) scale(${-nk} ${nk})"><g></g></g><g id="gE" transform="translate(95 148) scale(1.2)"><g></g></g><g id="effetti"></g>${opz.zuffa ? '' : disegnaScena('arenaDavanti')}</g></svg>
+    palco.innerHTML = `<svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid meet" class="intera" aria-hidden="true"><g id="camera">${disegnaScena(opz.dove || (opz.zuffa ? 'strada' : 'arena'))}<g id="pozze"></g><g id="ombraF"></g>
+      <g id="gN" transform="translate(${nx} ${ny}) scale(${-nk} ${nk})"><g></g></g><g id="gE" transform="translate(95 148) scale(1.2)"><g></g></g><g id="effetti"></g>${opz.zuffa || opz.dove ? '' : disegnaScena('arenaDavanti')}</g></svg>
       <div class="barre"><div class="barra"><b></b><span><i></i></span><em></em></div><div class="barra nemico"><b></b><span><i></i></span><em></em></div></div>`;
     this.svg = palco.querySelector('svg'); this.camera = palco.querySelector('#camera'); this.fx = palco.querySelector('#effetti'); this.pozze = palco.querySelector('#pozze');
     this.fE = new Figura(opz.zuffa ? HALDEN_DISARMATO : HALDEN, palco.querySelector('#gE g')); this.fN = new Figura(figN, palco.querySelector('#gN g'));
@@ -36,8 +38,8 @@ class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore),
   riposo(fig, c) { if (c.vita > 0) { const p = c.vita <= c.max / 3 ? 'stanco' : 'fermo'; if (this.calmo) fig.subito(p); else fig.posa(p, 110, 14); } }
   anima(el, fotogrammi, ms, altro = {}) { return this.calmo ? null : el.animate(fotogrammi, { duration: ms / Math.min(this.fretta, 2), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards', ...altro }); }
 
-  async round(n) {
-    this.fretta = 1; const [dN, dE] = esitoRound(this.eroe.attacco - this.nemico.attacco, n);
+  async round(n, modo) {
+    this.fretta = 1; const [dN, dE] = esitoRound(this.eroe.attacco - this.nemico.attacco, n, modo);
     const mio = () => this.attacco(this.fE, this.fN, this.nemico, dN, 1), suo = () => this.attacco(this.fN, this.fE, this.eroe, dE, -1);
     const primo = dN >= dE ? mio : suo, secondo = dN >= dE ? suo : mio;
     await primo(); if (this.nemico.vita > 0 && this.eroe.vita > 0 && (dN >= dE ? dE : dN) > 0) await secondo();

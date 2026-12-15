@@ -7,13 +7,13 @@ const nuovaScheda = (nome, attacco, vita, talenti) => ({
   segni: [], ricordano: {}, viste: [], dove: 'rapporto',
 });
 
-// "fiuto", "!venduto", "#300" (sezione già letta), "ruggine>=4"; più condizioni si uniscono con &
+// "fiuto", "!venduto", "#300" (sezione già letta), "ruggine>=4", "visita*>=3" (quanti segni cominciano così); più condizioni si uniscono con &
 function vale(s, cond) {
   return !cond || cond.split('&').every((c) => {
     if (c[0] === '!') return !vale(s, c.slice(1));
     if (c[0] === '#') return s.viste.includes(c.slice(1));
-    const m = c.match(/^(ruggine|rami|vita)>=(\d+)$/);
-    return m ? s[m[1]] >= +m[2] : [s.talenti, s.segni, s.armi, s.zaino, s.cimeli, Object.keys(s.ricordano)].some((l) => l.includes(c));
+    const m = c.match(/^([\w-]+)(\*?)>=(\d+)$/);
+    return m ? (m[2] ? s.segni.filter((g) => g.startsWith(m[1])).length : s[m[1]]) >= +m[3] : [s.talenti, s.segni, s.armi, s.zaino, s.cimeli, Object.keys(s.ricordano)].some((l) => l.includes(c));
   });
 }
 
@@ -29,11 +29,11 @@ function effetti(s, fa) {
     for (const o of f.lascia || []) for (const l of [s.armi, s.zaino, s.cimeli]) if (l.includes(o)) { l.splice(l.indexOf(o), 1); avvisi.push(['lascia', o]); }
     for (const o of f.prendi || []) {
       const dove = window.LIBRO.oggetti[o];
-      // ponytail: zaino pieno = l'oggetto resta lì. Nel primo capitolo non succede; quando succederà serve la scelta di cosa posare
-      if (dove === 'zaino' && s.zaino.length >= ZAINO_MAX) avvisi.push(['pieno', o]); else { s[dove].push(o); avvisi.push(['prendi', o]); }
+      if (dove === 'zaino' && s.zaino.length >= ZAINO_MAX) { (s.terra ??= []).push(o); avvisi.push(['pieno', o]); } else { s[dove].push(o); avvisi.push(['prendi', o]); }
     }
-    for (const g of f.segni || []) if (!s.segni.includes(g)) s.segni.push(g);
+    for (const g of f.segni || []) if (!s.segni.includes(g)) { s.segni.push(g); avvisi.push(['segno', g]); }
     for (const p of f.ricorda || []) if (!(p in s.ricordano)) { s.ricordano[p] = true; avvisi.push(['ricorda', p]); }
+    for (const p of f.dimentica || []) if (p in s.ricordano) { delete s.ricordano[p]; avvisi.push(['dimentica', p]); }
     if (f.mangia) {
       if (s.talenti.includes('lacci')) avvisi.push(['coniglio']);
       else if (s.zaino.includes('razione')) { s.zaino.splice(s.zaino.indexOf('razione'), 1); avvisi.push(['mangia']); } else conta('vita', -3);
@@ -43,21 +43,24 @@ function effetti(s, fa) {
 }
 
 const costo = (c) => [c.fa || []].flat().reduce((n, f) => n - Math.min(0, f.rami || 0), 0);
+const accesi = (s) => 5 - s.segni.filter((g) => g.startsWith('spento')).length; // quanti dei cinque fuochi
 const visibile = (s, c) => vale(s, c.se);
 const possibile = (s, c) => visibile(s, c) && (!c.talento || s.talenti.includes(c.talento)) && s.rami >= costo(c);
 
-// Si entra in una sezione: prima gli effetti della scelta, poi la pelle conciata, poi quelli della sezione
+// Si entra in una sezione: prima gli effetti della scelta, poi la pelle conciata, poi quelli della sezione. A Ruggine dieci non si torna più
 function entra(s, id, scelta) {
   const sez = window.LIBRO.sezioni[id], avvisi = effetti(s, scelta?.fa);
-  delete s.scontro; delete s.tiro; s.dove = id; if (!s.viste.includes(id)) s.viste.push(id);
+  delete s.scontro; delete s.tiro; delete s.terra; s.dove = id; if (!s.viste.includes(id)) s.viste.push(id);
   if (s.talenti.includes('conciata') && !sez.scontro && !sez.fine && s.vita < s.max) avvisi.push(...effetti(s, { vita: 1 }));
-  return [...avvisi, ...effetti(s, sez.fa)];
+  avvisi.push(...effetti(s, sez.fa));
+  return s.ruggine >= RUGGINE_MAX && !sez.fine ? [...avvisi, ...entra(s, window.LIBRO.perso)] : avvisi;
 }
 
 // Attacco in uno scontro, con l'elenco di chi ha contribuito
 function attaccoIn(s, dati) {
   const voci = [];
   if (!dati.zuffa && s.talenti.includes('mano')) voci.push(['mano', 2]);
+  if (!dati.zuffa && s.segni.includes('affilato')) voci.push(['affilato', 1]);
   for (const b of dati.bonus || []) if (vale(s, b.se)) voci.push([b.nome, b.n]);
   return [voci.reduce((n, v) => n + v[1], s.attacco), voci];
 }

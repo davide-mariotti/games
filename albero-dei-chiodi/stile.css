@@ -9,9 +9,9 @@ button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
 h1:focus, h2:focus { outline: none; }
 
-#testata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; padding: .7rem 1.25rem; font-size: 1.02rem; }
+#testata { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55em; padding: .7rem 1.25rem; font-size: clamp(.8rem, 3.6vw, 1rem); }
 #testata b, #testata #apri { font-weight: 400; margin-right: auto; } #testata b { font-style: italic; }
-#testata button { background: none; border: 0; border-bottom: 1px solid; padding: .3rem 0; cursor: pointer; font-size: .95rem; }
+#testata button { background: none; border: 0; border-bottom: 1px solid; padding: .3rem 0; cursor: pointer; font-size: 1em; } #testata #suoni { padding: .3rem .3em; }
 
 #palco, .cornice { position: relative; }
 #palco { aspect-ratio: 16 / 10; overflow: hidden; background: var(--fondo); touch-action: manipulation; }
@@ -19,7 +19,7 @@ h1:focus, h2:focus { outline: none; }
 #palco svg.intera { overflow: visible; }
 #palco.negativo { --ink: #dcdfcb; --carta: #11140f; --alone: #11140f; }
 #aria { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.velo path { fill: var(--ink); transform-box: fill-box; transform-origin: right; animation: pennello .85s cubic-bezier(.7, 0, .2, 1) both; }
+.velo { pointer-events: none; } .velo path { fill: var(--ink); transform-box: fill-box; transform-origin: right; animation: pennello .85s cubic-bezier(.7, 0, .2, 1) both; }
 .giorno .velo path { fill: var(--carta); }
 @keyframes pennello { to { transform: scaleX(0); } }
 
@@ -47,6 +47,7 @@ h1:focus, h2:focus { outline: none; }
 .sangue { transform: scale(var(--g, 0)); transform-origin: 50% 12%; }
 .anello-stretto { transform: translateX(calc(var(--g, 0) * 16px)) rotate(calc(var(--g, 0) * 7deg)); }
 .avanza { transform-origin: 50% 100%; transform: scale(calc(1 + var(--g, 0) * .34)); }
+.sale { transition: transform .45s cubic-bezier(.2, .8, .2, 1); transform: translateY(calc((1 - var(--g, 0)) * 120px)); } .cresce { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .4s; transform: scale(var(--g, 0)); } .scende { transition: transform .25s; transform: translateY(calc(var(--g, 0) * 46px)); } .svanisce { transition: opacity .5s; opacity: calc(1 - var(--g, 0)); } .appare { transition: opacity .5s; opacity: var(--g, 0); }
 .passo { opacity: clamp(0, calc((var(--g, 0) * 4 - var(--i) + .01) * 100), 1); transition: opacity .3s; }
 
 #testata, #pagina, .cornice { position: relative; z-index: 1; }
@@ -99,6 +100,25 @@ input { width: 100%; background: none; border: 0; border-bottom: 2px solid; bord
 #macchie { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; } #macchie > div { position: absolute; }
 .inondazione { position: fixed; inset: 0; background: #000; z-index: 9; }
 
+/* il disegno si tocca: cerchi, ricerche, giri, prese, colpi a tempo */
+.qui { cursor: pointer; } .qui circle { pointer-events: all; } .qui path { fill: var(--tinta); transform-box: fill-box; transform-origin: center; animation: cerchio 2.4s steps(8) infinite; }
+@keyframes cerchio { 0%, 100% { transform: none; opacity: .55; } 50% { transform: scale(1.07) rotate(9deg); opacity: 1; } }
+.qui:hover path, .qui.scelto path { transform: scale(1.1); opacity: 1; animation: none; }
+.qui.trovato { pointer-events: none; } .qui.trovato path { animation: none; opacity: 1; } .qui.vuoto { pointer-events: none; opacity: .4; }
+.trovato p { margin-bottom: .6rem; } div.trovato { animation: entra .5s both; } .trovato .avvisi { margin-top: -.2rem; }
+.guarda { background: none; border: 0; border-bottom: 1px solid; padding: .3rem 0; margin-top: .6rem; font-size: 1.05rem; font-style: italic; cursor: pointer; }
+#palco.gira { cursor: grab; touch-action: none; }
+.ruota { transform-box: fill-box; transform-origin: center; transform: rotate(var(--giro, 0deg)); } .giraS, .giraA { transform-box: fill-box; transform-origin: center; animation: ruota 2.6s steps(14) infinite; } .giraA { animation-direction: reverse; } @keyframes ruota { to { transform: rotate(360deg); } }
+.tenere, .tempo { display: block; position: relative; width: 100%; height: 5.4rem; margin: .6rem 0 1rem; border: 0; padding: 0; background: #1c2118; color: #dcdfcb; cursor: pointer; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; clip-path: polygon(0 4%, 30% 0, 66% 3%, 100% 0, 99.4% 50%, 100% 97%, 60% 100%, 24% 97%, .4% 100%, .8% 45%); }
+.tenere span, .tempo span { position: relative; font-style: italic; pointer-events: none; } .tenere i { position: absolute; inset: 0; background: var(--tinta); transform: scaleX(0); transform-origin: left; }
+.tempo i { position: absolute; inset: 0 36%; background: var(--tinta); opacity: .55; } .tempo em { position: absolute; top: 0; bottom: 0; width: 7px; margin-left: -3px; background: #dcdfcb; left: 4%; } .tempo span { display: block; padding-top: 3rem; font-size: 1.02rem; }
+.voci p { font-style: italic; animation: entra .7s both; }
+.strattoni svg { animation: strattoni .3s steps(2) infinite; } @keyframes strattoni { 0% { transform: translate(calc(var(--g, 0) * 9px), 0); } 50% { transform: translate(calc(var(--g, 0) * -10px), calc(var(--g, 0) * 5px)); } }
+.modi { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .2rem 0 .5rem; } .modi label { font-style: normal; cursor: pointer; } .modi input { position: absolute; opacity: 0; width: 0; height: 0; }
+.modi span { display: block; height: 100%; padding: .45rem .5rem .5rem; border-bottom: 2px solid; line-height: 1.15; opacity: .62; } .modi small { display: block; font-size: .92rem; font-style: italic; } .modi input:checked + span { opacity: 1; background: var(--testo); color: var(--fondo); } .modi input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.fuochi { display: inline-flex; gap: .18rem; align-self: center; } .fuochi svg { width: .78rem; fill: var(--tinta); } .fuochi .spento { fill: none; stroke: currentColor; stroke-width: 2; opacity: .5; overflow: visible; }
+.taccuino { margin: .3rem 0 0; padding-left: 1.1rem; } .taccuino li { margin-bottom: .35rem; line-height: 1.3; font-size: 1.1rem; } .azioni { display: grid; justify-items: end; }
+
 /* talenti */
 .talenti { display: grid; gap: .1rem; margin: 0 0 1rem; }
 .talento { display: grid; grid-template-columns: 2.9rem 1fr; gap: .9rem; align-items: center; width: 100%; padding: .55rem .4rem; background: none; border: 0; text-align: left; cursor: pointer; line-height: 1.25; opacity: .72; transition: opacity .2s; }
@@ -126,3 +146,4 @@ input { width: 100%; background: none; border: 0; border-bottom: 2px solid; bord
   #testata { padding: 1.1rem 2.2rem .4rem; } #pagina { overflow-y: auto; padding: clamp(1rem, 5vh, 4rem) 2.2rem 3rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } .vapore, .goccia { opacity: 1; } }
+.mantice { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .35s steps(4); transform: scaleY(calc(1 - var(--g, 0) * .35)); } .ruotaferma { transform-box: fill-box; transform-origin: center; transition: transform .5s steps(5); transform: rotate(calc(var(--g, 0) * 28deg)); }

@@ -36,5 +36,7 @@ const suoni = {
   ferro() { this.nota(2100, 0.35, 0.05, 'square', 1900); this.nota(3170, 0.28, 0.03, 'sine'); this.colpo(4000, 0.05, 0.2, 'highpass'); },
   tonfo() { this.nota(82, 0.6, 0.35, 'sine', 38); this.colpo(200, 0.4, 0.5); },
   pagina() { this.colpo(2400, 0.22, 0.07, 'bandpass', 0.7); },
+  soffio() { this.colpo(700, 0.5, 0.16, 'bandpass', 0.6); },
+  canto() { [294, 349, 330, 294, 262, 294, 220, 247].forEach((f, i) => setTimeout(() => { this.nota(f, 0.9, 0.05, 'sine'); this.nota(f * 2.01, 0.6, 0.012, 'triangle'); }, i * 430)); },
   acqua() { this.nota(340, 0.16, 0.09, 'sine', 760); this.colpo(900, 0.2, 0.08, 'bandpass', 2); },
 };
