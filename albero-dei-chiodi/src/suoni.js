@@ -38,5 +38,7 @@ const suoni = {
   pagina() { this.colpo(2400, 0.22, 0.07, 'bandpass', 0.7); },
   soffio() { this.colpo(700, 0.5, 0.16, 'bandpass', 0.6); },
   canto() { [294, 349, 330, 294, 262, 294, 220, 247].forEach((f, i) => setTimeout(() => { this.nota(f, 0.9, 0.05, 'sine'); this.nota(f * 2.01, 0.6, 0.012, 'triangle'); }, i * 430)); },
+  passo() { this.colpo(420, 0.12, 0.3); this.colpo(1500, 0.06, 0.06, 'bandpass', 2); },
+  battito() { this.nota(62, 0.22, 0.4, 'sine', 40); setTimeout(() => this.nota(56, 0.3, 0.3, 'sine', 34), 190); },
   acqua() { this.nota(340, 0.16, 0.09, 'sine', 760); this.colpo(900, 0.2, 0.08, 'bandpass', 2); },
 };

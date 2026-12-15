@@ -146,4 +146,5 @@ input { width: 100%; background: none; border: 0; border-bottom: 2px solid; bord
   #testata { padding: 1.1rem 2.2rem .4rem; } #pagina { overflow-y: auto; padding: clamp(1rem, 5vh, 4rem) 2.2rem 3rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } .vapore, .goccia { opacity: 1; } }
+.dondola { transform-box: fill-box; transform-origin: 50% 0; transition: transform .7s cubic-bezier(.3, 3.2, .5, .7); transform: rotate(calc(var(--g, 0) * 26deg)); } .piega { transform-box: fill-box; transform-origin: 50% 0; transition: transform .4s steps(4); transform: scaleY(calc(1 - var(--g, 0) * .72)); }
 .mantice { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .35s steps(4); transform: scaleY(calc(1 - var(--g, 0) * .35)); } .ruotaferma { transform-box: fill-box; transform-origin: center; transition: transform .5s steps(5); transform: rotate(calc(var(--g, 0) * 28deg)); }

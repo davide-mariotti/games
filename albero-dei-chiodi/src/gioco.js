@@ -70,7 +70,7 @@ function scena(nome, notte = true) {
   palco.dataset.scena = nome;
   const r = caso(nome.length * 7 + 3); let velo = '';
   for (let i = 0; i < 13; i++) { const y = -30 + i * 52, p = [[-60, y, S], [1060, y + (r() - 0.5) * 26, S], [1090, y + 34, S], [1060, y + 66 + r() * 18, S], [-60, y + 64, S]]; velo += `<path style="animation-delay:${(r() * 0.42).toFixed(2)}s" d="${curva(irregolare(p, r, 12, 46))}"/>`; }
-  palco.classList.remove('buio'); palco.style.removeProperty('--g');
+  palco.classList.remove('buio'); palco.style.removeProperty('--g'); palco.style.removeProperty('--giro');
   // su uno schermo alto si usa anche il margine di 80 che ogni scena disegna sopra e sotto, così ai lati si taglia poco
   const q = palco.getBoundingClientRect(), a = q.width / q.height || 1.6, vw = a < 1.6 ? Math.min(1000, 785 * a) : 1000, vh = a < 1.6 ? vw / a : 625;
   palco.innerHTML = `<svg viewBox="${n1(500 - vw / 2)} ${n1(312.5 - vh / 2)} ${n1(vw)} ${n1(vh)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${disegnaScena(nome)}<g class="velo">${calmo ? '' : velo}</g></svg>`;
@@ -150,7 +150,7 @@ const elenca = (tutti) => { const avvisi = tutti.filter(([k, v]) => k !== 'segno
 
 function mostra(avvisi = []) { // disegna il punto in cui si è: si usa sia andando avanti sia riprendendo una partita
   const id = stato.dove;
-  for (const x of palco.querySelectorAll('.qui')) x.remove(); palco.onclick = null;
+  for (const x of palco.querySelectorAll('.qui')) x.remove(); palco.onclick = palco.onpointerdown = palco.onpointermove = null; palco.classList.remove('gira');
   if (/^rapporto/.test(id)) {
     const n = capitoloDi(id), c = LIBRO.capitoli[n], t = T.capitoli[n]; scena(c.scena, !c.giorno);
     foglio(`<p class="occhiello">${esc(t.titolo)}</p>${rapporto(t)}${bottone(n > 1 ? UI.continua : UI.aLeggere, c.inizio)}`); ascolta(() => vaiA(c.inizio)); return;

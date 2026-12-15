@@ -23,6 +23,7 @@ const ICONE = {
   azzurro: () => [curva([[15, 4, S], [20, 8], [28, 8], [33, 4, S], [45, 12], [41, 20, S], [34, 16], [32, 22], [42, 44, S], [6, 44, S], [16, 22], [14, 16], [7, 20, S], [3, 12]]), taglio(17, 22, 31, 22, 1.8) + taglio(16, 28, 12, 41, 1.6) + taglio(24, 27, 24, 41, 1.4) + taglio(32, 28, 36, 41, 1.6)],
   chiodo: () => [curva([[12, 3, S], [36, 3, S], [38, 10], [30, 13, S], [28, 34], [24, 47, S], [20, 34], [18, 13, S], [10, 10]]), 'M24 16C27 20 28.5 22 28.5 24.5A4.5 4.5 0 0 1 19.5 24.5C19.5 22 21 20 24 16Z'],
   striscia: () => [curva([[4, 12, S], [18, 8], [32, 14], [45, 9, S], [43, 32, S], [30, 36], [17, 30], [3, 35, S]]), 'M24 13C27 17 28.5 19 28.5 21.5A4.5 4.5 0 0 1 19.5 21.5C19.5 19 21 17 24 13Z' + taglio(19, 29, 23, 29, 1.8) + taglio(25, 29, 29, 29, 1.8)],
+  dado: () => [curva([[5, 14, S], [25, 5, S], [43, 12, S], [44, 34, S], [25, 45, S], [6, 36, S]]) + tondo(24, 13, 4, 2.2) + tondo(14, 23, 2.4, 3.2) + tondo(20, 34, 2.4, 3.2), curva([[26, 23, S], [42, 15, S], [42, 33, S], [26, 42, S]]) + tondo(34, 29, 2.6, 3.6)],
 };
-Object.assign(ICONE, { gancio: ICONE.mano, pelle: ICONE.conciata });
+Object.assign(ICONE, { gancio: ICONE.mano, pelle: ICONE.conciata, pelle2: ICONE.conciata });
 function icona(k) { const [nero, tinta] = ICONE[k](); return `<svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="${nero}"/><path class="t" d="${tinta}"/></svg>`; }
