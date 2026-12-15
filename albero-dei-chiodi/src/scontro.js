@@ -9,7 +9,7 @@ function esitoRound(gap, n, modo = 'picchia') {
 }
 
 // Chi c'è di fronte: figura, posizione e grandezza sul palco
-const AVVERSARI = { fosso: [FOSSO, 915, 133, 1.25], sverre: [SVERRE, 905, 148, 1.2] };
+const AVVERSARI = { fosso: [FOSSO, 915, 133, 1.25], sverre: [SVERRE, 905, 148, 1.2], cane: [CANE, 900, 163, 1.15], capo: [CAPO, 955, 73, 1.45] };
 
 class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore), buio (la lampada si spegne a metà), spenta (buio da subito), dove (la scena di sfondo)
   constructor(palco, macchie, eroe, nemico, calmo, opz = {}) {
