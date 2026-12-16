@@ -2,6 +2,8 @@
 @font-face { font-family: "IM Fell English"; font-style: italic; src: url(fonts/fell-corsivo.woff2) format("woff2"); font-display: swap; }
 
 :root { --ink: #11140f; --carta: #dcdfcb; --tinta: #7f9a2e; --sangue: #5d2a1c; --ruggine: #a9592b; --alone: var(--carta); --osso: var(--carta); --fondo: var(--ink); --testo: var(--carta); color-scheme: dark; }
+[data-libro="2"] { --tinta: #5b8fb5; --sangue: #b04a2f; --fondo: #0f1318; --ink: #0f1318; --carta: #dbe1e2; }
+[data-libro="2"] :is(.fiamma, .fiamma *)[fill="var(--tinta)"] { fill: var(--sangue); } /* nel secondo libro il blu è il freddo, e il fuoco ha il suo colore */
 body.giorno { --fondo: var(--carta); --testo: var(--ink); color-scheme: light; }
 * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--tinta) transparent; }
 body { margin: 0; min-height: 100svh; background: var(--fondo); color: var(--testo); font: 1.28rem/1.5 "IM Fell English", Georgia, serif; transition: background-color .9s, color .9s; overflow-x: hidden; }
@@ -169,7 +171,15 @@ input { width: 100%; background: none; border: 0; border-bottom: 2px solid; bord
   .cornice { grid-row: 1 / -1; height: 100svh; } #palco { aspect-ratio: auto; height: 100%; }
   #testata { padding: 1.1rem 2.2rem .4rem; } #pagina { overflow-y: auto; padding: clamp(1rem, 4vh, 3rem) 2.2rem 2rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } .vapore, .goccia { opacity: 1; } }
+/* il secondo libro: tacche al posto dei fuochi, un nome che sparisce, ciotole, equilibrio */
+.tacche { gap: .1rem; } .tacche svg { width: .3rem; } .tacche .spento { opacity: .3; stroke: none; fill: currentColor; transform: scaleY(.45); }
+.cavato { position: relative; text-decoration: none; animation: cava 2.8s 1.6s both; } .cavato::after { content: ""; position: absolute; left: 50%; top: 52%; width: .34em; height: .4em; margin: -.2em 0 0 -.17em; background: var(--testo); border-radius: 46% 54% 60% 40%; animation: buco .5s 3.6s both; }
+@keyframes cava { 0% { color: var(--testo); } 12%, 20% { transform: translateX(1px); } 16%, 24% { transform: translateX(-1px); } 100% { color: transparent; filter: blur(3px); } } .cavato { display: inline-block; } @keyframes buco { from { transform: scale(0); } }
+.ciotola { cursor: pointer; } .ciotola .zuppa, .ciotola .vapore { opacity: 0; transition: opacity .3s; } .ciotola.piena .zuppa { opacity: 1; } .ciotola:not(.piena) .vapore { display: none; } .ciotola text { font: italic 25px "IM Fell English", Georgia, serif; fill: var(--carta); text-anchor: middle; } .giorno .ciotola text { fill: var(--ink); }
+.bocche { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .6rem; } .bocche button { padding: .4rem .65rem; background: none; border: 1.5px solid; cursor: pointer; line-height: 1.05; font-size: 1.12rem; } .bocche small { display: block; font-size: .85rem; font-style: italic; color: var(--ruggine); } .bocche [aria-pressed="true"] { background: var(--testo); color: var(--fondo); } .detta { min-height: 4.1em; font-size: 1.15rem; font-style: italic; } .conto { font-style: italic; }
+.pende { cursor: default; } .pende i { inset: 0 30%; } .lati { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .lati button { height: 4.4rem; border: 2px solid; background: none; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .lati button:active { background: var(--testo); color: var(--fondo); } .fermo i { animation: none; transform: scaleX(0); } .fermo { margin-top: .8rem; }
+.inbilico { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--piega, 0deg)); }
+@media (prefers-reduced-motion: reduce) { .cavato { color: transparent; } *, *::before, *::after { animation: none !important; transition: none !important; } .b1, .b2 { display: none; } .vapore, .goccia { opacity: 1; } }
 .dondola { transform-box: fill-box; transform-origin: 50% 0; transition: transform .7s cubic-bezier(.3, 3.2, .5, .7); transform: rotate(calc(var(--g, 0) * 26deg)); } .piega { transform-box: fill-box; transform-origin: 50% 0; transition: transform .4s steps(4); transform: scaleY(calc(1 - var(--g, 0) * .72)); }
 .mantice { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .35s steps(4); transform: scaleY(calc(1 - var(--g, 0) * .35)); } .ruotaferma { transform-box: fill-box; transform-origin: center; transition: transform .5s steps(5); transform: rotate(calc(var(--g, 0) * 28deg)); }
 .scende4 { transition: transform .45s steps(6); transform: translateY(calc(var(--g, 0) * 230px)); } .cresci { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .6s steps(5); transform: scale(calc(.72 + var(--g, 0) * .34)); } .dita { transition: transform .4s steps(5); transform: rotate(calc(var(--g, 0) * -8deg)) scaleX(calc(1 - var(--g, 0) * .62)); }

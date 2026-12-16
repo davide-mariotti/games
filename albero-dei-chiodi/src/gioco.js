@@ -8,7 +8,7 @@ const palco = $('#palco'), pagina = $('#pagina'), macchie = $('#macchie'), testa
 let stato = null, inizio = null, scontro = null; // inizio: la scheda all'inizio del libro, quella da cui si riparte dopo una morte
 
 // Una partita sola, salvata a ogni passo: una morte non si può annullare
-const SALVA = 'chiodi_partita';
+const LIBRO_N = LIBRO.numero || 1, SALVA = LIBRO_N > 1 ? `chiodi_partita${LIBRO_N}` : 'chiodi_partita'; // ogni libro ha la sua
 function salva() { try { localStorage.setItem(SALVA, JSON.stringify({ v: 1, stato, inizio })); } catch { /* finestra privata: si gioca senza salvare */ } }
 function carica() {
   try {
@@ -18,15 +18,18 @@ function carica() {
 }
 
 // Un paragrafo con [condizione] davanti si vede solo se è vera
-const paragrafi = (t) => t.split('\n\n').map((p) => p.match(/^(?:\[([^\]]+)\] )?([^]*)$/)).filter((m) => vale(stato, m[1])).map((m) => `<p>${esc(metti(m[2], stato))}</p>`).join('');
+const righe = (t) => t.split('\n\n').map((p) => p.match(/^(?:\[([^\]]+)\] )?([^]*)$/)).filter((m) => vale(stato, m[1])).map((m) => metti(m[2], stato)), detto = (t) => righe(t)[0] || '', detti = (l) => l.map(detto); // detto: di più versioni vale la prima vera
+const paragrafi = (t) => righe(t).map((x) => `<p>${esc(x).replace(/~~(.+?)~~/g, '<s class="cavato">$1</s>')}</p>`).join(''); // ~~nome~~ si cancella mentre lo leggi
 const CHIODO = '<svg class="chiodo" viewBox="0 0 64 24" aria-hidden="true"><path class="legno" d="M0 3L9 1L7 8L10 13L6 18L9 23L0 22Z"/><path class="ferro" d="M6 12Q26 8.6 50 9.4L50 3.5Q57 4 58 12Q57 20 50 20.5L50 14.6Q26 15.4 6 12Z"/></svg>';
 const bottone = (testo, n = '', i = 0, altro = {}) => `<button type="button" class="scelta${altro.bestia ? ' bestia' : ''}" data-i="${i}"${altro.spento ? ' disabled' : ''}>${CHIODO}<span>${esc(testo)}${altro.nota ? `<small>${esc(altro.nota)}</small>` : ''}</span>${n ? `<b>${esc(n)}</b>` : ''}</button>`;
 
-const inPrologo = () => stato?.dove[0] === 'p';
+const inPrologo = () => LIBRO_N === 1 && stato?.dove[0] === 'p';
+// In alto a destra: i cinque fuochi, oppure quello che si conta in questo libro
+const fuochi = () => { const c = LIBRO.conta?.(stato) || { tutti: 5, n: accesi(stato), detto: accesi(stato), d: 'M10 0Q11 8 16 13Q20 19 16 24Q10 30 4 24Q0 18 5 13Q6 16 8 15Q6 7 10 0Z', box: '0 0 20 28' }, dice = esc(metti(UI.fuochi, { n: c.detto })); return `<span class="fuochi${LIBRO.conta ? ' tacche' : ''}" role="img" title="${dice}" aria-label="${dice}">${[...Array(c.tutti)].map((_, i) => `<svg viewBox="${c.box}" class="${i < c.n ? '' : 'spento'}"><path d="${c.d}"/></svg>`).join('')}</span>`; };
 function mostraTestata() {
   const num = (k, v, max) => (v || !inPrologo() ? `<button type="button" class="num" data-apri="tu"><small>${esc(UI[k])}</small><b>${v}${max ? `<i>/${max}</i>` : ''}</b></button>` : '');
   testata.innerHTML = (stato ? num('vita', stato.vita, stato.max) + num('attacco', stato.attacco) + (inPrologo() ? '' : num('rami', stato.rami) + num('ruggine', stato.ruggine, RUGGINE_MAX)) : `<b>${esc(UI.titolo)}</b>`)
-    + (stato ? `<span class="fuochi" role="img" title="${esc(metti(UI.fuochi, { n: accesi(stato) }))}" aria-label="${esc(metti(UI.fuochi, { n: accesi(stato) }))}">${[0, 1, 2, 3, 4].map((i) => `<svg viewBox="0 0 20 28" class="${i < accesi(stato) ? '' : 'spento'}"><path d="M10 0Q11 8 16 13Q20 19 16 24Q10 30 4 24Q0 18 5 13Q6 16 8 15Q6 7 10 0Z"/></svg>`).join('')}</span>` : '')
+    + (stato ? fuochi() : '')
     + `<button type="button" id="suoni" aria-pressed="${suoni.accesi}" aria-label="${esc(suoni.accesi ? UI.suoniOn : UI.suoniOff)}" title="${esc(suoni.accesi ? UI.suoniOn : UI.suoniOff)}">${stato ? (suoni.accesi ? '♫' : '<s>♫</s>') : esc(suoni.accesi ? UI.suoniOn : UI.suoniOff)}</button>`;
   $('#suoni').onclick = () => { suoni.attiva(!suoni.accesi); mostraTestata(); };
   mostraCintura();
@@ -59,12 +62,12 @@ const PAGINE = {
   },
   tu() {
     const unghia = CHIODO.replace('class="chiodo" viewBox="0 0 64 24"', 'viewBox="0 0 64 24"').replace(/<path class="legno"[^>]*>/, ''), riga = (k, v) => `<div class="riga"><b>${v}</b><div>${esc(UI[k])}<small>${esc(UI.spiegaNumeri[k])}</small></div></div>`;
-    const gente = Object.entries(stato.ricordano).map(([p, nuovo]) => voce(icona('parola'), T.persone[p], `<button type="button" data-pensa="${p}"${nuovo && !scontro ? '' : ' disabled'}>${esc(nuovo ? UI.pensaci : UI.pensatoGia)}</button>`)).join('') || nota(UI.nessuno);
+    const gente = Object.entries(stato.ricordano).map(([p, nuovo]) => voce(icona('parola'), detti(T.persone[p]), `<button type="button" data-pensa="${p}"${nuovo && !scontro ? '' : ' disabled'}>${esc(nuovo ? UI.pensaci : UI.pensatoGia)}</button>`)).join('') || nota(UI.nessuno);
     return `<div class="capo">${ritratto()}<div>${riga('vita', `${stato.vita}<i>/${stato.max}</i>`)}${riga('attacco', stato.attacco)}${riga('rami', stato.rami)}</div></div>${riga('ruggine', `${stato.ruggine}<i>/${RUGGINE_MAX}</i>`)}<div class="chiodini" aria-hidden="true">${[...Array(RUGGINE_MAX)].map((_, i) => unghia.replace('<svg', `<svg class="${i < stato.ruggine ? 'arrugginito' : ''}"`)).join('')}</div>`
       + (stato.talenti.length ? titolino(UI.talenti) + stato.talenti.map((t) => voce(icona(t), T.talenti[t])).join('') : '') + titolino(UI.ricordano) + nota(UI.ricordanoAiuto) + gente;
   },
   taccuino() {
-    const note = stato.segni.filter((g) => T.taccuino[g]).reverse().map((g) => `<li>${esc(T.taccuino[g])}</li>`).join('');
+    const note = stato.segni.filter((g) => T.taccuino[g]).reverse().map((g) => `<li>${esc(detto(T.taccuino[g]))}</li>`).join('');
     return (stato.scopo ? titolino(UI.adesso) + `<p>${esc(T.capitoli[stato.scopo].scopo)}</p>` : '') + titolino(UI.taccuino) + (note ? `<ul class="taccuino">${note}</ul>` : nota(UI.vuoto));
   },
   regole() {
@@ -112,11 +115,11 @@ if (!calmo) {
   const giro = () => { if (Math.abs(mx - x) + Math.abs(my - y) > 0.002) { x += (mx - x) * 0.07; y += (my - y) * 0.07; for (const g of palco.querySelectorAll('[data-strato]')) g.style.transform = `translate(${(-x * 46 * g.dataset.strato).toFixed(1)}px,${(-y * 24 * g.dataset.strato).toFixed(1)}px)`; } requestAnimationFrame(giro); };
   giro();
   // Scintille e polvere nell'aria, sopra al disegno
-  const c = $('#aria'), k = c.getContext('2d'), gr = [...Array(26)].map(() => ({ x: Math.random(), y: Math.random(), v: 0.02 + Math.random() * 0.05, s: 0.8 + Math.random() * 2.2, f: Math.random() * 6 })); let prima = 0;
+  const c = $('#aria'), k = c.getContext('2d'), neve = LIBRO.neve, gr = [...Array(neve ? 70 : 26)].map(() => ({ x: Math.random(), y: Math.random(), v: 0.02 + Math.random() * 0.05, s: 0.8 + Math.random() * 2.2, f: Math.random() * 6 })); let prima = 0;
   const aria = (t) => {
     const dt = Math.min(0.05, (t - prima) / 1000); prima = t; const q = palco.getBoundingClientRect(); if (c.width !== Math.round(q.width)) { c.width = q.width; c.height = q.height; } else k.clearRect(0, 0, c.width, c.height);
-    const fuoco = palco.classList.contains('caldo'); k.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(fuoco ? '--tinta' : '--ink');
-    for (const p of gr) { p.y -= p.v * dt * (fuoco ? 2.4 : 0.5); p.x += Math.sin(t / 900 + p.f) * 0.0006; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); } k.globalAlpha = 0.35 + Math.sin(t / 300 + p.f) * 0.3; k.beginPath(); k.ellipse(p.x * c.width, p.y * c.height, p.s, p.s * 1.5, p.f, 0, 7); k.fill(); }
+    const fuoco = palco.classList.contains('caldo'); k.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(fuoco ? '--tinta' : !neve ? '--ink' : document.body.classList.contains('giorno') ? '--tinta' : '--carta');
+    for (const p of gr) { if (neve && !fuoco) { p.y += p.v * dt * 2.2; p.x -= p.v * dt * 0.9; if (p.y > 1.02) { p.y = -0.02; p.x = Math.random() * 1.3; } } else p.y -= p.v * dt * (fuoco ? 2.4 : 0.5); p.x += Math.sin(t / 900 + p.f) * 0.0006; if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); } k.globalAlpha = 0.35 + Math.sin(t / 300 + p.f) * 0.3; k.beginPath(); k.ellipse(p.x * c.width, p.y * c.height, p.s, p.s * 1.5, p.f, 0, 7); k.fill(); }
     requestAnimationFrame(aria);
   };
   requestAnimationFrame(aria);
@@ -138,10 +141,23 @@ const vassoio = () => `<button type="button" class="vassoio" aria-label="${esc(U
 
 // --- Copertina e personaggio ---
 function copertina() {
-  stato = null; inizio = null; novita.clear(); document.body.classList.remove('fissa'); const p = carica(), nome = p?.stato.nome; scena('titolo');
+  stato = null; inizio = null; novita.clear(); document.body.classList.remove('fissa'); const p = carica(), nome = p?.stato.nome; scena('titolo'); if (LIBRO_N > 1) { seguito(p, nome); return; }
   foglio(`<p class="occhiello">${esc(UI.sottotitolo)}</p><h1 tabindex="-1">${esc(UI.titolo)}</h1>${p ? bottone(metti(UI.riprendi, { nome }), /^\d/.test(p.stato.dove) ? p.stato.dove : '', 1) : ''}<label for="nome">${esc(UI.nome)}</label><input id="nome" maxlength="12" autocomplete="off" spellcheck="false" value="Halden"><p class="nota">${esc(UI.nomeAiuto)}</p>${bottone(UI.inizia)}${bottone(UI.senzaPrologo, '', 2, { nota: UI.senzaPrologoNota })}${p ? `<p class="nota">${esc(metti(UI.sostituisce, { nome }))}</p>` : ''}<button type="button" class="guarda regole">${esc(UI.regole)}</button>`);
   $('#nome').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('.scelta[data-i="0"]').click(); }); $('.guarda').onclick = () => apriScheda('regole');
   ascolta((i) => { if (i === 1) { ({ stato, inizio } = p); mostra(); } else creazione($('#nome').value.trim().slice(0, 12) || 'Halden', i === 2); });
+}
+
+// Dal secondo libro in poi si parte dalla scheda messa da parte alla fine di quello prima. Con ?prova nell'indirizzo, per chi collauda, da una scheda qualunque
+function seguito(p, nome) {
+  let prima = null; try { prima = JSON.parse(localStorage.getItem(`chiodi_libro${LIBRO_N - 1}`))?.stato; } catch { /* finestra privata */ }
+  if (!prima && location.search === '?prova') prima = LIBRO.prova;
+  foglio(`<p class="occhiello">${esc(UI.sottotitolo)}</p><h1 tabindex="-1">${esc(UI.titolo)}</h1>${p ? bottone(metti(UI.riprendi, { nome }), /^\d/.test(p.stato.dove) ? p.stato.dove : '', 1) : ''}${prima ? bottone(metti(UI.parti, prima), '', 0, { nota: UI.partiNota }) : `<p>${esc(UI.mancaPrima)}</p>${bottone(UI.vaiPrima, '', 2)}`}<button type="button" class="guarda regole">${esc(UI.regole)}</button>`);
+  $('.guarda').onclick = () => apriScheda('regole');
+  ascolta((i) => {
+    if (i === 2) { location.href = LIBRO.prima; return; } if (i === 1) { ({ stato, inizio } = p); mostra(); return; }
+    const { nome: n, attacco, max, rami, ruggine, talenti, armi, zaino, cimeli, segni, ricordano, spiegate } = JSON.parse(JSON.stringify(prima));
+    inizio = { nome: n, attacco, vita: max, max, rami, ruggine, talenti, armi, zaino, cimeli, segni, ricordano, spiegate, viste: [], dove: 'rapporto' }; stato = JSON.parse(JSON.stringify(inizio)); vaiA('p1');
+  });
 }
 
 // Il personaggio nasce durante il prologo (prologo.js): una scheda vuota che si riempie pagina dopo pagina
@@ -153,7 +169,7 @@ async function tira(s, testa) {
   $('.esito').innerHTML = `${base} + ${n} = <b>${base + n}</b>`; $('.poi').innerHTML = bottone(UI.avanti) + (stato.ritirato || n > 7 ? '' : bottone(UI.ritira, '', 1, { nota: UI.ritiraNota }));
   if (await premi()) { stato.ritirato = true; delete stato.tiro; tira(s, testa); } else vaiA(s.scelte[0].vai);
 }
-function finePrologo() { const { nome, attacco, vita, talenti, spiegate } = stato; inizio = { ...nuovaScheda(nome, attacco, vita, talenti), spiegate }; daCapo(); }
+function finePrologo() { if (LIBRO_N > 1) { daCapo(); return; } const { nome, attacco, vita, talenti, spiegate } = stato; inizio = { ...nuovaScheda(nome, attacco, vita, talenti), spiegate }; daCapo(); }
 async function scegliTalenti(lista = LIBRO.talenti, quanti = 5, [titolo, testo, fatto, mancano] = [UI.talenti, UI.talentiTesto, UI.talentiFatto, UI.talentiMancano]) {
   const scelti = new Set();
   foglio(`<h2 tabindex="-1">${esc(titolo)}</h2><p>${esc(testo)}</p><div class="talenti">${lista.map((t) => `<button type="button" class="talento" aria-pressed="false" data-t="${t}">${icona(t)}<span>${esc(T.talenti[t][0])}<small>${esc(T.talenti[t][1])}</small></span></button>`).join('')}</div><div class="poi" aria-live="polite"></div>`);
@@ -177,10 +193,10 @@ function spiega(...quali) {
 const capitoloDi = (dove) => +dove.slice(8) || 1; // 'rapporto' apre il primo capitolo, 'rapporto3' il terzo
 const rapporto = (t) => `<div class="rapporto"><h2 tabindex="-1">${esc(t.intestazione)}</h2>${paragrafi(t.text)}</div>`;
 function vaiA(id, scelta) { const avvisi = entra(stato, id, scelta); salva(); mostra(avvisi); }
-const elenca = (tutti) => { const avvisi = tutti.filter(([k, v]) => k !== 'segno' || T.taccuino[v]); return avvisi.length ? `<ul class="avvisi">${avvisi.map(([k, v]) => `<li class="${(k === 'vita' && v < 0) || (k === 'ruggine' && v > 0) || k === 'lascia' || k === 'dimentica' ? 'male' : ''}">${esc(metti(UI.avvisi[k], { n: typeof v === 'number' ? conSegno(v) : '', x: k === 'segno' ? T.taccuino[v] : (T.oggetti[v] || T.persone[v] || [])[0] }))}</li>`).join('')}</ul>` : ''; };
+const elenca = (tutti) => { const avvisi = tutti.filter(([k, v]) => k !== 'segno' || T.taccuino[v]); return avvisi.length ? `<ul class="avvisi">${avvisi.map(([k, v]) => `<li class="${(k === 'vita' && v < 0) || (k === 'ruggine' && v > 0) || k === 'lascia' || k === 'dimentica' ? 'male' : ''}">${esc(metti(UI.avvisi[k], { n: typeof v === 'number' ? conSegno(v) : '', x: k === 'segno' ? detto(T.taccuino[v]) : detto((T.oggetti[v] || T.persone[v] || [''])[0]) }))}</li>`).join('')}</ul>` : ''; };
 
 function mostra(avvisi = []) { // disegna il punto in cui si è: si usa sia andando avanti sia riprendendo una partita
-  const id = stato.dove, z = LIBRO.sezioni[id] || {}; segnala(avvisi); document.body.classList.toggle('fissa', !!(z.cerca || z.gesto || z.colpi || z.tieni || (z.scelte || []).some((c) => c.gira || c.qui))); // se il disegno si tocca, sul telefono resta in vista
+  const id = stato.dove, z = LIBRO.sezioni[id] || {}; segnala(avvisi); document.body.classList.toggle('fissa', !!(z.cerca || z.gesto || z.colpi || z.tieni || z.spala || z.ciotole || z.equilibrio || (z.scelte || []).some((c) => c.gira || c.qui))); // se il disegno si tocca, sul telefono resta in vista
   for (const x of palco.querySelectorAll('.qui')) x.remove(); palco.onclick = palco.onpointerdown = palco.onpointermove = null; palco.classList.remove('gira');
   if (/^rapporto/.test(id)) {
     const n = capitoloDi(id), c = LIBRO.capitoli[n], t = T.capitoli[n]; scena(c.scena, !c.giorno);
@@ -188,7 +204,7 @@ function mostra(avvisi = []) { // disegna il punto in cui si è: si usa sia anda
     foglio(`<p class="occhiello">${esc(t.titolo)}</p>${rapporto(t)}<p class="scopo"><b>${esc(UI.adesso)}</b> ${esc(t.scopo)}</p>${bottone(n > 1 ? UI.continua : UI.aLeggere, c.inizio)}`); ascolta(() => vaiA(c.inizio)); return;
   }
   const s = LIBRO.sezioni[id], t = T.sezioni[id]; scena([s.scena].flat().length > 1 ? s.scena.map((x) => (Array.isArray(x) ? vale(stato, x[0]) && x[1] : x)).find(Boolean) : s.scena, !s.giorno);
-  const inVista = (s.scelte || []).filter((c) => visibile(stato, c)), testa = `<h2${t.titolo ? '' : ' class="numero-sezione"'} tabindex="-1">${esc(t.titolo || id)}</h2>${paragrafi(t.text)}${spiega(['cerca', 'tieni', 'svelto', 'prova'].filter((k) => s[k]), s.scontro && (s.scontro.zuffa ? 'zuffa' : 'scontro'), inVista.some((c) => c.gira) && 'gira')}`;
+  const inVista = (s.scelte || []).filter((c) => visibile(stato, c)), testa = `<h2${t.titolo ? '' : ' class="numero-sezione"'} tabindex="-1">${esc(t.titolo || id)}</h2>${paragrafi(t.text)}${spiega(['cerca', 'tieni', 'svelto', 'prova', 'spala', 'ciotole', 'equilibrio'].filter((k) => s[k]), s.scontro && (s.scontro.zuffa ? 'zuffa' : 'scontro'), inVista.some((c) => c.gira) && 'gira')}`;
   const scelte = () => (s.scelte || []).map((c, i) => (visibile(stato, c) ? bottone(t.scelte[i], id[0] === 'p' ? '' : c.vai, i, { bestia: c.bestia, spento: !possibile(stato, c), qui: c.qui, nota: c.talento ? (stato.talenti.includes(c.talento) ? T.talenti[c.talento][0] : metti(UI.serve, { nome: T.talenti[c.talento][0] })) : c.bestia ? UI.bestia : costo(c) ? metti(UI.costa, { n: costo(c), ho: stato.rami }) : '' }) : '')).join('');
   const vai = (i) => (s.finisce ? finePrologo() : vaiA(s.scelte[i].vai, s.scelte[i])), ha = (k, v) => avvisi.some((a) => a[0] === k && (!v || a[1] > 0));
   const regole = spiega(inVista.length && !inPrologo() && 'scelte', ha('pieno') && 'pieno', ha('prendi') && !inPrologo() && 'zaino', inVista.some((c) => c.bestia) && 'bestia', ha('ruggine', 1) && 'ruggine', inVista.some((c) => c.talento && !stato.talenti.includes(c.talento)) && 'talento', inVista.some(costo) && 'rami', ha('ricorda') && 'ricorda', avvisi.some(([k, v]) => k === 'segno' && T.taccuino[v]) && 'segno'); salva();
@@ -199,6 +215,9 @@ function mostra(avvisi = []) { // disegna il punto in cui si è: si usa sia anda
   if (s.gesto) { gesto(s, t, testa, dopo, pronte); return; }
   if (s.colpi) { colpi(s, t, testa, dopo, pronte); return; }
   if (s.cerca) { cerca(s, t, testa, dopo, pronte); return; }
+  if (s.spala) { spala(s, t, testa, dopo, pronte); return; }
+  if (s.ciotole) { ciotole(s.ciotole, testa + elenca(avvisi)); return; }
+  if (s.equilibrio) { equilibrio(s.equilibrio, testa + elenca(avvisi)); return; }
   if (s.tieni) { tieni(s.tieni, t.tieni, testa + elenca(avvisi)); return; }
   if (s.parola) { parola(s.parola, t.risposte, testa + elenca(avvisi), scelte, vai); return; }
   if (s.prova) { prova(s.prova, testa + elenca(avvisi)); return; }
@@ -275,6 +294,56 @@ function tieni(p, voci, testa) {
   requestAnimationFrame(passo);
 }
 
+// Grattare via neve, brina o ghiaccio: sotto c'è il disegno
+function spala(s, t, testa, dopo, pronte) {
+  const { basta = 0.72, sopra = 'neve' } = s.spala, svg = $('svg', palco), NS = 'http://www.w3.org/2000/svg', celle = []; for (let x = 170; x <= 830; x += 66) for (let y = 60; y <= 560; y += 62) celle.push([x, y]);
+  const g = document.createElementNS(NS, 'g'); g.innerHTML = `<mask id="tolta" maskUnits="userSpaceOnUse" x="-80" y="-80" width="1160" height="790"><rect x="-80" y="-80" width="1160" height="790" fill="#fff"/><g id="passate"></g></mask><g mask="url(#tolta)">${coperta(sopra, caso(9))}</g>`; svg.append(g);
+  const via = $('#passate'), tot = celle.length; let ultimo = null, finito = false;
+  const gratta = (x, y, R = 74) => { // ogni passata toglie un cerchio storto
+    if (finito || (ultimo && Math.hypot(ultimo[0] - x, ultimo[1] - y) < 20)) return; if (!ultimo || Math.hypot(ultimo[0] - x, ultimo[1] - y) > 90) suoni[s.spala.suono || 'soffio'](); ultimo = [x, y]; const c = document.createElementNS(NS, 'path'); c.setAttribute('d', curva(irregolare([[x - R, y], [x, y - R * 0.8], [x + R, y], [x, y + R * 0.8]], caso(Math.round(x + y * 3)), R * 0.14, 30))); via.append(c);
+    for (let i = celle.length; i--;) if (Math.hypot(celle[i][0] - x, celle[i][1] - y) < R) celle.splice(i, 1);
+    if (1 - celle.length / tot >= basta) { finito = true; palco.onpointerdown = palco.onpointermove = null; palco.classList.remove('gira'); g.style.transition = 'opacity .7s'; g.style.opacity = 0; setTimeout(() => g.remove(), calmo ? 0 : 700); $('.poi').innerHTML = paragrafi(t.dopo) + dopo(); pronte(); }
+  };
+  foglio(`${testa}<p class="nota">${esc(UI.spala[sopra])}</p><div class="poi">${bottone(UI.spalaBottone[sopra])}</div>`);
+  palco.onpointerdown = palco.onpointermove = (e) => { if (e.type === 'pointerdown' || e.pointerType !== 'mouse' || e.buttons) gratta(...puntoIn(e)); }; palco.classList.add('gira');
+  $('.poi .scelta').onclick = () => { for (let i = 0; i < 4 && celle.length && !finito; i++) { ultimo = null; const [x, y] = celle[Math.floor(i * celle.length / 4)]; gratta(x, y, 100); } };
+}
+
+// Le ciotole: le porzioni sono meno delle bocche, e si tocca chi mangia
+function ciotole(c, testa) {
+  const chi = aTavola(stato), solo = chi.filter((k) => k === LIBRO.prepotente && stato.segni.includes(`fame-${k}`)), mangia = new Set(solo); let n = porzioni(stato, c), detta = ''; // il prepotente, la seconda volta, si serve da solo
+  const gr = chi.map((k) => { const [x, y] = LIBRO.gente[k], e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.setAttribute('class', 'ciotola'); e.innerHTML = ciotola(x, y, T.gente[k]); $('svg', palco).append(e); e.onclick = () => tocca(k); return e; });
+  foglio(`${testa}<p class="conto" aria-live="polite"></p><div class="bocche">${chi.map((k) => `<button type="button" data-k="${k}">${esc(T.gente[k])}${stato.segni.includes(`fame-${k}`) ? `<small>${esc(stato.segni.includes(`fame2-${k}`) ? UI.digiuno2 : UI.digiuno)}</small>` : ''}</button>`).join('')}</div><p class="esito detta" aria-live="polite"></p><div class="poi"></div>`);
+  const tocca = (k) => { if (solo.includes(k)) { detta = T.ciotole[k].solo[0]; } else if (mangia.delete(k)) detta = scegli(T.ciotole[k].no); else if (mangia.size < n) { mangia.add(k); detta = scegli(T.ciotole[k].si); suoni.acqua(); } else detta = UI.pentolaVuota; mostraTutto(); };
+  const scegli = (l) => l[(stato.viste.length + mangia.size) % l.length];
+  const mostraTutto = () => {
+    const restano = Math.min(n, chi.length) - mangia.size; chi.forEach((k, i) => { gr[i].classList.toggle('piena', mangia.has(k)); const b = $(`[data-k="${k}"]`, pagina); b.setAttribute('aria-pressed', mangia.has(k)); b.onclick = () => tocca(k); });
+    $('.conto').textContent = metti(UI.porzioni, { n, r: restano, c: chi.length }); $('.detta').textContent = detta; const raz = stato.zaino.includes('razione') && n < chi.length;
+    $('.poi').innerHTML = (raz ? bottone(UI.mettiRazione, '', 1) : '') + bottone(restano ? metti(UI.ancoraPorzioni, { n: restano }) : UI.servito, restano ? '' : c.vai, 0, { spento: restano > 0 });
+    ascolta((i) => { if (i) { effetti(stato, { lascia: ['razione'] }); n++; salva(); mostraTestata(); detta = ''; mostraTutto(); return; } servi(stato, [...mangia]); vaiA(c.vai); });
+  };
+  mostraTutto();
+}
+
+// Stare in piedi: il corpo pende, e si tira dall'altra parte finché non si è passati
+function equilibrio(p, testa) {
+  foglio(`${testa}<div class="tempo pende"><i></i><em></em><span>${esc(UI.equilibrio)}</span></div><div class="lati"><button type="button">${esc(UI.sinistra)}</button><button type="button">${esc(UI.destra)}</button></div><div class="svelto fermo"><i></i></div><div class="poi"></div>`);
+  if (calmo) { $('.lati').remove(); $('.poi').innerHTML = bottone(UI.passa, p.riesci); ascolta(() => vaiA(p.riesci)); return; }
+  const ago = $('.pende em'), barra = $('.fermo i'), [sx, dx] = pagina.querySelectorAll('.lati button'), qui = stato.dove; let x = 0, v = 0.12 * (Math.random() < 0.5 ? -1 : 1), spinta = 0, t = 0, prima = performance.now();
+  const tira = (q) => (e) => { e.preventDefault(); spinta = q; suoni.passo(); }, molla = () => { spinta = 0; };
+  for (const [b, q] of [[sx, -1], [dx, 1]]) { b.onpointerdown = tira(q); b.onpointerup = b.onpointerleave = b.onpointercancel = molla; b.oncontextmenu = (e) => e.preventDefault(); }
+  palco.onpointerdown = (e) => { const q = palco.getBoundingClientRect(); tira(e.clientX < q.left + q.width / 2 ? -1 : 1)(e); }; palco.onpointerup = palco.onpointercancel = molla;
+  const tasto = (e) => { const q = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!q || !ago.isConnected) return; e.preventDefault(); if (e.type === 'keydown') spinta = q; else molla(); }; addEventListener('keydown', tasto); addEventListener('keyup', tasto);
+  const fine1 = (dove) => { removeEventListener('keydown', tasto); removeEventListener('keyup', tasto); palco.onpointerdown = palco.onpointerup = null; palco.style.setProperty('--piega', '0deg'); if (stato?.dove === qui) vaiA(dove); };
+  const passo = (q) => {
+    if (!ago.isConnected || stato?.dove !== qui) { removeEventListener('keydown', tasto); removeEventListener('keyup', tasto); return; } const dt = Math.max(0, Math.min(0.04, (q - prima) / 1000)); prima = q; t += dt;
+    v += (x * 1.5 + Math.sin(t * 2.3) * 0.5 + Math.sin(t * 5.1) * 0.35 + spinta * 2.6) * dt; v *= 1 - 0.6 * dt; x += v * dt; // pende sempre di più dalla parte dove già pende
+    ago.style.left = `${50 + Math.max(-1, Math.min(1, x)) * 47}%`; barra.style.transform = `scaleX(${Math.min(1, t / p.sec)})`; palco.style.setProperty('--piega', `${(x * 13).toFixed(1)}deg`); palco.style.setProperty('--g', Math.min(1, t / p.sec));
+    if (Math.abs(x) >= 1) { suoni.tonfo(); fine1(p.fallisci); } else if (t >= p.sec) { suoni.passo(); fine1(p.riesci); } else requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
 // Martellare a tempo: il colpo è buono quando il martello passa in mezzo. Se no, il pollice
 function colpi(s, t, testa, dopo, pronte) {
   const { volte, vel = 2.1 } = s.colpi; let fatti = 0, x = 0, vivo = true;
@@ -320,9 +389,9 @@ async function epilogo(testa) {
     foglio(`<div class="rapporto">${testa}</div>${bottone(UI.porti)}`); await premi();
     const [t] = await scegliTalenti(LIBRO.talenti.filter((x) => !stato.talenti.includes(x)), 1, [UI.talentoNuovo, UI.talentoNuovoTesto, UI.talentoFatto, UI.talentoManca]);
     foglio(`<h2 tabindex="-1">${esc(UI.crescita)}</h2><p>${esc(UI.crescitaTesto)}</p>${bottone(UI.piuAttacco)}${bottone(UI.piuVita, '', 1)}`); if (await premi()) stato.max += 3; else stato.attacco++;
-    stato.talenti.push(t); stato.vita = stato.max; stato.finito = true; salva(); try { localStorage.setItem('chiodi_libro1', JSON.stringify({ v: 1, stato })); } catch { /* come per la partita */ }
+    stato.talenti.push(t); stato.vita = stato.max; stato.finito = true; salva(); try { localStorage.setItem(`chiodi_libro${LIBRO_N}`, JSON.stringify({ v: 1, stato })); } catch { /* come per la partita */ }
   }
-  const conta = (o) => Object.keys(o).length, gente = Object.keys(stato.ricordano).map((p) => `<div class="voce">${icona('parola')}<div>${esc(T.persone[p][0])}<small>${esc(T.persone[p][1])}</small></div></div>`).join('');
+  const conta = (o) => Object.keys(o).length, gente = Object.keys(stato.ricordano).map((p) => `<div class="voce">${icona('parola')}<div>${esc(detto(T.persone[p][0]))}<small>${esc(detto(T.persone[p][1]))}</small></div></div>`).join('');
   return `<p class="occhiello">${esc(UI.sottotitolo)}</p><h2 tabindex="-1">${esc(UI.finito)}</h2><p>${esc(T.finali[stato.segni.find((x) => T.finali[x])])}</p><p>${esc(metti(UI.letture, { n: stato.viste.length, m: Object.keys(LIBRO.sezioni).filter(Number).length, a: stato.segni.filter((x) => T.taccuino[x]).length, b: conta(T.taccuino) }))}</p><h3>${esc(UI.ricordano)}</h3>${gente || `<p class="nota">${esc(UI.nessuno)}</p>`}<p class="nota">${esc(metti(UI.salvata, stato))}</p>`;
 }
 

@@ -63,6 +63,13 @@ function attaccoIn(s, dati) {
   for (const b of dati.bonus || []) if (vale(s, b.se)) voci.push([b.nome, b.n]);
   return [voci.reduce((n, v) => n + v[1], s.attacco), voci];
 }
+// Le ciotole: quante porzioni, chi c'è a tavola, e cosa succede a chi salta. Chi è generoso passa la sua, e non mangia mai
+const porzioni = (s, c) => c.base + (c.piu || []).reduce((n, p) => n + (vale(s, p.se) ? p.n : 0), 0);
+const aTavola = (s) => Object.keys(window.LIBRO.gente).filter((k) => !s.segni.some((g) => g === `morto-${k}` || g === `via-${k}`));
+function servi(s, mangia) {
+  const chi = aTavola(s), dono = window.LIBRO.generoso; if (mangia.includes(dono)) { const a = chi.find((k) => k !== dono && !mangia.includes(k)); mangia = mangia.filter((k) => k !== dono).concat(a || []); }
+  return effetti(s, chi.filter((k) => !mangia.includes(k)).map((k) => (k === 'tu' ? { vita: -4 } : { segni: [s.segni.includes(`fame-${k}`) ? `fame2-${k}` : `fame-${k}`] })));
+}
 const scudoDi = (s) => (s.talenti.includes('conciata') ? 1 : 0); // quanto toglie la pelle conciata a ogni colpo preso
 const bonusProva = (s, p) => p.bonus.filter((b) => vale(s, b.se)).map((b) => [b.nome, b.n]);
 // In una zuffa si perde il fiato; alla fine un terzo di quello perso diventa Vita
