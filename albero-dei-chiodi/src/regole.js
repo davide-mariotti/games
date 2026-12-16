@@ -47,11 +47,10 @@ const accesi = (s) => 5 - s.segni.filter((g) => g.startsWith('spento')).length; 
 const visibile = (s, c) => vale(s, c.se);
 const possibile = (s, c) => visibile(s, c) && (!c.talento || s.talenti.includes(c.talento)) && s.rami >= costo(c);
 
-// Si entra in una sezione: prima gli effetti della scelta, poi la pelle conciata, poi quelli della sezione. A Ruggine dieci non si torna più
+// Si entra in una sezione: prima gli effetti della scelta, poi quelli della sezione. A Ruggine dieci non si torna più
 function entra(s, id, scelta) {
   const sez = window.LIBRO.sezioni[id], avvisi = effetti(s, scelta?.fa);
   delete s.scontro; delete s.tiro; delete s.terra; s.dove = id; if (!s.viste.includes(id)) s.viste.push(id);
-  if (s.talenti.includes('conciata') && !sez.scontro && !sez.fine && s.vita < s.max) avvisi.push(...effetti(s, { vita: 1 }));
   avvisi.push(...effetti(s, sez.fa));
   return s.ruggine >= RUGGINE_MAX && !sez.fine ? [...avvisi, ...entra(s, window.LIBRO.perso)] : avvisi;
 }
@@ -64,6 +63,7 @@ function attaccoIn(s, dati) {
   for (const b of dati.bonus || []) if (vale(s, b.se)) voci.push([b.nome, b.n]);
   return [voci.reduce((n, v) => n + v[1], s.attacco), voci];
 }
+const scudoDi = (s) => (s.talenti.includes('conciata') ? 1 : 0); // quanto toglie la pelle conciata a ogni colpo preso
 const bonusProva = (s, p) => p.bonus.filter((b) => vale(s, b.se)).map((b) => [b.nome, b.n]);
 // In una zuffa si perde il fiato; alla fine un terzo di quello perso diventa Vita
 const dopoZuffa = (s, fiato) => Math.max(1, s.vita - Math.round((FIATO - Math.max(0, fiato)) / 3));

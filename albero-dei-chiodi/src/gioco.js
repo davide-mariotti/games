@@ -148,8 +148,10 @@ function copertina() {
 function creazione(nome, salta) { stato = { ...nuovaScheda(nome, 0, 0, []), armi: [], zaino: [], cimeli: [], ruggine: 0, dove: 'p1', salta }; inizio = { ...stato }; vaiA(salta ? 'p4' : 'p1'); }
 async function tira(s, testa) {
   const [cosa, base] = s.tiro; foglio(`${testa}${vassoio()}<p class="esito" aria-live="polite"></p><div class="poi"></div>`);
-  const n = await new Dado($('.vassoio'), calmo).tiro() || 10; stato[cosa] = base + n; if (cosa === 'vita') stato.max = stato.vita; salva(); mostraTestata();
-  $('.esito').innerHTML = `${base} + ${n} = <b>${base + n}</b>`; $('.poi').innerHTML = bottone(UI.avanti); await premi(); vaiA(s.scelte[0].vai);
+  if (stato.tiro === undefined) stato.tiro = await new Dado($('.vassoio'), calmo).tiro(); else $('.vassoio').remove(); // ricaricando la pagina il dado resta quello
+  const n = stato.tiro || 10; stato[cosa] = base + n; if (cosa === 'vita') stato.max = stato.vita; salva(); mostraTestata();
+  $('.esito').innerHTML = `${base} + ${n} = <b>${base + n}</b>`; $('.poi').innerHTML = bottone(UI.avanti) + (stato.ritirato || n > 7 ? '' : bottone(UI.ritira, '', 1, { nota: UI.ritiraNota }));
+  if (await premi()) { stato.ritirato = true; delete stato.tiro; tira(s, testa); } else vaiA(s.scelte[0].vai);
 }
 function finePrologo() { const { nome, attacco, vita, talenti, spiegate } = stato; inizio = { ...nuovaScheda(nome, attacco, vita, talenti), spiegate }; daCapo(); }
 async function scegliTalenti(lista = LIBRO.talenti, quanti = 5, [titolo, testo, fatto, mancano] = [UI.talenti, UI.talentiTesto, UI.talentiFatto, UI.talentiMancano]) {
@@ -326,12 +328,12 @@ async function epilogo(testa) {
 
 async function combatti(f) {
   const e = LIBRO.nemici[f.nemico], max = f.vita || e.vita, gia = stato.scontro || {}, scegli = (l) => l[Math.floor(Math.random() * l.length)];
-  const eroe = { nome: stato.nome, attacco: attaccoIn(stato, f)[0], vita: f.zuffa ? gia.io ?? FIATO : f.finta ? gia.io ?? stato.max : stato.vita, max: f.zuffa ? FIATO : stato.max }, nemico = { nome: T.nemici[f.nemico], attacco: e.attacco, vita: gia.lui ?? max, max };
+  const eroe = { nome: stato.nome, scudo: scudoDi(stato), attacco: attaccoIn(stato, f)[0], vita: f.zuffa ? gia.io ?? FIATO : f.finta ? gia.io ?? stato.max : stato.vita, max: f.zuffa ? FIATO : stato.max }, nemico = { nome: T.nemici[f.nemico], attacco: e.attacco, vita: gia.lui ?? max, max };
   let giro = gia.giro || 0, mossa = gia.mossa; const segna = () => { if (!f.zuffa && !f.finta) stato.vita = Math.max(0, eroe.vita); stato.scontro = { io: eroe.vita, lui: nemico.vita, giro, mossa }; salva(); };
   palco.dataset.scena = 'arena'; document.body.classList.add('in-scontro'); segna();
   scontro = new Scontro(palco, macchie, eroe, nemico, calmo, { chi: f.nemico, zuffa: f.zuffa, finta: f.finta, buio: f.buio, spenta: f.spenta, dove: f.dove });
   const gap = eroe.attacco - e.attacco; // al buio la mossa non si vede, a meno di avere fiuto o di combattere già a orecchio
-  const annuncia = () => { const vede = !palco.classList.contains('buio') || f.spenta || stato.talenti.includes('fiuto'), m = vede ? mossa : 'guardia', [a, b] = vede ? [UI.mosse[mossa], T.mosse[f.nemico][mossa]] : [UI.mosse.buio, T.mosse.buio]; scontro.annuncia(m); $('.mossa').dataset.m = vede ? mossa : 'buio'; $('.mossa').innerHTML = `<b>${esc(a)}</b> ${esc(b[(giro + stato.viste.length) % b.length])}${f.finta ? `<br><i>${esc(UI.consigli[mossa])}</i>` : ''}`; for (const [k, i] of Object.entries(UI.modi)) { const [fai, prendi] = medie(gap, k, m); $(`[data-modo="${k}"]`).innerHTML = `${esc(i[1])}<em>${metti(esc(UI.faiPrendi), { f: `<b>${fai}</b>`, p: `<b>${prendi}</b>` }).replace(', ', '<br>')}</em>`; } };
+  const annuncia = () => { const vede = !palco.classList.contains('buio') || f.spenta || stato.talenti.includes('fiuto'), m = vede ? mossa : 'guardia', [a, b] = vede ? [UI.mosse[mossa], T.mosse[f.nemico][mossa]] : [UI.mosse.buio, T.mosse.buio]; scontro.annuncia(m); $('.mossa').dataset.m = vede ? mossa : 'buio'; $('.mossa').innerHTML = `<b>${esc(a)}</b> ${esc(b[(giro + stato.viste.length) % b.length])}${f.finta ? `<br><i>${esc(UI.consigli[mossa])}</i>` : ''}`; for (const [k, i] of Object.entries(UI.modi)) { const [fai, prendi] = medie(gap, k, m, eroe.scudo); $(`[data-modo="${k}"]`).innerHTML = `${esc(i[1])}<em>${metti(esc(UI.faiPrendi), { f: `<b>${fai}</b>`, p: `<b>${prendi}</b>` }).replace(', ', '<br>')}</em>`; } };
   foglio(`<p class="mossa" aria-live="polite"></p><div class="modi" role="radiogroup" aria-label="${esc(UI.come)}">${Object.keys(UI.modi).map((m) => `<label><input type="radio" name="modo" value="${m}"${m === 'picchia' ? ' checked' : ''}><span>${esc(UI.modi[m][0])}<small data-modo="${m}"></small></span></label>`).join('')}</div>${vassoio()}<p class="esito" aria-live="polite"></p><p class="nota">${esc(UI.fretta)}</p><div class="poi"></div>`);
   let scappa; const via = new Promise((ok) => { scappa = ok; });
   const dado = new Dado($('.vassoio'), calmo); window.dadoDiProva = dado;

@@ -7,12 +7,13 @@ const MODI = {
   scoperto: { picchia: [1.1, 0.8], rischia: [1.8, 0.9], coperto: [0.35, 0.6] },
 };
 const mossaNuova = () => { const r = Math.random(); return r < 0.4 ? 'guardia' : r < 0.7 ? 'slancio' : 'scoperto'; };
-const medie = (gap, modo, mossa) => [0, 1].map((k) => Math.round([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((a, n) => a + esitoRound(gap, n, modo, mossa)[k], 0) / 10)); // quello che succede di solito
-// gap = tuo Attacco - Attacco del nemico; n = cifra del dado (lo 0 vale 10). Restituisce [Vita persa dal nemico, Vita persa da te].
-function esitoRound(gap, n, modo = 'picchia', mossa = 'guardia') {
+const medie = (gap, modo, mossa, scudo) => [0, 1].map((k) => Math.round([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((a, n) => a + esitoRound(gap, n, modo, mossa, scudo)[k], 0) / 10)); // quello che succede di solito
+// gap = tuo Attacco - Attacco del nemico; n = cifra del dado (lo 0 vale 10); scudo = danni in meno a colpo, ma uno passa sempre. Restituisce [Vita persa dal nemico, Vita persa da te].
+function esitoRound(gap, n, modo = 'picchia', mossa = 'guardia', scudo = 0) {
   const [fai, prendi] = MODI[mossa][modo];
   const dado = n === 0 ? 10 : n, tot = dado + Math.max(-12, Math.min(12, gap)) / 2;
-  return [Math.max(0, Math.round(tot * 1.1 * fai)), dado === 10 ? 0 : Math.round(Math.max(0, Math.min(8, Math.round((11 - tot) * 0.45))) * prendi)];
+  const preso = dado === 10 ? 0 : Math.round(Math.max(0, Math.min(8, Math.round((11 - tot) * 0.45))) * prendi);
+  return [Math.max(0, Math.round(tot * 1.1 * fai)), preso > 1 ? Math.max(1, preso - scudo) : preso];
 }
 
 // Chi c'è di fronte: figura, posizione e grandezza sul palco
@@ -47,7 +48,7 @@ class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore),
 
   annuncia(mossa) { const p = { guardia: 'fermo', slancio: 'carica', scoperto: 'ferito' }[mossa]; if (this.calmo) this.fN.subito(p); else this.fN.posa(p, 70, 11); } // si vede prima che cosa sta per fare
   async round(n, modo, mossa) {
-    this.fretta = 1; const [dN, dE] = esitoRound(this.eroe.attacco - this.nemico.attacco, n, modo, mossa);
+    this.fretta = 1; const [dN, dE] = esitoRound(this.eroe.attacco - this.nemico.attacco, n, modo, mossa, this.eroe.scudo);
     const mio = () => this.attacco(this.fE, this.fN, this.nemico, dN, 1), suo = () => this.attacco(this.fN, this.fE, this.eroe, dE, -1);
     const primo = dN >= dE ? mio : suo, secondo = dN >= dE ? suo : mio;
     await primo(); if (this.nemico.vita > 0 && this.eroe.vita > 0 && (dN >= dE ? dE : dN) > 0) await secondo();

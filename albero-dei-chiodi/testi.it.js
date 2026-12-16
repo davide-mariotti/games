@@ -1,6 +1,8 @@
 // Tutti i testi. Per un'altra lingua basta un file uguale con i testi tradotti. Un paragrafo che comincia con [condizione] si vede solo se è vera.
 window.TESTI = {
   "interfaccia": {
+    "ritira": "Ritiri il dado",
+    "ritiraNota": "Una volta sola in tutto, e ti tieni quello che viene",
     "titolo": "L'Albero dei Chiodi",
     "sottotitolo": "Libro primo. Cinque fuochi",
     "inizia": "Comincia",
@@ -112,7 +114,7 @@ window.TESTI = {
     "lacci": ["Lacci", "Nodi, trappole e cena: quando c'è da mangiare non consumi razioni."],
     "fiuto": ["Fiuto", "Senti gli agguati e chi si nasconde. +1 Attacco quando te l'aspettavi."],
     "sentieri": ["Sentieri vecchi", "Leggi strade, tracce e scritte che gli altri hanno dimenticato."],
-    "conciata": ["Pelle conciata", "+1 Vita a ogni sezione senza scontri."],
+    "conciata": ["Pelle conciata", "Ogni colpo che prendi in uno scontro fa un danno in meno."],
     "mano": ["Mano da macello", "+2 Attacco, se hai un ferro in mano."],
     "testa": ["Testa dura", "Incubi e richiami ti scivolano via, e la Ruggine sale di meno."],
     "olio": ["Grasso e fuoco", "Sai cosa brucia, e quanto. +2 Attacco dove c'è da bruciare."],
@@ -463,7 +465,7 @@ window.TESTI = {
       "scelte": ["Non dici niente"]
     },
     "38": {
-      "text": "Prima mangi, seduto sul bordo: a pancia vuota certe cose non si guardano.\n\nÈ un pozzo asciutto. Scende in mezzo alle radici, e le radici sono grosse come buoi e lucide dove ci hanno appoggiato le mani. C'erano dei pioli. Ce n'è ancora qualcuno.\n\n[chiave] Ulla lo fa tutte le sere, a ottant'anni, con una lanterna e una coperta.\n\nIl seguito me l'hai raccontato tu. Io lì sotto non ci sono mai voluta andare.",
+      "text": "Prima mangi, seduto sul bordo: a pancia vuota certe cose non si guardano.\n\nÈ un pozzo asciutto. Scende in mezzo alle radici, e le radici sono grosse come buoi e lucide dove ci hanno appoggiato le mani. C'erano dei pioli. Ce n'è ancora qualcuno.\n\n[chiave] Ulla lo fa tutte le sere, a ottant'anni, con una lanterna e una coperta.\n\nIl seguito me l'hai raccontato tu. Io, lì sotto, non ci metto piede.",
       "scelte": ["Ti cali con la corda", "Scendi con le mani e coi piedi"]
     },
     "39": {
