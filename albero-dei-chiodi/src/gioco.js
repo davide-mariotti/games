@@ -133,7 +133,7 @@ function ascolta(fatto) {
   for (const b of pagina.querySelectorAll('.scelta:not(:disabled)')) b.onclick = () => {
     for (const x of pagina.querySelectorAll('.scelta')) x.disabled = true;
     b.classList.add('piantato'); if (!calmo) { setTimeout(() => suoni.martello(), 90); setTimeout(() => suoni.martello(), 290); }
-    setTimeout(() => { suoni.pagina(); fatto(+b.dataset.i); }, calmo ? 0 : 560);
+    setTimeout(() => { if (!b.isConnected) return; suoni.pagina(); fatto(+b.dataset.i); }, calmo ? 0 : 560);
   };
 }
 const premi = () => new Promise((ok) => ascolta(ok));
@@ -312,9 +312,9 @@ function spala(s, t, testa, dopo, pronte) {
 // Le ciotole: le porzioni sono meno delle bocche, e si tocca chi mangia
 function ciotole(c, testa) {
   const chi = aTavola(stato), solo = chi.filter((k) => k === LIBRO.prepotente && stato.segni.includes(`fame-${k}`)), mangia = new Set(solo); let n = porzioni(stato, c), detta = ''; // il prepotente, la seconda volta, si serve da solo
-  const gr = chi.map((k) => { const [x, y] = LIBRO.gente[k], e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.setAttribute('class', 'ciotola'); e.innerHTML = ciotola(x, y, T.gente[k]); $('svg', palco).append(e); e.onclick = () => tocca(k); return e; });
+  const gr = chi.map((k) => { const [x, y] = LIBRO.gente[k], e = document.createElementNS('http://www.w3.org/2000/svg', 'g'); e.setAttribute('class', 'ciotola'); e.innerHTML = ciotola(x, y, T.gente[k].split(' ').pop()); $('svg', palco).append(e); e.onclick = () => tocca(k); return e; });
   foglio(`${testa}<p class="conto" aria-live="polite"></p><div class="bocche">${chi.map((k) => `<button type="button" data-k="${k}">${esc(T.gente[k])}${stato.segni.includes(`fame-${k}`) ? `<small>${esc(stato.segni.includes(`fame2-${k}`) ? UI.digiuno2 : UI.digiuno)}</small>` : ''}</button>`).join('')}</div><p class="esito detta" aria-live="polite"></p><div class="poi"></div>`);
-  const tocca = (k) => { if (solo.includes(k)) { detta = T.ciotole[k].solo[0]; } else if (mangia.delete(k)) detta = scegli(T.ciotole[k].no); else if (mangia.size < n) { mangia.add(k); detta = scegli(T.ciotole[k].si); suoni.acqua(); } else detta = UI.pentolaVuota; mostraTutto(); };
+  const tocca = (k) => { if ($('.piantato')) return; if (solo.includes(k)) { detta = T.ciotole[k].solo[0]; } else if (mangia.delete(k)) detta = scegli(T.ciotole[k].no); else if (mangia.size < n) { mangia.add(k); detta = scegli(T.ciotole[k].si); suoni.acqua(); } else detta = UI.pentolaVuota; mostraTutto(); };
   const scegli = (l) => l[(stato.viste.length + mangia.size) % l.length];
   const mostraTutto = () => {
     const restano = Math.min(n, chi.length) - mangia.size; chi.forEach((k, i) => { gr[i].classList.toggle('piena', mangia.has(k)); const b = $(`[data-k="${k}"]`, pagina); b.setAttribute('aria-pressed', mangia.has(k)); b.onclick = () => tocca(k); });
@@ -327,9 +327,9 @@ function ciotole(c, testa) {
 
 // Stare in piedi: il corpo pende, e si tira dall'altra parte finché non si è passati
 function equilibrio(p, testa) {
-  foglio(`${testa}<div class="tempo pende"><i></i><em></em><span>${esc(UI.equilibrio)}</span></div><div class="lati"><button type="button">${esc(UI.sinistra)}</button><button type="button">${esc(UI.destra)}</button></div><div class="svelto fermo"><i></i></div><div class="poi"></div>`);
-  if (calmo) { $('.lati').remove(); $('.poi').innerHTML = bottone(UI.passa, p.riesci); ascolta(() => vaiA(p.riesci)); return; }
-  const ago = $('.pende em'), barra = $('.fermo i'), [sx, dx] = pagina.querySelectorAll('.lati button'), qui = stato.dove; let x = 0, v = 0.12 * (Math.random() < 0.5 ? -1 : 1), spinta = 0, t = 0, prima = performance.now();
+  foglio(`${testa}<p class="nota">${esc(UI.equilibrio)}</p><div class="tempo pende"><i></i><em></em></div><div class="lati"><button type="button">${esc(UI.sinistra)}</button><button type="button">${esc(UI.destra)}</button></div><div class="svelto fermo"><i></i></div><div class="poi"></div>`);
+  if (calmo) { pagina.querySelectorAll('.nota, .pende, .lati, .fermo').forEach((e) => e.remove()); $('.poi').innerHTML = bottone(UI.passa, p.riesci); ascolta(() => vaiA(p.riesci)); return; }
+  const ago = $('.pende em'), barra = $('.fermo i'), [sx, dx] = pagina.querySelectorAll('.lati button'), qui = stato.dove; let x = 0, v = 0.12 * (Math.random() < 0.5 ? -1 : 1), spinta = 0, t = 0, prima = performance.now(); const f = Math.random() * 6;
   const tira = (q) => (e) => { e.preventDefault(); spinta = q; suoni.passo(); }, molla = () => { spinta = 0; };
   for (const [b, q] of [[sx, -1], [dx, 1]]) { b.onpointerdown = tira(q); b.onpointerup = b.onpointerleave = b.onpointercancel = molla; b.oncontextmenu = (e) => e.preventDefault(); }
   palco.onpointerdown = (e) => { const q = palco.getBoundingClientRect(); tira(e.clientX < q.left + q.width / 2 ? -1 : 1)(e); }; palco.onpointerup = palco.onpointercancel = molla;
@@ -337,7 +337,7 @@ function equilibrio(p, testa) {
   const fine1 = (dove) => { removeEventListener('keydown', tasto); removeEventListener('keyup', tasto); palco.onpointerdown = palco.onpointerup = null; palco.style.setProperty('--piega', '0deg'); if (stato?.dove === qui) vaiA(dove); };
   const passo = (q) => {
     if (!ago.isConnected || stato?.dove !== qui) { removeEventListener('keydown', tasto); removeEventListener('keyup', tasto); return; } const dt = Math.max(0, Math.min(0.04, (q - prima) / 1000)); prima = q; t += dt;
-    v += (x * 1.5 + Math.sin(t * 2.3) * 0.5 + Math.sin(t * 5.1) * 0.35 + spinta * 2.6) * dt; v *= 1 - 0.6 * dt; x += v * dt; // pende sempre di più dalla parte dove già pende
+    v += (x * 2 + Math.sin(t * 1.7 + f) * 1.2 + Math.sin(t * 3.9 + f * 2) * 0.8 + spinta * 3.4 - v * 3.4) * dt; x += v * dt; // pende sempre di più dalla parte dove già pende; misure provate con riflessi da tre a sei decimi
     ago.style.left = `${50 + Math.max(-1, Math.min(1, x)) * 47}%`; barra.style.transform = `scaleX(${Math.min(1, t / p.sec)})`; palco.style.setProperty('--piega', `${(x * 13).toFixed(1)}deg`); palco.style.setProperty('--g', Math.min(1, t / p.sec));
     if (Math.abs(x) >= 1) { suoni.tonfo(); fine1(p.fallisci); } else if (t >= p.sec) { suoni.passo(); fine1(p.riesci); } else requestAnimationFrame(passo);
   };

@@ -4,4 +4,4 @@ Object.assign(LIBRO.sezioni, {
   p2: { scena: 'salita', gesto: { nome: 'salita', volte: 4, suono: 'passo' }, finisce: true, cintura: true, scelte: [{ vai: 'rapporto' }] },
 });
 Object.assign(TESTI.sezioni, TESTI.prologo);
-AVVERSARI.lupo = [LUPO, 900, 163, 1.15];
+Object.assign(AVVERSARI, { lupo: [LUPO, 900, 163, 1.15], eco: [ECO, 900, 133, 1.25] });
