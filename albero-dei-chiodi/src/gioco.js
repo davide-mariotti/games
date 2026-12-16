@@ -21,7 +21,7 @@ function carica() {
 const righe = (t) => t.split('\n\n').map((p) => p.match(/^(?:\[([^\]]+)\] )?([^]*)$/)).filter((m) => vale(stato, m[1])).map((m) => metti(m[2], stato)), detto = (t) => righe(t)[0] || '', detti = (l) => l.map(detto); // detto: di più versioni vale la prima vera
 const paragrafi = (t) => righe(t).map((x) => `<p>${esc(x).replace(/~~(.+?)~~/g, '<s class="cavato">$1</s>')}</p>`).join(''); // ~~nome~~ si cancella mentre lo leggi
 const CHIODO = '<svg class="chiodo" viewBox="0 0 64 24" aria-hidden="true"><path class="legno" d="M0 3L9 1L7 8L10 13L6 18L9 23L0 22Z"/><path class="ferro" d="M6 12Q26 8.6 50 9.4L50 3.5Q57 4 58 12Q57 20 50 20.5L50 14.6Q26 15.4 6 12Z"/></svg>';
-const bottone = (testo, n = '', i = 0, altro = {}) => `<button type="button" class="scelta${altro.bestia ? ' bestia' : ''}" data-i="${i}"${altro.spento ? ' disabled' : ''}>${CHIODO}<span>${esc(testo)}${altro.nota ? `<small>${esc(altro.nota)}</small>` : ''}</span>${n ? `<b>${esc(n)}</b>` : ''}</button>`;
+const bottone = (testo, n = '', i = 0, altro = {}) => `<button type="button" class="scelta${altro.bestia ? ' bestia' : ''}" data-i="${i}"${altro.spento ? ' disabled' : ''}>${CHIODO}<span>${esc(testo)}${altro.nota ? `<small>${esc(altro.nota)}</small>` : ''}</span>${n && !altro.spento ? `<b>${esc(n)}</b>` : ''}</button>`;
 
 const inPrologo = () => LIBRO_N === 1 && stato?.dove[0] === 'p';
 // In alto a destra: i cinque fuochi, oppure quello che si conta in questo libro
