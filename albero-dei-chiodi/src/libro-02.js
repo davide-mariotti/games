@@ -424,7 +424,7 @@ window.LIBRO = {
     282: { scena: 'scendi6', equilibrio: { sec: 11, riesci: 385, fallisci: 387 } },
     387: { scena: 'ruzzola6', fa: { vita: -5 }, scelte: [{ vai: 385 }] },
     385: { scena: 'passo6', scelte: [{ vai: 242 }, { vai: 37 }] },
-    49: { scena: 'discesa6', giorno: true, fa: { ricorda: ['carovana'] }, scelte: [{ vai: 296 }] },
+    49: { scena: 'discesa6', giorno: true, fa: [{ ricorda: ['carovana'] }, { se: '#33&!portatore-ucciso&!portatore-fermo', segni: ['nilstelo'] }], scelte: [{ vai: 296 }] },
     296: { scena: 'nerrin6', giorno: true, scelte: [{ vai: 36 }] },
     36: { scena: 'fine62', giorno: true, fine: 'libro' },
   },
