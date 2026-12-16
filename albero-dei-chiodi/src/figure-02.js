@@ -87,3 +87,46 @@ const ORSA = (() => {
   };
   return { ...c, centro: 150, pezzi: c.pezzi.map((p) => (diverso[p.id] ? { ...p, disegno: diverso[p.id] } : p)), pose: { ...c.pose, carica: { ...c.pose.carica, bacino: -34, collo: 26, zampaA: 44, zampaAB: 56, zampaP: 34, zampaPB: 34, y: 6 }, colpo: { ...c.pose.colpo, bacino: -20, zampaA: -74, zampaAB: -30, x: 84, y: -10 }, terra: { ...c.pose.terra, collo: 56, y: 70 } } };
 })();
+
+const grigia = (pts, r, f = 1.4, w = 3.4) => `<path ${TINTA} stroke="var(--ink)" stroke-width="${w}" d="${curva(irregolare(pts, r, f))}"/>`;
+
+// Un sergente: largo, corto, abbottonato. Lo scheletro è quello dell'inquilino del relitto
+const ELMO = (r) => sagoma([[-30, -42, S], [-27, -62], [-8, -80], [14, -78], [27, -62], [35, -50, S], [10, -48], [-12, -44]], r, 0.8) + segni(taglio(-24, -52, 28, -56, 1.8, -3) + taglio(-2, -76, 2, -54, 1.2)), BAFFI = (r) => `<path ${CARTA} stroke="var(--ink)" stroke-width="2" d="${curva(irregolare([[12, -20], [22, -25], [34, -20], [40, -8, S], [28, -13], [22, -14], [12, -6, S]], r, 1))}"/>`;
+const GUARDIA = (() => {
+  const diverso = {
+    busto: (r) => sagoma([[88, 88], [64, 102], [54, 134], [58, 176], [60, 236, S], [104, 230, S], [140, 238, S], [200, 232, S], [202, 176], [206, 134], [194, 104], [170, 88]], r, 1.4) + segni(tratteggio(66, 120, 72, 214, 9, 12, 2, 1.4, r) + taglio(60, 194, 202, 190, 4.4, 4)) + segni([112, 134, 156, 178].map((y) => tondo(142, y, 3.6) + tondo(176, y - 2, 3.6)).join('') + taglio(158, 96, 160, 228, 1.6)) + `<path ${TINTA} d="${curva(irregolare([[92, 88, S], [172, 86, S], [178, 100], [134, 108], [90, 102]], r, 1.2))}"/>`,
+    testa: (r) => `<g transform="translate(132 100) scale(.94)">${testaDi(r, { capelli: 'calvo', occhi: 'bassi' })}${BAFFI(r)}${ELMO(r)}</g>`,
+    gambaA: (r) => sagoma([[130, 200], [176, 200], [172, 244], [168, 274], [184, 288], [206, 296], [208, 300, S], [134, 300, S], [136, 276], [130, 246]], r, 1.2) + segni(tratteggio(142, 214, 142, 262, 6, 18, 2, 1.5, r) + taglio(136, 270, 170, 268, 2.2)),
+  }, spada = (r) => `<path ${INK} ${BORDO} d="${curva(irregolare([[230, 176, S], [242, 176, S], [242, 198, S], [230, 198, S]], r, 0.6))}${curva(irregolare([[216, 166, S], [256, 166, S], [256, 175, S], [216, 175, S]], r, 0.6))}${curva(irregolare([[227, 168, S], [229, 52, S], [237, 34, S], [245, 52, S], [245, 168, S]], r, 0.6))}"/>` + segni(taglio(235, 60, 236, 160, 1.8));
+  return { ...EBBE, seme: 151, pezzi: EBBE.pezzi.map((p) => ({ ...p, ...(diverso[p.id] ? { disegno: diverso[p.id] } : {}), ...(p.ferro ? { ferro: spada } : {}) })) };
+})();
+
+// Quella del cortile: sull'attenti da tre inverni, con quel che resta di una giubba e i bottoni lucidi
+const SENTINELLA = {
+  terra: 300, centro: 124, seme: 157,
+  pezzi: [
+    { id: 'gambaB', su: 'bacino', perno: [104, 196], disegno: (r) => grigia([[90, 184], [118, 184], [120, 230], [112, 262], [120, 288], [138, 299, S], [86, 300, S], [94, 262]], r) },
+    { id: 'bracciaB', su: 'busto', perno: [140, 62], disegno: (r) => grigia([[126, 48], [150, 50], [166, 100], [168, 152], [150, 156], [134, 104]], r) },
+    { id: 'manoB', su: 'bracciaB', perno: [159, 150], disegno: (r) => grigia([[149, 146], [169, 146], [176, 190], [180, 224], [194, 250, S], [180, 244], [182, 264, S], [168, 248], [162, 264, S], [154, 226], [150, 186]], r, 1) },
+    { id: 'gambaA', su: 'bacino', perno: [130, 196], disegno: (r) => grigia([[112, 184], [148, 184], [150, 232], [142, 264], [152, 290], [172, 299, S], [112, 300, S], [118, 262]], r) + segni(tratteggio(120, 202, 124, 280, 8, 14, 5, 1.8, r), INK) },
+    { id: 'busto', su: 'bacino', perno: [120, 192], disegno: (r) => grigia([[90, 208], [84, 160], [84, 100], [94, 52], [116, 36], [142, 38], [156, 58], [156, 110], [150, 160], [148, 208]], r, 1.6) + segni(tratteggio(92, 150, 94, 202, 6, 14, 6, 1.8, r), INK)
+      + sagoma([[86, 62], [100, 42], [124, 34], [148, 42], [160, 64], [154, 110], [162, 146, S], [148, 134, S], [142, 160, S], [128, 140, S], [114, 166, S], [102, 144, S], [86, 158, S], [88, 100]], r, 1.6) + segni(tratteggio(92, 66, 94, 130, 7, 12, 4, 1.5, r) + taglio(128, 50, 130, 134, 1.4)) + `<path ${CARTA} stroke="var(--ink)" stroke-width="1.6" d="${[58, 78, 98, 118].map((y) => tondo(142, y, 5.4, 5.4, 9)).join('')}"/>` },
+    { id: 'testa', su: 'busto', perno: [126, 30], disegno: (r) => grigia([[108, 34], [103, 2], [108, -28], [128, -46], [148, -42], [156, -22], [168, -4, S], [160, 6], [160, 16], [146, 26], [134, 36]], r, 1) + sagoma([[100, 12], [100, -22], [116, -50], [144, -52], [154, -38, S], [128, -34], [116, -12], [112, 8]], r, 1.2) + segni(tratteggio(106, -20, 136, -46, 5, 8, 4, 1.2, r)) + segni(taglio(140, 12, 160, 11, 2.2) + taglio(136, -18, 154, -19, 2.4, -2) + taglio(128, 2, 134, 20, 1.4, 3), INK) + `<path ${CARTA} stroke="var(--ink)" stroke-width="1.8" d="${tondo(146, -11, 6, 5, 9)}"/><circle ${INK} cx="148" cy="-11" r="2.2"/>` },
+    { id: 'collare', su: 'busto', perno: [126, 34], disegno: (r) => sagoma([[98, 26, S], [150, 22, S], [153, 42, S], [98, 47, S]], r, 1) + segni(taglio(102, 33, 148, 29, 1.6) + [108, 126, 144].map((x) => tondo(x, 39, 2)).join('')) + `<path ${CARTA} stroke="var(--ink)" stroke-width="2.4" fill-rule="evenodd" d="${[...Array(8)].map((_, i) => tondo(96 - i * 5 - i * i * 0.5, 50 + i * 15, 5.6, 8.6, 8) + tondo(96 - i * 5 - i * i * 0.5, 50 + i * 15, 2, 4.6, 8)).join('')}"/>` },
+    { id: 'bracciaA', su: 'busto', perno: [112, 64], disegno: (r) => grigia([[96, 50], [126, 48], [140, 104], [142, 156], [122, 160], [104, 106]], r) + sagoma([[94, 50], [112, 40], [128, 50], [138, 88], [130, 100, S], [124, 88, S], [114, 104, S], [104, 88]], r, 1.2) + segni(tratteggio(102, 56, 112, 84, 4, 12, 4, 1.4, r)) },
+    { id: 'manoA', su: 'bracciaA', perno: [132, 154], disegno: (r) => grigia([[120, 148], [144, 146], [152, 190], [156, 226], [174, 250, S], [158, 246], [162, 268, S], [148, 252], [142, 270, S], [134, 250], [126, 266, S], [126, 228], [121, 190]], r, 1) + segni(tratteggio(128, 158, 134, 222, 7, 12, 4, 1.6, r), INK) },
+  ],
+  pose: {
+    fermo: { bacino: 0, busto: 0, testa: -4, collare: 0, bracciaA: 0, manoA: 0, bracciaB: 0, manoB: 0, gambaA: 0, gambaB: 0, x: 0, y: 0 },
+    conta: { bacino: 0, busto: 0, testa: -4, collare: 0, bracciaA: 0, manoA: 0, bracciaB: 0, manoB: 0, gambaA: -26, gambaB: 0, x: 0, y: 0 },
+    alza: { bacino: 0, busto: 0, testa: -6, collare: 0, bracciaA: -150, manoA: -20, bracciaB: -6, manoB: 0, gambaA: -4, gambaB: 4, x: 0, y: 0 },
+    collo: { bacino: 0, busto: 16, testa: -14, collare: 6, bracciaA: -10, manoA: 0, bracciaB: -14, manoB: 0, gambaA: 0, gambaB: 0, x: 0, y: 0 },
+    seduta: { bacino: 0, busto: 8, testa: 16, collare: 2, bracciaA: -14, manoA: -22, bracciaB: -18, manoB: -20, gambaA: -82, gambaB: -78, x: 0, y: 94 },
+    carica: { bacino: -4, busto: -12, testa: 6, collare: -2, bracciaA: -138, manoA: -20, bracciaB: -30, manoB: -30, gambaA: -10, gambaB: 12, x: -22, y: 0 },
+    colpo: { bacino: 6, busto: 24, testa: -12, collare: 6, bracciaA: -56, manoA: -10, bracciaB: -20, manoB: -14, gambaA: -24, gambaB: 22, x: 74, y: 4 },
+    parata: { bacino: -2, busto: -4, testa: 6, collare: 0, bracciaA: -70, manoA: -80, bracciaB: -60, manoB: -70, gambaA: -6, gambaB: 8, x: -10, y: 0 },
+    ferito: { bacino: -8, busto: -20, testa: -16, collare: -4, bracciaA: 24, manoA: -10, bracciaB: 30, manoB: 0, gambaA: -14, gambaB: 4, x: -36, y: 2 },
+    stanco: { bacino: 0, busto: 6, testa: 10, collare: 2, bracciaA: -4, manoA: 0, bracciaB: -6, manoB: 0, gambaA: -4, gambaB: 4, x: 0, y: 0 },
+    terra: { bacino: -4, busto: 12, testa: 18, collare: 4, bracciaA: -20, manoA: -6, bracciaB: -24, manoB: -8, gambaA: -92, gambaB: 78, x: -20, y: 96 },
+  },
+};
