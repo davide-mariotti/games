@@ -349,7 +349,7 @@ window.TESTI = {
       "scelte": ["Ti allontani piano"]
     },
     "16": {
-      "text": "«Mia madre non l'ho conosciuta» dice Grette, e continua ad affettare.\n\n«Rideva sempre. Ti contava i bottoni in mano, e uno te lo nascondevi.»\n\nIl coltello si ferma.\n\nGlielo dici tutto: il carretto, la corda, il banco, che cosa aveva nello stomaco. Lei ti lascia finire. Poi va a prendere la scatola di latta, apre il coperchio col coltello e conta ad alta voce.\n\n[sestobottone] Arriva a cinque. Il sesto glielo metti davanti tu.\n\n[!sestobottone] Arriva a sei. Ricomincia, e arriva a sei.\n\n[sepolta] «Dove l'hai messa?» Dietro la bottega, sotto l'ontano. Grette annuisce, stacca dal muro quel cappotto che le arriva ai piedi e se lo mette.\n\n[!sepolta] «E il grasso?» dice. Tu guardi per terra, e tanto le basta. Va alla porta del cortile, dove c'è il secchio per stasera, e ci appoggia sopra una mano aperta.",
+      "text": "«Mia madre non l'ho conosciuta» dice Grette, e continua ad affettare.\n\n«Rideva sempre. Ti contava i bottoni in mano, e uno te lo nascondevi.»\n\nIl coltello si ferma.\n\nGlielo dici tutto: il carretto, la corda, il banco, che cosa aveva nello stomaco. Lei ti lascia finire. Poi va a prendere la scatola di latta, apre il coperchio col coltello e conta ad alta voce.\n\n[sestobottone] Arriva a cinque. Il sesto glielo metti davanti tu.\n\n[!sestobottone] Arriva a sei. Ricomincia, e arriva a sei.\n\n[sepolta] «Dove l'hai messa?» Dietro la bottega, sotto l'ontano. Grette annuisce, va alla porta della cucina, stacca quel cappotto che le arriva ai piedi e se lo mette.\n\n[!sepolta] «E il grasso?» dice. Tu guardi per terra, e tanto le basta. Va alla porta del cortile, dove c'è il secchio per stasera, e ci appoggia sopra una mano aperta.",
       "scelte": ["La lasci stare", "«E sul traghetto c'è inciso il tuo nome»", "«Stasera non ammazzate quell'altra subito»"]
     },
     "17": {
@@ -1531,7 +1531,7 @@ window.TESTI = {
       "scelte": ["Rientri"]
     },
     "313": {
-      "text": "Ti resta in mano la cintura.\n\nL'ha lavato benissimo. Lo mette a sedere sul bordo, gli pettina i quattro capelli che ha, gli abbottona la camicia, che lui da solo abbottonava sempre storta. Poi si guarda intorno per farlo vedere a qualcuno, e ci sei tu.\n\nTorna sotto. È giorno, e ha sonno.\n\nIl chiodo Wim lo tiene nel pugno. Gli apri un dito alla volta.\n\n[!primo-a] Pell, sul muretto, ha smesso di canticchiare. Scende, si mette di fianco a suo padre e gli prende l'altra mano.",
+      "text": "Ti resta in mano la cintura.\n\nL'ha lavato benissimo. Lo mette a sedere sul bordo, gli raddrizza il colletto, gli abbottona la camicia, che lui da solo abbottonava sempre storta. Poi si guarda intorno per farlo vedere a qualcuno, e ci sei tu.\n\nTorna sotto. È giorno, e ha sonno.\n\nIl chiodo Wim lo tiene nel pugno. Gli apri un dito alla volta.\n\n[!primo-a] Pell, sul muretto, ha smesso di canticchiare. Scende, si mette di fianco a suo padre e gli prende l'altra mano.",
       "scelte": ["Te ne vai"]
     },
     "314": {
@@ -1859,7 +1859,7 @@ window.TESTI = {
       "scelte": ["Scendi"]
     },
     "394": {
-      "text": "Le radici si afflosciano tutte insieme e lui ci resta in mezzo, piccolo, con le sue sciarpe. Respira ancora. Dal basso, per un momento, il caldo aumenta, e qualcosa di grande cambia posizione.\n\n«Adesso chi tiene?» dice Holm.\n\nCi mette un po', ma le radici ricominciano a tirare: una, poi due, poi le altre. Tengono meno di prima. Questo lo sa lui e lo sai tu, e la cassa adesso si può aprire.",
+      "text": "Le radici si afflosciano tutte insieme e lui ci resta in mezzo, piccolo, con le sue sciarpe. Respira ancora. Dal basso il caldo aumenta, e qualcosa di grande cambia posizione.\n\n«Adesso chi tiene?» dice Holm.\n\nCi mette un po', ma le radici ricominciano a tirare: una, poi due, poi le altre. Tengono meno di prima. Questo lo sa lui e lo sai tu, e la cassa adesso si può aprire.",
       "scelte": ["Ti infili"]
     },
     "395": {
