@@ -25,6 +25,10 @@ window.TESTI2 = {
     "passa": "Passi"
   },
   "sezioni": {
+    "2": {
+      "text": "Sette passi, mette avanti la mano, e la porta c'è. Si gira. Sette passi, e c'è il tavolo.\n\n«Nonno» dice Inge, «dove» e Liv: «devi andare?»\n\n«Da nessuna parte» dice Matts. «Imparo la casa.»\n\nTi prendono per le maniche, una di qua e una di là. Diglielo tu, che deve mangiare. A loro dice che ha già mangiato, e dopo la sua ciotola ce l'ha in mano un altro.",
+      "scelte": ["«Matts» gli chiedi, quando siete soli, «a cosa ti serve la porta?»", "«Di notte legategli uno spago al piede» dici alle gemelle"]
+    },
     "3": {
       "text": "[conlui] Prima passa quello col cappello, che è stretto. Poi tocca a te, che sei un armadio, e i piedi restano fuori.\n\n[!conlui] Entri un pezzo alla volta, e l'ultimo pezzo sono i piedi.\n\nAdesso fermo. Respira quando respira lei.",
       "tieni": ["È come stare contro un forno che russa.", "Sposta una zampa, e la zampa adesso ce l'hai sul petto.", "Ti annusa i capelli, dormendo, e starnutisce. Ti asciughi dopo.", "Dice una cosa, nel sonno, da orsa. Dal tono ci vorrebbe una risposta."]
@@ -37,9 +41,21 @@ window.TESTI2 = {
       "text": "In tre non ci si sta, quindi ci state. Tolk dorme con un occhio solo. Quello col cappello non russa, non parla e non si muove, però è freddo come un attrezzo lasciato fuori, e un pezzo per volta il caldo te lo porta via tutto.\n\nVerso mezzanotte ti accorgi che non trema più. A quel punto tremi tu.",
       "scelte": ["Ti chiamano per il turno di guardia"]
     },
+    "6": {
+      "text": "«Gli anni sono i suoi» dice Runa. «Il prosciutto è mio.»\n\nHa ragione lei; il che, in una pentola, non fa brodo.",
+      "scelte": ["Aspetti che vada dai muli, e glielo prendi", "La lasci seduta dov'è"]
+    },
     "7": {
       "text": "La prendi per la sciarpa, poi per i capelli, poi finalmente per un braccio. Lei il baule non lo molla: ha la cinghia girata intorno al polso, e ti tocca tirare su tutti e due.\n\nLa slitta resta appesa di traverso. La fune passa fra le mani di quello col cappello, che stringe finché non fuma, e va giù lo stesso: piano, coi sacchi in ordine. Dopo un bel po' si sente l'acqua.\n\n«Grazie» dice Runa.\n\n«Grazie non si mangia» dice Kaspar.",
       "scelte": ["Tiri il fiato, seduto sul baule"]
+    },
+    "8": {
+      "text": "Di giorno si vede cosa ha fatto la neve: la casa non c'è più, c'è una gobba col camino in cima. E tutto intorno alla gobba, per la notte intera, ha camminato qualcuno con quattro dita.\n\n«Quella» dice Tolk, «sono quattrocento libbre di carne.»\n\n(Quattrocento! Addirittura.)\n\nIl vecchio Brack ha già in mano lo spiedo, Jorn ha la corda, e tutti e tre guardano te, perché uno che legga le orme ci vuole. Sopra le vostre teste, intanto, il tetto fa un rumore di barca. Quello col cappello studia le travi, e va a cercare una pala.",
+      "scelte": ["Vai a caccia con loro", "Resti, e sali sul tetto con lui"]
+    },
+    "9": {
+      "text": "Di notte lo abbraccia e di giorno ci sta seduto; ma tu sei uno del mestiere, e di te si fida.\n\nIl gelo ha aperto una doga. Nella fessura c'è del sale, e sotto il sale un filo di carne scura, che tiri fuori con l'unghia. Il manzo ha il filo grosso. Il maiale l'ha corto, e unge. Di questa, in dodici anni di bottega, ne hai tagliata più di tutte le altre messe insieme: è carne di bestia. E da quest'autunno sai anche che cos'era, prima, una bestia.\n\nDalla stalla tornano dei passi larghi, e qualcuno che chiama «caro amico» un mulo.",
+      "scelte": ["Glielo dici in faccia", "Rimetti il sale al suo posto, e ti siedi sul barile"]
     },
     "10": {
       "text": "A metà strada Eik ti dice, con molta educazione, che i piedi non ci sono più. Gli levi gli stivali. Ci sono; però sono di cera, e quello destro, in punta, sta diventando nero.\n\nLa bacchetta l'ha voluta subito. Se l'è rimessa nello stivale vuoto.",
@@ -48,6 +64,13 @@ window.TESTI2 = {
     "12": {
       "text": "Lo dice quello col cappello. L'aveva già detto due volte, e alla terza si mette in mezzo a tutti e lo urla: «Il bambino! Dov'è il bambino?»\n\nSi girano verso la slitta, dieci teste insieme. Nessuno guarda chi è stato a parlare.\n\n«Ma il conto torna» dice il vecchio Brack.",
       "scelte": ["Vai a vedere sulla slitta"]
+    },
+    "15": {
+      "text": "«E dov'è, il mio chiodo?»\n\nNon lo sai. Ce l'avrà qualcuno, dici.\n\nLui ci pensa. Poi si mette le mani sotto le ascelle, al caldo, una cosa che da due giorni si dimenticava di fare.",
+      "scelte": ["Verso l'alba smette il rumore"]
+    },
+    "16": {
+      "text": "Sul tetto ci sono due braccia di neve, e sotto la neve c'è il ghiaccio, che è vecchio e non ha mai avuto simpatia per nessuno. Salite dalla botola, lui davanti con la pala, tu dietro."
     },
     "20": {
       "text": "Non serve a niente, ma la resina smette di colare.\n\nDue tacche, pensi. Chi aveva due tacche te l'hanno detto, o l'hai visto, oggi, stasera. È un pensiero facile, ce l'hai lì. Prima ti scaldi un po', poi lo vai a dire a qualcuno.",
@@ -67,6 +90,10 @@ window.TESTI2 = {
     },
     "27": {
       "text": "Sono tre, grigi, magri, con la testa più grossa del resto. Due tengono Maren contro la mangiatoia. Il terzo, quello che comanda, ha già scelto il mulo; quando entrate si volta e cambia idea, perché tu sei più largo.\n\nSverre va verso gli altri due agitando la torcia e urlando cose che non c'entrano niente, tipo «fuori di casa». A te resta quello grosso."
+    },
+    "29": {
+      "text": "«Quando succede» dice poi, «mio fratello prende lo spiedo. È il suo mestiere, ed è bravo. Però dopo qualcuno glielo racconta, chi ero, e a lui resta.» Si sente che si sta strofinando le mani. «Fallo tu. Prima. Che tanto te lo dimentichi.»",
+      "scelte": ["«Va bene»", "«No. Riprendiamo il tuo chiodo, e a Nerrin c'è un albero»", "Respiri piano, da uno che dorme"]
     },
     "30": {
       "text": "Scrive al buio, con la lingua fra i denti, e ci mette così tanto che gli chiedi se sta facendo un disegno. Quando ti ridà il taccuino le righe sono due e vanno in salita.\n\nNon le leggi adesso. Le leggerà domani uno che si chiederà chi le ha scritte, e quello sei tu.",
@@ -145,6 +172,10 @@ window.TESTI2 = {
       "text": "Corri, e nella neve alta correre vuol dire cadere in avanti molte volte. Lui non ti insegue: ti viene dietro con calma, come si va dietro a un bambino che non vuole mettersi a letto.\n\nTi ributti nella tua tenda, sotto la coperta, con gli stivali. Dopo un po' la coperta te la sistemano. Tieni gli occhi chiusi così forte che al mattino ti fanno male.",
       "scelte": ["Aspetti che venga giorno"]
     },
+    "61": {
+      "text": "Pesa poco, e tira come un mulo.",
+      "tieni": ["Una gomitata sui denti. Poi un'altra, più in basso.", "«Ha una mano fredda» dice. «Una sola.»", "Fuori battono due volte, piano, su una slitta vuota.", "Ti pianta un ferro da calza nel braccio, perché era quello che aveva in mano."]
+    },
     "62": {
       "text": "Non vuole farti male. Vuole che ti siedi; e siccome è grande quanto una stalla, la differenza la senti poco."
     },
@@ -168,6 +199,10 @@ window.TESTI2 = {
       "text": "Gratti piano, con l'unghia, come si fa coi vetri.",
       "dopo": "Avrà venticinque anni, i baffi curati, la faccia di uno che aspetta il cambio. La carta sono lettere, legate con lo spago. «A Maren» c'è scritto su tutte. Sono undici, una al mese. Non le aveva spedite perché le portava lui: stava andando a casa.\n\nL'ultima è dell'inverno passato.\n\nMaren è di sette mesi. Fai il conto. Poi ti rimetti il guanto.",
       "scelte": ["Prendi le lettere", "Gliele lasci"]
+    },
+    "71": {
+      "text": "Matts stasera ha voglia di parlare di casa. Le case di Nerrin le fa tutte, in fila, venendo su dal ruscello: chi ci sta dentro, che porta ha, se il cane morde.\n\n[eiksalvo] Eik gli tiene il conto sulla bacchetta. «Ventisei» dice alla fine.\n\n[!eiksalvo] «Ventisei» dice Inge alla fine, perché le sa a memoria.\n\n«Ventisette» dice Matts; e si ferma, che non se l'aspettava nemmeno lui. Ce n'è una chiusa, davanti all'Albero. Dalla porta saranno cinque passi. Ci passava tutte le mattine, diceva buongiorno, e gli rispondevano in tre. «Una non smetteva mai di parlare» dice. «La sentivi dal ruscello.»\n\nE chi erano? Matts apre la mano, e la richiude. «Buongiorno, dicevo» ripete.\n\n(Quella sera il fumo andava dritto. Sul camino ci ho passato la notte.)",
+      "scelte": ["Coprite la brace, e andate a dormire"]
     },
     "72": {
       "text": "Dormi benissimo. Sogni una cucina, una donna di spalle, una porta che dà su un albero; e stavolta la porta la chiudi, e ti rimetti a letto, e fa caldo.\n\nTi sveglia uno schiaffo di neve in bocca. Non senti più le orecchie, e un piede ci mette parecchio a rispondere.\n\n[conlui] Quello col cappello ha gli occhi aperti. Non ha dormito, non trema, e quando lo tocchi ritiri la mano.",
@@ -230,6 +265,10 @@ window.TESTI2 = {
       "text": "Te la tira fin sotto il mento. Te la rimbocca da una parte, poi dall'altra, coi gesti di chi l'ha fatto mille volte e non ha mai smesso di farlo; e aspetta. Tu guardi l'interno delle palpebre.\n\nIl passo riparte. Il canto riparte. Ci mette molto tempo a diventare piccolo.\n\n(Stavo fra gli alberi dalla sua parte, e gli ho fatto vedere i denti. Mi ha guardato come si guarda il cane di casa.)",
       "scelte": ["Non dormi più fino a mattina"]
     },
+    "88": {
+      "text": "[gelo-voto] A notte fonda bussano, dalla parte della stalla, all'altezza del tuo orecchio. Fra un'asse e l'altra c'è una fessura, e nella fessura c'è una voce.\n\n[!gelo-voto] A notte fonda quello col cappello ti tocca una spalla. Ha la mano fredda, e la ritira subito.\n\n«Dimmi come mi chiamo.»\n\nLui lo sa. Ma se te lo dice lui, ti spiega, non vale; è come farsi il solletico da soli.\n\n[conesse] Comincia per esse. Questo ce l'hai scritto.\n\n[ric-muro] Ti vengono in mente un muro e delle tacche che salgono.",
+      "risposte": ["sverre", "sverre brack", "brack sverre"]
+    },
     "89": {
       "text": "Le tende sono quattro. Le gemelle si mettono il nonno in mezzo. Maren si prende Eik e le altre donne; il vecchio Brack sta con Jorn, che parla nel sonno e rilancia; Kaspar dorme sulla sua slitta, abbracciato al barile. Da te ci sono Tolk e il suo fagotto a forma di spada.\n\nQuando tutti hanno finito di sistemarsi, quello col cappello è ancora fuori, in piedi, con la coperta sotto il braccio. Nella conta dei posti non c'era.\n\n[gelo-acqua] I vestiti non gli si sono asciugati. Se muove le braccia, scricchiola.",
       "scelte": ["Gli dai la tua coperta buona", "Lo tiri dentro da voi, schiena contro schiena", "«Vicino ai muli si sta caldi»"]
@@ -237,6 +276,10 @@ window.TESTI2 = {
     "90": {
       "text": "È un bel fuoco, si lascia guardare. Quando rialzi gli occhi parlano del tempo, e quello col cappello è andato a vedere i muli. Ce ne sono quattro. Li conta, li riconta, dice il totale a voce alta.",
       "scelte": ["È ora di dormire"]
+    },
+    "91": {
+      "text": "Quando gli arriva la tazza, Eik la passa. Sale in piedi sulla panca e vi conta uno per uno con la bacchetta, picchiando sul petto, così che si senta. Arriva a quello col cappello, e la bacchetta la lascia lì.\n\n[luisolo] «Questo mi ha tenuto i piedi» dice. «Sulla pancia. Tutta la notte.»\n\n[conlui] «Questo è venuto a prendermi» dice. «Voi no.»\n\n[!luisolo&!conlui] «Questo ha tenuto su la lanterna» dice. «Voi eravate seduti.»\n\nPoi scende. «Quindi è un numero» dice, «e i numeri non si mettono in stalla.»\n\nJorn guarda nella tazza. Intanto che Eik contava, qualcuno ci aveva già lasciato cadere un sasso. Chiede di chi è. Non è di nessuno.",
+      "scelte": ["Dormite, tutti nella stessa stanza"]
     },
     "92": {
       "text": "Adesso viene il difficile: in una buca chi si addormenta bene non si sveglia. Bisogna dormire male.",
@@ -257,6 +300,10 @@ window.TESTI2 = {
     "97": {
       "text": "«In due si vede il doppio» dice lui, e si lega il cappello sotto il mento con un pezzo di spago. Kaspar augura buona fortuna a te.\n\n[nils] Aud ti ferma per la cintura. Ti mette in mano una manopola: rossa, sinistra, con un buco sul pollice, così piccola che sembra quella di una bambola. «Se ha freddo» dice. La teneva in tasca, e ormai ha la forma della tasca.\n\nFuori, dopo tre passi, la Tasca non c'è più.",
       "scelte": ["Cerchi la strada da cui siete venuti"]
+    },
+    "98": {
+      "text": "Il vecchio Brack ne ha infilato un altro, e il resto ha cambiato programma per la giornata. Tornate con un lupo appeso a un palo a testa in giù.\n\n«Sarà duro» dice Jorn. Che non lo mangia non l'ha detto nessuno.\n\nDelle quattro dita nessuno parla più.",
+      "scelte": ["Tornate alla casa, che è quasi buio"]
     },
     "99": {
       "text": "«Niente» ripete il vecchio. Si lecca il dito e non trova niente da contare.\n\nAllora ti guarda la mano sinistra, quella con l'anello. Ci mette un po'. E fa una cosa che in dodici anni non gli hai mai visto fare: ti sorride. «Vieni lo stesso» dice. «Fra vecchi amici.»\n\n[ottanta] Te l'aveva detto lui, a Hask: chi porta quell'anello al dito, il capitano Rauk lo paga ottanta. Vivo.\n\nSverre ha smesso di tirare la cinghia. Guarda suo fratello, poi guarda te, e apre la bocca. Il vecchio gli chiede se per caso i sacchi si caricano da soli.",
@@ -282,6 +329,10 @@ window.TESTI2 = {
       "text": "«Braccio di ferro» dice Maren.\n\nLe fai notare che è di sette mesi.\n\n«Mica lo faccio con la pancia» dice, e appoggia il gomito sulla balla. In questo viaggio ha già battuto Kaspar, i due carrettieri che sono tornati indietro ieri, e Jorn Vesk, che adesso tiene i dadi con la sinistra.",
       "tieni": ["«Mio marito dice che esagero» ti racconta, senza un filo di affanno.", "«È soldato. Non scrive da un anno, ma lui scrive poco.»", "«Mi sa che è un maschio. Tira calci come una mula.»", "«Ci stai mettendo impegno?» ti chiede."]
     },
+    "107": {
+      "text": "«~~Sverre~~» dici.\n\nTi è uscito tutto intero, e non sai da dove. Nel buio lui smette di respirare, poi ricomincia, forte, dal naso.\n\n«Dillo un'altra volta.»\n\nApri la bocca. Non c'è più. C'era, e ci giri intorno con la lingua, come dove ti hanno tolto un dente.\n\n«Non fa niente» dice lui. «Una l'ho sentita.»",
+      "scelte": ["Sta zitto per un pezzo"]
+    },
     "108": {
       "text": "«Sei quello di nessuno» dice Matts, che ti ha riconosciuto dal passo. Ci ha pensato tutta la notte, perché vuole aiutarti: non sarai mica di quelli della fornace? Stavano fuori dal paese, magari li ha saltati. «Le finestre, da voi, com'erano? Con le imposte o con le pelli?»\n\nCon le imposte, dici.\n\n«Allora no. Alla fornace avevano le pelli.» Si sporge dal mulo e ti dà due colpetti sulla testa. Proverà con un'altra casa: ne ha parecchie, e fino a Nerrin c'è tempo.",
       "scelte": ["Avanti, verso la gola"]
@@ -289,6 +340,14 @@ window.TESTI2 = {
     "109": {
       "text": "Starnutisci anche tu.\n\nIl fiato dell'orsa si ferma a metà. Poi si accendono due occhi, molto vicini, di una che non ha chiesto niente a nessuno e si trova un macellaio nel letto.",
       "scelte": ["Il gancio, e in fretta"]
+    },
+    "112": {
+      "text": "Dai muli, prima o poi, ci deve andare anche una sposa. Ci metti meno di quello che ci vuole a dirlo: coperchio, sottana, vestito. Al posto del prosciutto infili un ciocco, perché il baule pesi uguale, e ti accorgi che le tue mani ci avevano pensato prima di te.\n\nRuna torna, ci si risiede sopra e si allarga.\n\nAgli altri racconti che l'hai trovato in stalla, dietro la mangiatoia, di qualcuno dell'anno passato. Ci credono tutti. Runa ti ascolta fino alla fine, con molta attenzione, e poi ti fa i complimenti per la fortuna.",
+      "scelte": ["Torni dagli altri"]
+    },
+    "113": {
+      "text": "Ti sveglia il silenzio: non nevica più. Dalla stalla arriva uno spiffero. La botola del fienile è aperta, e lì sotto c'è Dagny, col cappuccio su, che si lega le racchette.\n\n«C'è un buco di mezza giornata» dice. «Salgo al forte. Da sola ci arrivo.» Il ferro quassù lo ritira il capitano Rauk, e lo paga. Voi, col passo che avete, muovetevi domani: dopodomani ne viene giù dell'altra.\n\nHa le mani impegnate, e ti porge un involto di cuoio. «Reggi.»",
+      "scelte": ["Reggi", "Reggi, e intanto lo apri"]
     },
     "114": {
       "text": "Lo pulite insieme, il ramo. Il ghiaccio viene via a pezzi lunghi; sotto, il ferro è asciutto. I due chiodi sono così vicini che col pollice si toccano tutti e due.\n\n«Di notte, al campo» dice Sverre, «lui russa, e io penso: se smette, lo sveglio. Ogni notte. Magari fra un po' si può anche smettere, no?» Poi scende dal ceppo, e il ceppo si tiene un pezzo dei suoi pantaloni.",
@@ -303,9 +362,22 @@ window.TESTI2 = {
       "text": "Di luce ce n'è per mezz'ora. Il solco entra in un bosco di abeti bassi, piegati dalla neve fino a toccare terra con la punta, e lì dentro il vento passa sopra e fa un rumore di gente che parla in un'altra stanza. Poi è buio, e il solco lo senti solo coi piedi.",
       "scelte": ["Continui coi piedi", "Scavi una buca, e aspetti giorno", "Da sotto una radice esce aria tiepida. Guardi"]
     },
+    "118": {
+      "text": "La neve vecchia si taglia a blocchi e si butta di sotto. La casa, a ogni blocco, respira.",
+      "dopo": "Intorno al camino le lastre sono asciutte, e c'è un posto consumato, largo quanto te e mezzo, dove qualcuno si è seduto tante volte con la schiena contro la pietra. Accanto ci sono degli ossi di lepre, in fila, dal più piccolo.\n\n(Con la schiena contro un camino si sta benissimo. Provate.)",
+      "scelte": ["Provate"]
+    },
+    "119": {
+      "text": "Jorn rovescia la tazza sul tavolo. I chicchi sono quattro.\n\nUno dei sassi l'ha messo il vecchio Brack. L'ha messo parlando d'altro, senza guardare, come si butta via una cosa che si ha in tasca.",
+      "scelte": ["Ti alzi anche tu, e prendi la coperta", "«È solo una notte» dici"]
+    },
     "120": {
       "text": "Alla Tasca ci arrivi con le dita chiuse così forte che per aprirle ti devi aiutare coi denti. Trecentotredici, pensi. Poi avrà finito i numeri, o gli sarà venuto sonno.",
       "scelte": ["Entri, dietro agli altri"]
+    },
+    "121": {
+      "text": "«È andata a male» dici, e prima che qualcuno si avvicini ad annusare l'hai già rotolato fuori e rovesciato nella neve. Il sale la scioglie. Va giù tutto quanto, piano, sempre più sotto.\n\nNon discute nessuno: se non la mangia un macellaio.\n\nKaspar ti raggiunge in cortile e vuole sapere, sottovoce, chi gliela paga. Gli dai sei rami. Ne valeva duecento, dice. «Era buona.»\n\n«Lo so» dici tu.\n\n[zittokaspar] «Avevamo un accordo» dice Kaspar, e si vede che gli dispiace proprio.",
+      "scelte": ["Mangiate quello che c'è"]
     },
     "124": {
       "text": "«Se ti dico una cosa» fa quello col cappello, nel buio, «domattina non te la ricordi. Quindi te la posso dire.»\n\nPer dodici anni la cassetta della decima l'ha portata lui. Suo fratello ha sempre le mani piene. Un chiodo lo sa come funziona; e ieri mattina, mentre caricavate, è andato a guardare l'albero dietro la legnaia. C'era il suo ceppo. C'era il suo pezzo di stoffa. Dove stava lui c'era un buco.\n\n«Ci si mette un po'» dice, «a capire che è il proprio.»",
@@ -322,6 +394,9 @@ window.TESTI2 = {
     "127": {
       "text": "La strada gira su sé stessa, e a ogni giro la Posta Bassa è un po' più piccola, sempre con lo stesso filo di fumo. Davanti vanno il vecchio Brack e il mulo grigio. In mezzo ci sono le donne, il bambino, Matts a cavallo dell'altro mulo e Kaspar, che spiega a tutti come si respira in salita. Ultima, staccata di venti passi, viene la slitta del mangiare con quello col cappello.\n\nA sinistra c'è il vuoto, e c'è chi cammina e parla e chi cammina e lo guarda.",
       "scelte": ["Vai davanti, col vecchio Brack", "Resti in mezzo", "Aspetti la slitta in coda"]
+    },
+    "128": {
+      "text": "Jorn gioca contro sé stesso, ed è sotto di sei rami. La salsiccia da dove viene? Da una salsiccia più lunga, dice, e si tocca il berretto. Tu ci metti quattro rami.\n\n[primo-c] «Till le teneva nello stivale» dice. «Sapevano di Till.»"
     },
     "129": {
       "text": "«Guarda» dice Sverre, «siamo noi.» E diventa rosso, perché gli è venuta fuori una voce da bambino.",
@@ -373,6 +448,10 @@ window.TESTI2 = {
       "text": "Fuori nevica fitto. Gli altri si stanno riaddormentando, e Sverre corre dentro a cercare l'altro stivale.\n\nTu resti sulla porta della stalla a farti passare il tremito alle mani. Così la vedi: dietro la legnaia, dalla parte dell'albero, c'è una luce. È bassa, e si muove poco.",
       "scelte": ["Vai a vedere", "Sarà Gudny che prende la legna. Torni dentro"]
     },
+    "144": {
+      "text": "«Mai sentito» dice Tolk. «Mai sentito» dice Kaspar. Il vecchio Brack questa strada la fa da trent'anni e si ricorda anche come si chiamavano i muli: Eskil, no. Guarda il quattordici, guarda il tredici. «Un altro che contava col dito asciutto» dice.\n\n[!via-aud] Aud ha alzato gli occhi dai ferri. Prova a dirlo anche lei, sottovoce, due volte, come si prova una chiave. Non si apre niente, e torna a contare i punti; però ha sbagliato riga, e se ne accorge dopo mezz'ora.\n\n[via-aud] Viene giù un po' di neve dal camino, e sfrigola.",
+      "scelte": ["Torni dagli altri"]
+    },
     "145": {
       "text": "[!sera*>=1] Ci si ferma nel bosco, dentro un cerchio di abeti dove si sono fermati in tanti prima di voi: ci sono le pietre nere, e un ramo già piegato per la pentola. Prima del buio c'è da fare di tutto, e voi avete le mani che avete.\n\n[sera*>=1&!sera*>=2] Le tende sono su, quasi dritte. C'è ancora luce per una cosa.\n\n[sera*>=2] Il vecchio Brack batte il mestolo contro la pentola. Dal suono si capisce quanto è vuota.",
       "scelte": ["Vai a fare legna con quello col cappello", "Aud sta prendendo le misure alla mano di Eik", "Dagny si è seduta fuori dal cerchio, da sola", "Tolk lega delle latte a una corda, intorno al campo", "Tocca a te dividere la cena"]
@@ -389,9 +468,18 @@ window.TESTI2 = {
       "text": "Prendi l'altra corda. Quello col cappello ti dice grazie, e lo dice in un modo che ti giri a guardarlo: avrà vent'anni, ha una manica strappata dal gomito in giù e le mani nude, blu, girate nella fune.\n\nParla di quello che c'è: la fibbia, il ghiaccio, i muli, che stanotte li ha contati toccandoli sul naso. Ti dice anche come si chiama. Te lo dice tre volte, in mezzo ad altre cose, e tutte e tre le volte tu dici «ah», e dopo un po' gli chiedi come si chiama.\n\n(Io l'ho sentito benissimo, e non te lo dico. Se vuoi arrabbiarti, aspetta ancora un paio di capitoli: ci sarà di meglio.)",
       "scelte": ["«E tu con chi viaggi?»", "Gli dai i tuoi guanti", "Ti avvicini, e tiri su col naso", "Provi a tenerti in testa il nome"]
     },
+    "150": {
+      "text": "[datouno] «Uno me l'avevi già dato tu» dice, mentre chiude la sacca. «Questo non mi serviva.» Si guarda la cordicella. «Però il nodo c'è.»\n\nSe ne va sulla neve nuova, piccola e grigia, con un passo che non affonda. In cima alla gobba si ferma e si guarda il polso. Poi riparte, più svelta.\n\n[saputo] Nel palmo hai un segno tondo, con due righe sotto. Per l'ora di colazione, che non c'è, è già andato via.\n\n[!saputo] Nell'involto c'era un chiodo: lo hai sentito dal peso. Di chi, non gliel'hai chiesto.",
+      "scelte": ["Rientri"]
+    },
     "151": {
       "text": "Il vecchio Brack sta contando i sacchi. Arriva in fondo alla fila, si lecca il dito, torna indietro.\n\n«Sei» dice.\n\n«Sette» dice Sverre, piano, e il vecchio fa finta di averlo detto lui.\n\nPoi vede te. «Dodici rami» ti fa, «e cammini in coda, che puzzi.» È la stessa voce con cui per dodici anni ti ha venduto bestie di palude; la stessa puzza, anche, a voler essere giusti. «Mangi quello che mangiano gli altri. Se resti indietro resti indietro.»",
       "scelte": ["Paghi dodici", "«Otto, e cammino dove mi pare»", "«Ti serve un macellaio?»", "«E se non ho niente?»"]
+    },
+    "152": {
+      "text": "Tre giri di laccio. Dagny ha la testa bassa, sulle racchette.\n\n[dagnysa] Cioè, ti ha visto benissimo. Ha ricominciato un nodo che era già fatto.",
+      "dopo": "C'è un chiodo. Un cerchio storto, due tacche sotto, e un filo di stoffa impigliato nella ruggine. Se lo stringi in mano, sai di chi è.",
+      "scelte": ["Lo stringi in mano", "Richiudi il cuoio"]
     },
     "154": {
       "text": "È giorno. O almeno è bianco, e prima era nero.",
@@ -406,10 +494,19 @@ window.TESTI2 = {
       "text": "È ancora buio quando ti svegli, e hai una cosa da dire a ~~Sverre~~. Una cosa facile. Riguardava lui, e un albero, e bisognava dirgliela prima che facesse giorno.\n\nIl ceppo nel camino si spacca in due.\n\nDi cosa stavi parlando?\n\nVicino a te dorme uno col cappello sulla faccia. Avrà vent'anni. Ieri sera, a tavola, non l'avevi notato.",
       "scelte": ["Ti alzi, che gli altri stanno già caricando"]
     },
+    "159": {
+      "text": "Tagliata piccola, con le cipolle, fa un odore che chiudono tutti gli occhi. «Vitello» dice Jorn. «Ma che vitello!»\n\nKaspar ti strizza l'occhio, e tu giri il mestolo. Conti i giri.\n\nQuello col cappello si avvicina, annusa, e torna a sedersi vicino alla stalla, più lontano che può. Non sa perché, dice, e chiede scusa al cuoco.\n\n(Quella notte ho dormito lontano.)",
+      "scelte": ["Dividi"]
+    },
     "160": {
       "text": "Si scava dove il vento non guarda, ci si infila coi piedi avanti e si chiude con lo zaino.",
       "dopo": "[conlui] In due ci state, purché non si giri nessuno dei due.\n\n[!conlui] Ci stai giusto tu. Sa di ferro, e di quando da bambino si leccava la neve; se l'hai mai fatto, questo non te lo ricordi.",
       "scelte": ["«Parla» gli dici, «se no ci addormentiamo»", "Aspetti giorno"]
+    },
+    "161": {
+      "text": "La catena, il cerchio, il coperchio.",
+      "dopo": "Sale. Sotto il sale ci sono dei pezzi grandi, scuri, fatti da uno che sapeva tagliare. Ne tiri su uno.\n\n[barilesai] Lo sapevi da ieri. Ieri, però, non c'era la pentola sul fuoco.\n\n[!barilesai] La mano non ci mette niente, a riconoscerla: in dodici anni di bottega ne ha tagliata più di tutte le altre messe insieme. È carne di bestia. E da quest'autunno sai anche che cos'era, prima, una bestia.\n\nIntorno al tavolo hanno già tutti la ciotola in mano.",
+      "scelte": ["«Questa era gente» dici", "La tagli a pezzi, piccoli, e la metti nella pentola", "«È andata a male» dici"]
     },
     "163": {
       "text": "[!kas*>=1] «Per te, prezzo di montagna» dice Kaspar. Il prezzo di montagna è più alto, perché siamo in montagna.\n\n[kas*>=1] «Ottima scelta» dice Kaspar. Lo dice ogni volta, e l'ha detto anche a uno che ha preso una corda e se n'è pentito.\n\nSul fondo della slitta c'è un barile legato con tre giri di catena. Quello, dice, è già venduto.",
@@ -427,9 +524,18 @@ window.TESTI2 = {
       "text": "Guardano tutti la parete di fondo. Di là c'è il recinto, e dopo il recinto il bosco.\n\nAppoggi la fronte alle assi. Da una fessura entra aria, e nell'aria c'è cane bagnato; solo che alla Posta Bassa di cani non ce n'è. Sono tre, forse quattro, e aspettano che si spengano le luci.\n\nLo dici a Maren. Lei smette di canticchiare, va a prendere un forcone e se lo mette accanto, sotto la coperta, come uno scaldino.",
       "scelte": ["Torni vicino alla lanterna"]
     },
+    "168": {
+      "text": "Ci ha scritto chiunque ci sia rimasto chiuso: col coltello, col carbone, e uno, a giudicare dal risultato, coi denti.",
+      "cerca": [["Una scritta ordinata", "«Eskil. 14.» Sotto, con un altro coltello, qualcuno ha corretto: 13."], ["Delle tacche che salgono", "Dodici, una per inverno. Accanto alla più bassa c'è scritto «Sverre B., anni 9». Quello col cappello ci sta appoggiato con la schiena, e la più alta gli arriva giusta sopra la testa."], ["Un nome enorme", "«BRACK», storto, alto mezzo braccio. Il vecchio te lo indica dal tavolo: l'ha fatto a quindici anni, ubriaco, e ne va ancora fiero."], ["Un consiglio", "«La porta per ultima.» Parlava della legna, secondo te."], ["Un cerchio, in basso", "Dietro la catasta, dove non guarda nessuno, ci sono due lettere dentro un cerchio solo. Una è un'acca. L'altra se l'è mangiata il fumo. (Su questa non dico niente.)"]],
+      "scelte": ["«Chi era Eskil?» chiedi", "Torni dagli altri"]
+    },
     "169": {
       "text": "Smette di lamentarsi quasi subito, perché lì è ancora caldo. Tu ti metti dall'altra parte, voltato.\n\nPer un pezzo si sente che succhia. (Da dentro. Io, da fuori, ho sentito anche quando ha smesso.)",
       "scelte": ["Ha smesso di nevicare"]
+    },
+    "170": {
+      "text": "Ti fa vedere la salsiccia da lontano, per cortesia, e la rimette nel berretto.\n\nPoi guarda i quattro rami. «Con questi» chiede, «quassù cosa ci compro?» Non gli risponde nessuno. Li rimette in fila sul tavolo e ricomincia a perdere contro sé stesso.",
+      "scelte": ["Torni dagli altri"]
     },
     "171": {
       "text": "Ride, dentro la sciarpa. Poi smette e ti chiede se parli sul serio.\n\nTu parli sempre sul serio. È la tua disgrazia.\n\n«Sono forte» dice Runa, come se lo stesse dicendo a qualcun altro. «So cucire, so leggere. So fare il sapone. So tenere i conti meglio di quello là.» Quello là è il vecchio Brack, e la gara è facile. «Intanto ci arrivo, a Velm. Poi vediamo che porta.»",
@@ -438,6 +544,22 @@ window.TESTI2 = {
     "172": {
       "text": "Se la gira intorno due volte e diventa un fagotto con sopra un cappello. Il fagotto trema ancora un po'; poi smette.\n\nTu dormi col giaccone e basta. I rammendi li senti tutti, e potresti dire in che anno li hai fatti.",
       "scelte": ["Chiudi gli occhi finché non ti chiamano per il turno"]
+    },
+    "173": {
+      "text": "A ogni nome ci pensa seriamente, come uno che si prova una giacca.\n\n«No» dice. «Però il secondo era bello.» Si tira su la coperta. «Domani te lo richiedo.»\n\n(Te lo potevo dire io. Ho anche aperto la bocca.)",
+      "scelte": ["Sta zitto per un pezzo"]
+    },
+    "174": {
+      "text": "Dagny rifà il giro, e stavolta conta le ciotole. Poi i cucchiai. Arriva a quello col cappello, che sta rompendo una cassetta per il fuoco, e si ferma lì.\n\nLui se ne accorge. Si toglie il cappello, come fa tutte le volte che qualcuno lo guarda, e aspetta.\n\nDagny rimette l'involto in fondo alla sacca, e ci mette sopra i guanti. «Di solito» dice, dopo un bel po', «quando succede io sono già via.»",
+      "scelte": ["Torni dagli altri"]
+    },
+    "177": {
+      "text": "[camoscio] Un camoscio, diviso per quelli che siete, fa tre ciotole buone.\n\n[carnelupo] Il lupo bolle da due ore, e la forchetta ancora rimbalza.\n\nNon basta, e lo vedete tutti, perché state tutti guardando la pentola. Allora Kaspar si alza e si mette una mano sul cuore. Lui non è uomo, dice, da veder patire degli amici quando ha in casa un barile di vitello. Lo fa rotolare in mezzo alla stanza. Qualcuno applaude. Tolk tira fuori di nuovo la pentola grande.\n\n«Tu che sei del mestiere» ti dice Kaspar, e ti dà la chiave della catena.\n\n[zittokaspar] Te la tiene in mano un po' più del necessario.",
+      "scelte": ["Apri"]
+    },
+    "180": {
+      "text": "Il gancio entra, e si ferma dove si deve fermare, perché il mestiere le tue mani lo sanno.\n\nNon fa nessun verso. Si gira, ti prende il polso, e di quel polso potrebbe fare quello che vuole. Ti guarda. Guarda il giaccone, che ha un bottone slacciato. Poi ti lascia, si toglie il gancio da sola, lo pianta nel larice perché tu non lo perda, e se ne va in salita. Dove passa, la neve resta rossa.\n\n«Perché non ti ha ammazzato?» chiede Jorn.\n\nIl vecchio Brack dice che c'è un camoscio. Lo dice due volte.",
+      "scelte": ["Tornate col camoscio"]
     },
     "181": {
       "text": "«Magari» dice Runa. Avvolge il ritratto in una sottana e lo rimette via, a faccia in giù.\n\n[lacci] Il coperchio del baule resta su un po' troppo, e tu hai un naso che per la cena non sbaglia. Nel corredo, in fondo, avvolto nel vestito bianco, c'è un prosciutto.\n\n[fiuto&!lacci] Dal baule aperto esce un odore di lavanda, e sotto la lavanda un altro, molto migliore. Runa chiude svelta.",
@@ -454,9 +576,17 @@ window.TESTI2 = {
     "185": {
       "text": "Le parti le fai tu: sei macellaio, e un macellaio le fa giuste. L'ha detto Kaspar, che sperava in un'altra conclusione.\n\n[!morto-runa] Il vecchio Brack mette in fila le ciotole di Gudny. «Tredici» dice, e ne ha messe quattordici.\n\n[morto-runa] Il vecchio Brack mette in fila le ciotole di Gudny: quattordici. Ne toglie una. «Dodici» dice, e ne restano tredici.\n\nLa zuppa non basta. Si sapeva già dal rumore."
     },
+    "186": {
+      "text": "Crac.\n\nSi volta, e di quattro che siete guarda uno solo. Ha gli occhi chiari. Si pulisce le mani nella neve, prima una e poi l'altra, e se ne va in salita, senza correre. Il vecchio Brack tira lo spiedo, e prende un larice.\n\nIl camoscio è rimasto lì. I tagli sono dritti, e la pelle è piegata da una parte. Il vecchio Brack ci gira intorno due volte. «Questa» dice, «è stata a bottega da un macellaio.»\n\n«Hai pestato un ramo» ti dice Tolk.\n\nCapita, dici.",
+      "scelte": ["Tornate col camoscio"]
+    },
     "188": {
       "text": "Il canto fa il giro del campo, al passo. Si ferma, riparte, si ferma un'altra volta.\n\nQualunque cosa sia, tieni gli occhi chiusi.",
       "tieni": ["Un passo pesante, poi un pezzo di silenzio, poi quello che si porta dietro.", "Si è fermato alla tenda delle gemelle. Qualcuno tira su una coperta, e la liscia.", "Si è fermato da Aud. Lì ci mette di più, e non si sente nessuna coperta.", "Adesso è qui. Sa di cuoio freddo. Una mano molto grande cerca il bordo della tua coperta."]
+    },
+    "189": {
+      "text": "L'acqua di ieri, bollita un'altra volta, la chiamate brodo.\n\nKaspar batte il cucchiaio sul tavolo. Non è per cattiveria, dice; e quando Kaspar comincia così Maren si alza, per avere le mani libere. Però c'è una ciotola in più. C'è dal primo giorno. Fa il giro del tavolo col cucchiaio: quelle due stanno col nonno, quella sta con la pancia, il signore sta per conto suo e ha pagato. Arriva a quello col cappello, e il cucchiaio resta per aria.\n\n«E lui con chi sta?»\n\n«Con te, credevo» dice Jorn al vecchio Brack.\n\n«Con me?» dice il vecchio Brack.\n\nIn stalla, propone Kaspar. Mica fuori: in stalla, e la sua parte si divide. Si vota con la tazza. Un chicco d'orzo vuol dire che resta, un sassolino vuol dire stalla, e i chicchi poi si recuperano.\n\nQuello col cappello si è alzato in piedi. «È giusto» dice, e guarda te.",
+      "scelte": ["«È mio nipote. Ve l'ho già detto»", "Eik sale sulla panca", "Parli tu, prima che giri la tazza", "Metti dentro il tuo chicco, e passi la tazza"]
     },
     "190": {
       "text": "A un certo punto Tolk ti prende per il gomito e indica la cresta. Lassù, sul bianco, si muove un puntino; e dietro il puntino, a una certa distanza, ce n'è un altro molto più grosso.\n\n«Quello davanti viene dal forte» dice Tolk. «Tre passi e si abbassa, tre passi e si abbassa. Glielo insegnano i primi giorni.»\n\n«E quello dietro?»\n\nTolk si ripara gli occhi con la mano. «A quello non ha insegnato niente nessuno» dice, e da un soldato è un complimento.",
@@ -469,9 +599,16 @@ window.TESTI2 = {
     "192": {
       "text": "Ti sei alzato e hai camminato fuori dalla luce, e quando ti hanno chiamato col tuo nome ti sei girato per cortesia, come ci si gira quando chiamano un altro.\n\nAlla neve ci si abitua presto. Al freddo anche. Da lontano si sentiva la carovana che si contava: ogni volta le veniva un numero diverso.\n\nCammini bene, adesso, su quattro. Chi non si abitua, qui, sono io."
     },
+    "193": {
+      "text": "Il vecchio Brack mette in fila le ciotole. Ce n'è sempre una di troppo, e ormai la mette in fondo senza guardarla.\n\n(Chi ha già saltato te l'ho segnato accanto al nome. Con le facce sei bravo, coi conti un po' meno.)"
+    },
     "194": {
       "text": "Eik dice un altro numero. Ricominciate insieme, dal fuoco, tu in un senso e lui nell'altro; e a metà del giro uno dei muli attraversa il solco, ci si ferma in mezzo e fa quello che fanno i muli al mattino.\n\n«Le avevo tutte» dice Eik, e guarda il mulo a lungo.",
       "scelte": ["Il vecchio Brack sta guardando il cielo"]
+    },
+    "195": {
+      "text": "Jorn rovescia la tazza sul tavolo. I chicchi sono più dei sassi, di due. Kaspar li riconta, e sono ancora di più, di due.\n\n«Grazie» dice quello col cappello a tutti, sassi compresi. Poi va a prendere la legna, che non sarebbe il suo turno.",
+      "scelte": ["Dormite, tutti nella stessa stanza"]
     },
     "196": {
       "text": "Il vecchio Brack vi mette in fila in cortile e vi conta, col dito bagnato che va da una faccia all'altra. Arriva in fondo. Si guarda il dito.\n\n«Tredici» dice.\n\nPoi aspetta, con la testa un po' girata, come chi è abituato a sentire una voce a quel punto. Dalla fila non parla nessuno.\n\nEik guarda la sua bacchetta. Guarda voi. Passa l'unghia sulle tacche, una per una, e quando arriva in fondo ricomincia."
@@ -479,6 +616,10 @@ window.TESTI2 = {
     "198": {
       "text": "Il vento vi arriva in faccia, da sinistra. Sull'ultima slitta, in cima ai sacchi, hanno messo Eik, dentro a tutte le coperte che avanzavano. Aud ha chiesto due volte se non era meglio tenerlo in mezzo agli altri. Kaspar le ha spiegato il baricentro.\n\nStringi la corda, e basta. Finché tira, davanti c'è qualcuno.",
       "tieni": ["La corda tira. Dietro la voce di Eik dice «trecentododici».", "Qualcuno canticchia, lontano: due note lunghe. Sarà Maren, pensi, che in salita ha ancora il fiato per cantare.", "«Trecentotredici.» A destra passa una roccia scura, con la forma di un'incudine.", "La corda tira. Dietro c'è il vento."]
+    },
+    "201": {
+      "text": "Se la toglie dal berretto, e si capisce che lì dentro ci stava al caldo. Te la dà. La riprende, la annusa un'ultima volta, te la ridà.\n\nÈ una razione: una ciotola in più, se domani sera la metti nella pentola.",
+      "scelte": ["Torni dagli altri"]
     },
     "202": {
       "text": "Va e torna di corsa.\n\n«Quattordici ciotole» dice, «e quattordici cucchiai. Quindi o ho ragione io, o ha ragione Gudny.» E siccome è un bambino preciso lo va a riferire al vecchio Brack; il quale gli spiega che una ciotola di scorta ci vuole sempre, poi conta i cucchiai e annuncia che sono dodici.\n\nEik torna e non dice niente. La bacchetta se la rimette nello stivale, com'era.",
@@ -517,6 +658,10 @@ window.TESTI2 = {
       "text": "Gudny tiene la Posta Bassa da sola da quando suo marito è andato a cercare un mulo, undici anni fa. Il mulo è tornato.\n\n«Quattordici posti pagati, quattordici ciotole» dice, e le mette in fila sul tavolo, col rumore di chi dà le carte. «Me le presta la casa, fino a Nerrin. Se al ritorno ne manca una, il vecchio Brack me la ripaga sulla schiena.»\n\nIn un angolo Jorn Vesk gioca a dadi da solo.\n\n[primo-c] Ha due dadi sul tavolo e ne usa uno. L'altro era di Till. Quando ti vede lo copre con la mano.\n\n[!primo-c] Suo fratello Till è rimasto a Hask, per via del punteggio: secondo lui stavano undici a nove.",
       "scelte": ["Chiedi a Gudny com'è la strada", "Ti siedi con Jorn: cinque rami", "L'aiuti a portare in tavola le ciotole"]
     },
+    "212": {
+      "text": "[nodi] Alla Posta erano trentuno. Te lo ricordi perché li stavi contando, e ti aveva corretto lei.\n\n[!nodi] Al polso ha una cordicella tutta nodi. Alla Posta erano trentuno, dice, e li conta ogni sera.\n\n«Trentadue» dice Dagny. L'ultimo è più chiaro; la corda, lì, non ha fatto in tempo a sporcarsi. «L'ho fatto io. Li tiro così, io.» E quando? Mah. Per strada no.\n\n[datouno] Dalla sacca tira fuori due involti di cuoio. Uno lo rimette via, perché di quello sa da dove viene. L'altro lo pesa sul palmo.\n\n[!datouno] Dalla sacca tira fuori un involto di cuoio, e lo pesa sul palmo.\n\n«Qui c'è un chiodo. Quindi manca qualcuno.» Guarda la stanza, una faccia alla volta. «A te, chi manca?»",
+      "scelte": ["«Nessuno. Ci siamo tutti»", "«C'è sempre una ciotola di troppo»"]
+    },
     "213": {
       "text": "È un cappello a tesa, leggero, e tutto intorno la neve è liscia come una tovaglia. Gli altri sono già venti passi più avanti. Dove c'è un cappello, di solito, sotto c'è uno.",
       "dopo": "Per primo trovi un pugno, chiuso, col pollice infilato dentro. Poi il braccio; poi lo tiri su tutto intero, e lui tossisce, sputa, ti si aggrappa al bavero.\n\n«L'hai sentito anche tu» dice. «Mi ha chiamato.»\n\n«Chi?»\n\n«Mio fratello.»\n\nGli rimetti il cappello in testa. Dentro c'era rimasta della neve, che gli cola giù per il naso, e a lui non importa.",
@@ -526,13 +671,24 @@ window.TESTI2 = {
       "text": "Mulo, lana bagnata, e il sapone di uno che ieri si è lavato apposta. Sotto c'è della resina: di larice, freschissima, tanta, come se avesse dormito con la testa contro un tronco appena inciso.\n\n[lanterna] Quell'odore ce l'avevi sulle mani stanotte. Te le annusi. Adesso sanno soltanto di te.\n\nLui aspetta che tu abbia finito. Dev'essere abituato a cose più strane.",
       "scelte": ["«E tu con chi viaggi?»", "Ha le mani blu. Gli dai i tuoi guanti"]
     },
+    "215": {
+      "text": "L'orzo sta in un secchio, e si vede il fondo del secchio. C'è un formaggio piccolo, che ha preso il gelo. Ci sono quattro cipolle.\n\n[slittasalva] C'è il sacco dei fagioli, che ha rischiato di finire nel torrente, e da allora lo trattate tutti con rispetto.\n\n[slittapersa] I fagioli sono in fondo al Salto. Kaspar lo dice ad alta voce, una volta, guardando il soffitto.\n\n[carneorsa] Poi ci sei tu, che metti sul tavolo la carne dell'orsa. Non ti chiede niente nessuno.\n\n«Stasera si mangia» dice il vecchio Brack. «Domani si beve l'acqua della pentola. Dopodomani si mangia un'altra volta, e poi basta.»\n\nMatts di inverni così ne ha contati parecchi, e la regola te la spiega lui, sottovoce. A saltare una cena, in tutto il viaggio, si arriva lo stesso, magri. A saltarne due ci si addormenta, e da lì in poi non serve neanche più mangiare. «Chi ha saltato al campo» dice, «la sua l'ha già spesa.»",
+      "scelte": ["Prendi il mestolo"]
+    },
     "216": {
       "text": "Ti mordi la lingua. La domanda resta appesa alla roccia finché non se la prende il vento, e tu continui a camminare con la bocca piena di una parola corta.\n\n(La risposta era sì: l'avevi chiusa. Come faccio a saperlo è una cosa che per adesso mi tengo.)",
       "scelte": ["Avanti, un piede dopo l'altro"]
     },
+    "219": {
+      "text": "Slega lo spago e se lo mette in tasca, perché è buono. Poi le conta. «Undici» dice.\n\nLe legge in piedi, tutte di fila, e muove le labbra; nella quarta, a quanto pare, c'è qualcosa da ridere. Sull'ultima ci mette più che sulle altre dieci.\n\n«Stavo andando a dirglielo» dice alla fine, e si tira giù la gonna sul davanti. «Di questo. Volevo esserci, mentre faceva il conto.»\n\nIntorno ognuno ha trovato qualcosa da guardare. Le gemelle guardano la stessa trave.",
+      "scelte": ["Le racconti dov'era seduto"]
+    },
     "220": {
       "text": "È una cosa sensata, e la dici con la voce di uno che sta parlando di un altro argomento.\n\nSi risiedono. Jorn smette di scommettere. Matts chiede che bambino è, gli dicono quello che conta, e lui dice: «Ah. Quello bravo.»\n\nDopo un po' vi accorgete che entra la neve: un angolo della tela è staccato. Chi c'era lì, vicino all'uscita? Secondo Kaspar nessuno. Il vecchio Brack riconta e ne trova uno di meno; riconta ancora, e dice che qui dentro si vede male.",
       "scelte": ["Aspetti la mattina"]
+    },
+    "221": {
+      "text": "Li avevi portati dalla parte sbagliata apposta. Lo sapevi tu e lo so io. Agli altri è rimasto che eri uno che non distingueva la destra dalla sinistra, e l'hanno ripetuto anche a primavera, quando ti hanno trovato.\n\nSopra ci avevo messo dei sassi. Per i lupi, e un po' perché si vedesse che ce li aveva messi qualcuno."
     },
     "222": {
       "text": "Eik pesa come un sacco di cucchiai, e quello là dietro fa un passo ogni tre dei tuoi. La stanza è più grande di quanto sembrava, e il ghiaccio fa tre corridoi. Da dove siete entrati?",
@@ -554,12 +710,24 @@ window.TESTI2 = {
       "text": "Restano la slitta del mangiare, tirata da quello col cappello, e Runa, che spinge da sola il suo baule perché non si fida. Sono a metà quando il ponte fa un rumore corto, di osso.\n\nIl ghiaccio si apre fra loro due. La slitta scivola da una parte, Runa dall'altra; quello col cappello è in ginocchio nel mezzo con una corda per mano, e guarda te.",
       "scelte": ["Prendi la corda della slitta", "Prendi Runa", "Gli lanci la tua corda"]
     },
+    "228": {
+      "text": "Le dici della giubba, dei baffi in ordine, delle lettere legate con lo spago.\n\n«Quante?»\n\n«Undici.»\n\n«E le hai lasciate lì.»\n\nAvevi le mani occupate, dici. Maren ci pensa con l'ago per aria. «Era già per strada» dice poi. «Quello scemo mi stava venendo incontro.»",
+      "scelte": ["Le racconti dov'era seduto"]
+    },
     "229": {
       "text": "L'orsa ti ha tirato fuori dalla tana per un piede, ha sistemato gli aghi e si è rimessa a dormire. Aveva da fare: ne aveva uno da allattare.\n\nTi ho trovato la mattina dopo, sotto la radice, già coperto. Con lei non me la sono presa. Al suo posto avrei fatto uguale, e con meno ordine."
     },
     "231": {
       "text": "«Vitello di palude» dice Kaspar. «Salato. Una finezza, a Velm ci vanno matti.»\n\nDi vitelli, in palude, in dodici anni non ne hai visto uno. Ci affogano.\n\n[fiuto] Ti chini a guardare la catena e tiri su col naso. Sale, molto sale. Sotto al sale c'è un odore che conosci così bene da non riuscire a dargli un nome, come quando in mezzo alla gente incontri il fornaio senza il grembiule.\n\n[!fiuto] Kaspar ci appoggia una mano sopra, con affetto, e cambia discorso.",
       "scelte": ["Guardi il resto"]
+    },
+    "233": {
+      "text": "Aspetta che le nipoti siano lontane. Alza due dita, per dirti che le ha sentite andare via tutt'e due.\n\n«A settantotto anni uno mangia per abitudine» dice. Ti cerca il braccio, lo trova, lo stringe. «Quando esco, tu aspetta un pochino, e poi tira il paletto. Se no entra il freddo.»\n\nGli dici che nevica. Lo sa, dice; la sente.",
+      "scelte": ["Alle ragazze non dici niente", "Lo dici alle ragazze: che gli leghino uno spago al piede"]
+    },
+    "234": {
+      "text": "Quando arriva a sette, trova te. Ti mette una mano sulla faccia, ci gira intorno, si ferma sul naso. «Ah, sei tu» dice. «Di chi sei figlio non me l'hai mai detto.»\n\nFuori, quello delle slitte gli offre il braccio per salire. Matts ringrazia, e chiede se è lontano. Gli viene messa una coperta sulle ginocchia, prima da una parte, poi dall'altra, e dopo lisciata in mezzo.\n\n[mattsdetto] Aspetti un pochino, come ti aveva chiesto lui.\n\nPoi cerchi il paletto.",
+      "scelte": ["Sul paletto c'è già una mano", "Tiri il paletto"]
     },
     "235": {
       "text": "Fai venti passi nella neve alta e la luce si alza. Se ne va verso la casa, per il giro lungo, di là dal recinto. Con questa neve in faccia vedi una schiena, un bavero tirato su, e basta.\n\nCammina curvo. La lanterna la tiene con la sinistra, perché la destra se la porta alla bocca: due dita, ogni tre passi.\n\nChiami. Non si gira. Accelera, e dalla fretta sbatte contro un palo.\n\n(Chi fosse potrei dirtelo. Domattina, però, non ti servirebbe più a niente.)",
@@ -573,12 +741,19 @@ window.TESTI2 = {
       "text": "Gli altri due se ne vanno da dove erano entrati, una tavola staccata dietro le balle. Passano uno alla volta, e aspettano il loro turno.\n\nMuli, quattro su quattro. Sverre li conta, poi li conta ancora toccandoli sul naso. Ha una manica strappata dal gomito in giù e trema, e quando si accorge che trema si mette a ridere.\n\n«Fuori di casa» gli dice Maren, e ride anche lei.",
       "scelte": ["Controlli i morsi, e uscite"]
     },
+    "245": {
+      "text": "«Che parola» dice Kaspar. «A Velm è vitello. Con un altro nome non lo comprerebbe nessuno.»\n\nPoi abbassa la voce, che abbassandosi diventa ancora più gentile. Agli altri non c'è bisogno di dirlo. Anzi: fra un giorno o due potrebbe far comodo che non lo sappiano. Dalla tasca di dentro esce un vasetto di grasso, e dietro al vasetto una galletta.",
+      "scelte": ["Prendi tutti e due, e stai zitto", "«Tienitela, la galletta»"]
+    },
     "246": {
       "text": "Verso il passo il cielo ha il colore della pancia di un pesce. Il vento è caduto tutto insieme, e i muli si sono messi in fila da soli, col sedere dalla parte della montagna.\n\n«Si parte adesso» dice il vecchio Brack. «Senza colazione.»\n\nPerché, vogliono sapere tutti. Risponde Matts, che il cielo non lo vede da sei anni e ha alzato la faccia come si fa davanti a un forno. «Ne arriva una di quelle col nome» dice."
     },
     "247": {
       "text": "Il vento ti porta metà di una frase e se ne tiene l'altra metà. «...trent'anni, Brack, e lo portate...» E poi lui: «...il ragazzo non...» E lei, che parla sempre nello stesso modo: «...vero. Prima che partiamo.»\n\nUno dei pagliericci si muove. Richiudi.",
       "scelte": ["Ti rimetti giù"]
+    },
+    "248": {
+      "text": "A fare discorsi non sei capace. Il più lungo che ti ho sentito fare era a una capra.\n\nDici che ha tirato la slitta più di tutti. Dici della legna. Dici «lui», e «questo qui», perché un altro modo di chiamarlo non ti viene, e ogni volta che dici «questo qui» il discorso si restringe."
     },
     "249": {
       "text": "«È liscio» dice Dagny.\n\n«Liscio come?»\n\n«Liscio. Senza segno. Anche questo. E la cera l'avevano già aperta una volta.» Aspetta. «Sono trent'anni che Hask ci manda del ferro nuovo, Brack. E lo portate voi.»\n\nIl vecchio dice che lui la cassetta non l'ha mai guardata. È la verità, e detta così sembra la peggiore delle bugie. Poi dice un'altra cosa, più bassa: «Il ragazzo non c'entra.»\n\n«Ne serve uno vero» dice Dagny. «Prima che partiamo. Se arrivo su con questo, il capitano si prende te.»\n\n«Uno qualunque?»\n\n«Uno.»\n\nPer un pezzo si sente solo la neve che cade dal tetto. Il vecchio, credo, sta contando.",
@@ -600,6 +775,10 @@ window.TESTI2 = {
       "text": "Dagny appoggia la ciotola sul davanzale. Attraversa la sala, si ferma dietro al vecchio Brack e gli dice qualcosa in un orecchio, corto. Lui smette di raccontare a metà dell'orso.\n\nSi alza. Sverre si alza anche lui, e il vecchio gli mette una mano sulla spalla e lo rimette giù, senza dire niente, come si rimette una sedia.\n\n«La cassetta» ti spiega Sverre, piano. «Quella della decima, da Hask. Voleva vederla stasera.» E si infila il pollice dentro il pugno.",
       "scelte": ["Finite di mangiare, e andate a dormire"]
     },
+    "256": {
+      "text": "Apre il baule. Dentro c'è il vestito bianco, arrotolato stretto, e dentro il vestito c'è lui: otto libbre, nero fuori, con un nastro. Quando lo tira su, sul davanti del vestito resta una macchia d'unto grande come una mano.\n\nRuna la guarda per un pezzo. «Be'» dice. «Almeno ha già vissuto.»\n\nSono due ciotole in più, domani sera. Lo appendete alla trave di mezzo, in alto, e per il resto del giorno vi spostate tutti un po' alla volta, per averlo di fronte.",
+      "scelte": ["Torni dagli altri"]
+    },
     "257": {
       "text": "Scivoli. Finisci a cavallo di una fune gelata, con tutto il tuo peso e tutto quello di Eik, e sotto, molto sotto, si sente l'acqua che lavora. Vi tirano su in tre: uno per il bavero, uno per la cintura, e il terzo non hai visto chi era.\n\n«Per uno» decide Eik, quando ha finito di battere i denti. «Cadevamo insieme.»",
       "scelte": ["Cammini un po' storto, e guardi passare gli altri"]
@@ -608,10 +787,22 @@ window.TESTI2 = {
       "text": "Ecco la roccia fatta a incudine. Sotto, dove il vento gira al largo, la neve ha tenuto tutto: delle impronte piccole, corte, che tornano indietro molto decise.\n\n[conlui] «Qua si è fermato» dice quello col cappello. Nella neve ci sono dei buchetti in fila, fatti con la punta della bacchetta. Li conta con le labbra, e il numero non te lo dice.\n\n[!conlui] Ogni tanto si ferma. Dove si è fermato ci sono dei buchetti in fila, fatti con la punta della bacchetta: ha ricontrollato.",
       "scelte": ["Segui le impronte piccole"]
     },
+    "259": {
+      "text": "[!ric*>=1] La porta si apre in dentro, per fortuna. Dietro c'è un muro bianco con lo stampo della porta, maniglia compresa. Il vecchio Brack ci pianta un bastone per vedere quant'è spesso, e il bastone non lo ritrova più.\n\n[!ric*>=1] Oggi non si esce e non si mangia. Da qui a sera c'è tempo per quattro chiacchiere: quattro, le ho contate.\n\n[ric*>=1&!ric*>=2] Nevica ancora. Avete smesso di dirvelo.\n\n[ric*>=2&!ric*>=3] È finita la legna grossa, e Tolk ha guardato la panca. Vi siete alzati tutti dalla panca.\n\n[ric*>=3&!ric*>=4] Dal camino scende una luce grigia, la stessa da stamattina. C'è tempo ancora per una cosa.\n\n[ric*>=4] Si fa buio. È l'ora in cui negli altri posti si apparecchia.",
+      "scelte": ["Il muro accanto al camino è pieno di nomi", "Maren sta allargando una gonna", "Runa è seduta sul baule da ieri sera", "Jorn vuole giocarsi una salsiccia", "Kaspar è andato dai muli, e ti ha lasciato il barile da guardare", "Dagny, nell'angolo freddo, si conta il polso", "Matts va e viene dalla porta, e le gemelle ti fanno segno", "Vi sedete intorno al tavolo"]
+    },
     "261": {
       "text": "Si sono messi stretti, coi piedi sotto le coperte degli altri. C'è una lanterna per tutti.",
       "cerca": [["Il vecchio Brack", "È di ottimo umore. Il conto gli è venuto alla prima."], ["Kaspar", "Si stacca il ghiaccio dalla barba, e lo offre in giro da bere."], ["Matts", "«Quanti ne ha presi?» chiede. Nessuno, gli dicono. Ci resta un po' male per la bufera."], ["Inge e Liv", "Due. Le conti un'altra volta, per sicurezza, e sono sempre due."], ["Maren", "Canticchia. Sono due note anche le sue, però più corte, e una più sporca dell'altra."], ["Tolk", "Sta vicino alla tela, con la mano dove i falegnami non la tengono."], ["Jorn Vesk", "Scommette contro sé stesso su quando smette. Si è già dato due a uno."], ["Aud", "Ha in mano una coperta, vuota. La piega, la riapre, ci guarda dentro."], ["Dagny", "In piedi. Si toglie la neve dal mantello un fiocco alla volta."], ["Quello col cappello", "Muove la bocca da un pezzo. Indica la slitta, poi la tela, poi la slitta."]],
       "scelte": ["«Manca qualcuno» dici"]
+    },
+    "263": {
+      "text": "«Ah, già» dice Maren. «Il nipote.» E si risiede.\n\nKaspar vorrebbe sapere perché un nipote non mangia dalla ciotola dello zio. Non lo ascolta nessuno. Sono così sollevati di sapere di chi è, che il vecchio Brack gli dà una pacca sulla schiena. «Ti somiglia» dice Matts, che non ci vede.\n\n«Zio» dice quello col cappello, molto più tardi, dal pavimento. E basta.",
+      "scelte": ["Dormite, tutti nella stessa stanza"]
+    },
+    "268": {
+      "text": "I muli stavolta non si spostano, forse perché ci sei tu, e di te hanno una paura che conoscono. Vi sdraiate in mezzo. A starci appiccicati scaldano davvero; puzzano, anche, e il più vecchio, dormendo, si lamenta di qualcuno.\n\nDopo un po' quello col cappello comincia a battere i denti. È una buona notizia. Stamattina non li batteva.",
+      "scelte": ["Dormite, per quello che si può"]
     },
     "269": {
       "text": "«Il corredo» dice Runa. Poi, siccome la guardi: «E va bene. Anche un ritratto.»\n\nTe lo mostra. È un bell'uomo, coi baffi e una mano sul fianco. Si chiama Osk, fa il candelaio a Velm, e fra dieci giorni sarà suo marito. Non l'ha mai visto in altro modo.\n\n«Guarda la cornice» dice Runa.\n\nLa cornice è tarlata. I baffi sono di una moda che portava tuo nonno, se hai avuto un nonno.\n\n«Trent'anni, secondo me» dice lei. «Trent'anni li hanno lasciati fuori.» Si tira su la sciarpa. «Tu sei sposato?» e ti guarda la mano.\n\n«No» dici.\n\n(Su questa risposta non dico niente.)",
@@ -641,9 +832,21 @@ window.TESTI2 = {
       "text": "È acquavite di ginepro, e brucia anche nelle orecchie.\n\n«Di scorta» dice il vecchio Brack, del bicchiere. Beve. Poi, siccome la valle è grande e fa venire voglia di raccontare, ti parla di un capitano che una volta gli ha chiesto i conti di tre anni, tutti insieme. Lui i conti non li sa fare; questo però te lo dice solo perché siamo sopra la nebbia.\n\n«E come te la sei cavata?»\n\nCi pensa così a lungo che il mulo si siede. «Me li avrà fatti qualcuno» dice.",
       "scelte": ["Avanti, verso la gola"]
     },
+    "277": {
+      "text": "A spiegare non sei bravo, e cominci dalla fine: da una ragazza di Hask, la figlia di un mugnaio. Poi torni indietro, all'albero, al ferro, alla gente che il giorno dopo apparecchia per uno di meno e non sa perché. Ci metti molto. L'acqua bolle, e non la toglie nessuno.\n\n«Fantasie» dice Kaspar. «Caro amico, a Velm...» e dopo Velm non gli viene più niente.\n\nIl vecchio Brack si è seduto. Di bestie, in trent'anni, ne avrà vendute duecento.\n\n«Di dov'era?» chiede Matts. Ha ancora la ciotola in mano. «Questo, dico. Di che paese?»\n\nIl barile lo riportate fuori in quattro. Il coperchio lo rimette quello col cappello, e prima di chiudere controlla che il sale copra bene dappertutto.",
+      "scelte": ["Mangiate quello che c'è"]
+    },
     "278": {
       "text": "Te l'hanno data perché il bambino non avesse freddo. La tiri fuori così, senza un motivo: rossa, piccola, col buco sul pollice. Lui si ferma con la mano già sulla tua spalla.\n\nLa guarda. Se la fa mettere sul palmo, e nel palmo quasi non si vede.\n\nPoi prende la mano destra di Eik e la gira verso la luce. È nuda. Gli prende anche la sinistra. Guarda la manopola; guarda le mani; e riconta una cosa, dentro la barba, che arriva fino a uno.\n\nLa coperta gliela toglie lui. La piega. La rimette sul posto piccolo, pronta. La manopola te la ridà, e per ridartela ti chiude le dita intorno, una per una.",
       "scelte": ["Si è spostato dalla porta"]
+    },
+    "279": {
+      "text": "La mattina del sesto giorno c'è il sole. Vi alzate uno alla volta, e chi si è alzato guarda le cuccette.\n\n[!fame2-inge&!fame2-liv] Gli stivali di Matts li trova Inge. «Sono» dice, e Liv: «puliti.» Se ne mettono uno a testa, e per tutta la mattina camminano così.\n\n[!fame2-eik&!fame2-aud&!fame2-inge&!fame2-liv&!fame2-maren&!fame2-tolk&!fame2-jorn&!fame2-kaspar&!fame2-runa] Non manca nessun altro. Il vecchio Brack vi conta due volte, perché non ci crede. I pantaloni li reggete con lo spago, ma ci siete.\n\n[fame2-eik] Eik aveva detto a tutti che aveva già mangiato. La sua tacca, sulla bacchetta, l'ha raschiata via da solo, ieri sera; stavolta l'ha fatto bene.\n\n[fame2-inge&!fame2-liv] Inge non ha finito. Liv aspetta, con la bocca un po' aperta, che cominci lei. Aspetta parecchio.\n\n[fame2-liv&!fame2-inge] «Liv» dice Inge, «alzati, che» e poi aspetta il resto.\n\n[fame2-inge&fame2-liv] Le gemelle sono in una cuccetta sola, coi vestiti scambiati, o forse no. Sulla legnaia scrivete tutti e due i nomi, e nel mezzo lasciate uno spazio.\n\n[fame2-maren] Maren canticchiava ancora verso le quattro. Poi si è sentita una nota sola.\n\n[fame2-aud&!via-aud] Aud stanotte ha finito una manopola, rossa. È una destra.\n\n[fame2-tolk] Tolk è in piedi contro lo stipite, con la faccia verso fuori. Gli avete anche parlato, per un po'.\n\n[fame2-jorn] Jorn aveva scommesso che arrivava a mattina. I soldi erano già sul tavolo.\n\n[fame2-kaspar] Kaspar è seduto sul suo sgabello, con le mani in grembo. In tasca aveva una galletta, avvolta bene. La teneva per quando sarebbe valsa di più.\n\n[fame2-runa] Runa si era messa il vestito bianco. Era la cosa più pesante che aveva.\n\n[fame2-sverre] Quello col cappello ha tolto da solo la trave che blocca la porta. Ieri sera, per metterla, ci eravate voluti in tre. Nessuno gli dice niente, e lui se la guarda in mano.",
+      "scelte": ["Attaccate i muli"]
+    },
+    "281": {
+      "text": "Matts ha passato la sua ciotola a chi gli stava accanto, e solo dopo ha chiesto chi era.\n\n[fame2-eik] Eik è andato a letto da solo, presto. Se lo chiami risponde, ma ci mette un po'.\n\n[fame2-maren] Maren dice che sta benissimo. Ha smesso di canticchiare a metà della seconda nota.\n\n[fame2-aud] Aud ha perso un punto, e non torna indietro a riprenderlo.\n\n[fame2-inge] «Ho sonno» dice Inge. Una frase intera.\n\n[fame2-liv] «Buona» dice Inge, e aspetta. «Notte» finisce poi da sola.\n\n[fame2-tolk] Tolk si è seduto con le spalle alla porta.\n\n[fame2-jorn] Jorn ha i dadi in mano da mezz'ora, e non li tira.\n\n[fame2-kaspar] Kaspar non parla. Si tiene la pancia con le due mani, molto attento, come si tiene un gatto che vuole scendere.\n\n[fame2-runa] Runa si è stesa sul baule, con la sciarpa sugli occhi.\n\n[fame2-sverre] Quello col cappello dice che fame non ne ha. Lo dice stupito: ci ha pensato, e non ne ha proprio.\n\nLe cuccette vanno ai vecchi, alle donne, e a Kaspar che c'era già dentro. Gli altri per terra, dove il camino arriva e dove non arriva. Quello col cappello aspetta che vi siate sistemati tutti; poi si guarda intorno, e di posto ne è rimasto uno, sotto la porta, dove lo spiffero ha già fatto una riga di brina.",
+      "scelte": ["Gli dai la pelle dell'orsa", "Ti ci metti tu, sotto la porta, e gli lasci il tuo posto", "«Buonanotte», e ti giri verso il fuoco"]
     },
     "284": {
       "text": "Fra gli abeti passano tre slitte legate una dietro l'altra, vuote, coi pattini lucidi. Le tira una cosa alta e curva, con le cinghie sulle spalle e la barba che arriva alle cinghie. Ogni tanto si ferma, tira fuori le mani dalla pelliccia e conta sulle dita. Arriva in fondo. Guarda le dita, e ricomincia.\n\nPoi si accorge che sei in piedi da solo, nella neve, di notte. E batte la mano sulla prima slitta: c'è posto.",
@@ -652,6 +855,18 @@ window.TESTI2 = {
     "285": {
       "text": "Quaranta passi, e vai benissimo. Al quarantunesimo il solco gira e tu no. Fai un pezzo di montagna sulla schiena, e ti ferma un albero, che è la prima cosa gentile di tutta la giornata.\n\n[conlui] Quello col cappello scende a prenderti con calma, seduto. «A mio fratello lo dico sempre» ti spiega, mentre ti leva la neve dal collo. «Di notte si perdono quelli che vanno avanti.»\n\nVa bene. Giorno.",
       "scelte": ["Scavi una buca, lì dove sei", "Da sotto una radice esce aria tiepida. Guardi"]
+    },
+    "286": {
+      "text": "La tazza fa il giro. Ogni volta si sente cosa ci cade dentro, perché un chicco d'orzo non fa rumore e un sasso sì.\n\nJorn la rovescia sul tavolo: tre chicchi. Uno è il tuo. (Te lo dico io, perché dopo te lo sei chiesto tante volte.)",
+      "scelte": ["Ti alzi anche tu, e prendi la coperta", "«È solo una notte» dici"]
+    },
+    "288": {
+      "text": "Ci mangia sopra, ci dorme sopra, e quando passa qualcuno si allarga. A due passi si capisce perché: lavanda, e sotto la lavanda un prosciutto.\n\n«È per lui» dice Runa, prima che tu apra bocca. «Se arrivi in una casa con qualcosa che pesa, pesi anche tu.»",
+      "scelte": ["«Poi vediamo che porta, hai detto alla Posta»", "«Trent'anni ti ha nascosto, quello. E gli porti anche il prosciutto?»", "Aspetti che vada dai muli, e glielo prendi", "La lasci seduta dov'è"]
+    },
+    "289": {
+      "text": "Del Ricovero io conosco il camino. Sporge dalla neve quanto basta, è di pietra, tiene il caldo fino a mattina, e da lì si sente tutto quello che succede sotto, compreso chi russa e chi fa finta.\n\nSotto c'è una stanza sola: un tavolo, otto cuccette di assi una sopra l'altra, una porta per uscire e una per andare dai muli. Kaspar ha già scelto la cuccetta. Matts gira con una mano sul muro, e conta. Dal tavolo alla porta sono sette passi; torna indietro e li rifà.\n\nIl vecchio Brack ha rovesciato i sacchi sul tavolo, perché li vedeste tutti.",
+      "scelte": ["Guardi cosa c'è"]
     },
     "290": {
       "text": "Dopo un'ora urla. Urla benissimo, con tutto il fiato, e in mezzo agli urli ti spiega che gli fanno male tutti e dieci, uno diverso dall'altro. Non hai mai sentito una notizia migliore.",
@@ -664,6 +879,10 @@ window.TESTI2 = {
     "292": {
       "text": "Il camino tira male da una parte sola, e quelli che lo sanno stanno dall'altra. Ti fanno posto.",
       "scelte": ["Vicino a Aud", "Vicino a Matts", "In mezzo alle gemelle", "Torni in cortile"]
+    },
+    "293": {
+      "text": "Con la sinistra, contro il ginocchio, e la matita buca la carta: «Il chiodo con due tacche è di quello col cappello. Si chiama Sverre. Va al forte. Riprenderlo.»\n\nDagny non guarda cosa scrivi, ma aspetta il punto. Poi si riprende il ferro.\n\nTu resti con un taccuino in mano, a leggere una riga scritta male. Il nome non ti dice più niente. Il resto è un ordine, e la calligrafia è la tua.",
+      "scelte": ["Dagny rimette via l'involto"]
     },
     "294": {
       "text": "Diventa rosso: prima le orecchie, poi il collo. Per darsi un contegno finisce la zuppa, e dopo finisce anche la tua.\n\n«Allora quando arriviamo me lo ricordi» dice. «Io, se no, mi faccio venire le paure.»\n\nGlielo ricordi tu, dici. Cosa ci vuole?",
@@ -678,6 +897,14 @@ window.TESTI2 = {
     "298": {
       "text": "«Certo» dice lui, e si attacca alla sponda dell'ultima slitta.\n\nDopo un po' ti volti, e lo vedi. La volta dopo vedi la slitta. Quella dopo ancora c'è del bianco, e per sicurezza non ti volti più.",
       "scelte": ["Avanti, testa bassa"]
+    },
+    "299": {
+      "text": "«~~Sverre!~~»\n\nViene giù la neve dal tetto. Dentro si svegliano tutti, e si sente il vecchio Brack chiedere chi è morto. Poi si apre la porta della stalla ed esce uno in calze, senza cappello, coi capelli dritti, di corsa.\n\nIntanto Dagny ti ha aperto le dita. Lo sa fare: parte dal mignolo.\n\n«Cosa c'è?» chiede lui. «Mi hai chiamato.»\n\nTi guardi la mano, che è vuota. No, dici. Non ti pare.",
+      "scelte": ["Dagny rimette via l'involto"]
+    },
+    "301": {
+      "text": "Da mangiare resta il secchio. Il Dente è lì davanti, a mezza giornata, e da un fianco gli esce un filo di fumo: il forte.\n\n«Zuppa» dice il vecchio Brack. «Il capitano è uno che dà la zuppa.»\n\n[!fame2-tolk] Tolk si tira su la sciarpa fino all'orecchio che gli manca, e va a mettersi in mezzo agli altri.\n\n[scrittonome] Apri il taccuino per segnare chi non c'è più, e trovi una riga tua. «Si chiama Sverre» leggi ad alta voce, per sentire che effetto fa. Si volta uno solo.\n\n[saputo&!scrittonome] Al forte c'è una cosa che devi fare. Te la senti nella mano; però cos'era non te lo ricordi, ed è come guardarsi il nodo al fazzoletto.\n\n«Ce l'ha lei, il mio» ti dice quello col cappello, mentre stringe una cinghia. «Il ferro, dico. Se lo riprendi prima che...» e non finisce, perché il vecchio Brack gli ha messo in mano un mulo da tenere.",
+      "scelte": ["Al forte"]
     },
     "302": {
       "text": "Gira l'asse. La pialla adesso scivola, e viene via un ricciolo lungo e intero, di quelli che i bambini si mettono dietro l'orecchio. Tolk lo guarda, gli verrebbe da metterselo, e da quella parte non saprebbe dove.\n\n«Quanto ci vuole» dice dopo un po', «perché uno la smetta di guardare le porte?»\n\nNon lo sai. Tu a casa tua dormivi con un paletto di ferro, e ci dormivi male.",
@@ -694,6 +921,10 @@ window.TESTI2 = {
     "307": {
       "text": "«Ho sbagliato» dice Eik. Ti fa vedere la bacchetta come un altro bambino farebbe vedere un ginocchio. «Quattordici. Siamo tredici. Ne ho fatta una di troppo e non so quale.»\n\nLe tacche sono quelle di ieri sera, e la tua è la più profonda. Anche tu ieri l'hai sentito, quel numero. Te lo ricordi? Ti ricordi la zuppa.",
       "scelte": ["«Raschiane via una»", "«Lasciala. Può arrivare qualcuno»", "Gli dici di andare a contare le ciotole"]
+    },
+    "308": {
+      "text": "Stavolta non fa il giro. Il ferro canta fino alla porta, si ferma lì, e aspetta.\n\nNel buio si alza Matts. Gli stivali non se li mette: li ha lasciati puliti, in fila, accanto alla cuccetta delle nipoti. Uno, due, tre. A piedi nudi non fa nessun rumore, però conta.\n\n[mattsspago] Lo spago che gli avevano legato alla caviglia adesso è legato alla gamba del tavolo, con un bel nodo.\n\n[mattsdetto] Te l'aveva detto. Sul quando era rimasto sul vago.",
+      "scelte": ["Ti alzi anche tu, e gli apri la porta", "Ti metti davanti alla porta", "Tieni gli occhi chiusi"]
     },
     "309": {
       "text": "«Mio fratello aveva la resina sugli stivali» dice. «Gliel'ho pulita io, prima che la vedesse qualcuno.»\n\nSta zitto abbastanza a lungo da farti credere che dorma.\n\n«Lui non lo sa. Se glielo dico ci resta malissimo, e poi se lo dimentica. E io glielo dovrei ridire tutte le mattine.»",
@@ -715,6 +946,16 @@ window.TESTI2 = {
       "text": "Scende a testa in giù, come fanno i ragni: una cosa lunga, pallida, con la gola gonfia e la pelle così tirata che dentro si vedono passare le voci. In paese dicono che era un banditore, uno che andava per i villaggi a gridare le notizie degli altri. Di suo, pare, non aveva mai detto niente a nessuno.\n\n«Caro amico» vi dice, con la voce di Kaspar.\n\n[rispostosi] Poi con la tua: «Sì.»\n\n[!rispostosi] Poi con quella di Eik: «Quattordici.»",
       "scelte": ["Ti metti davanti, col gancio", "Le dai qualcosa da ripetere", "Le gridi contro, e quello che gridi non è una parola", "Prendi quello col cappello per il bavero e corri"]
     },
+    "315": {
+      "text": "Li porti a destra, e camminate per un'ora. (Di questa destra, la sera, al fuoco, hai sempre detto che ti eri sbagliato. Non ci ha creduto neanche il fuoco.)\n\nIn fondo al canalone la strada finisce. C'è qualcuno che l'ha presa prima di voi, e che ha fame da più tempo.\n\n[lupomorto] Sono in due, e il posto di quello grosso l'ha preso un altro. Grosso uguale.\n\n[!lupomorto] Sono in tre, e quello grosso lo conosci già."
+    },
+    "316": {
+      "text": "Prende la ciotola e il cappello. Sulla porta della stalla si volta per la buonanotte, e siccome non risponde nessuno la dice un'altra volta, ai muli.\n\nIl suo pezzo di pavimento lo prende Kaspar, per i piedi.",
+      "scelte": ["Dormite"]
+    },
+    "317": {
+      "text": "Dove la strada gira c'è un larice con una tavola inchiodata sopra, nuova, scritta bene. Il capitano Rauk cerca un uomo: grosso, un po' curvo, barba nera con una striscia sul mento dove non cresce. Porta un gancio. Ottanta rami, se arriva vivo.\n\nVi fermate a leggerla uno per volta, con calma, e chi l'ha letta guarda le montagne.\n\n[ottanta] A Hask te l'avevano detto. Vederlo scritto fa un altro effetto: sembra di più.\n\n[!fame2-kaspar] «Caro amico» dice Kaspar, «passa avanti tu.»\n\n[fame2-kaspar] «Passa avanti tu» dice il vecchio Brack."
+    },
     "318": {
       "text": "Nella terza fila c'era un posto piccolo. Ti ci ha fatto stare lo stesso.\n\nEik l'hanno rivisto due giorni dopo, sulla strada, coi piedi neri e nessuno vicino. Ha detto che eri rimasto a fare quattordici. Io non ci volevo entrare, in quella stanza. Ci ho messo piede una notte sola, per raddrizzarti la coperta."
     },
@@ -726,9 +967,16 @@ window.TESTI2 = {
       "text": "Ti viene da sotto le costole. Lei inclina la testa, lo prova, te lo rifà uguale; tu glielo ridai. Andate avanti così per un po', da una parete all'altra, e ti accorgi che ti sta piacendo.\n\nIn alto la neve scricchiola. Lei si ritira all'indietro, adagio, senza voltarti le spalle, e quel verso continua a ripeterlo anche dopo che tu hai smesso.\n\nQuello col cappello ti sta guardando la bocca.",
       "scelte": ["Fuori, dall'altra parte"]
     },
+    "323": {
+      "text": "È l'ultima cena, prima del forte. L'orzo è finito raschiando il secchio.\n\n[prosciutto] Il prosciutto lo tagli tu, così sottile che ci si vede il fuoco attraverso.\n\nIl vecchio Brack le ciotole non le mette più in fila. Te le lascia in pila, e si volta dall'altra parte.\n\n(Chi ha già saltato te l'ho segnato. Due volte, no: ricordati cos'ha detto Matts.)"
+    },
     "324": {
       "text": "Manca poco, si vede già il cielo dall'altra parte. Allora la parete parla con la voce del vecchio Brack.\n\n«Sverre!» chiama. «Sverre, i muli!»\n\nIl vecchio Brack si guarda intorno, offeso: la voce è la sua, e quel nome in vita sua non l'ha mai detto. Vi guardate tutti, uno con l'altro. Fra voi non c'è nessuno che si chiama così.\n\nIn fondo alla fila quello col cappello ha lasciato cadere la corda. Ha la faccia girata verso la roccia e ride, con la bocca spalancata, come si ride a uno che torna.\n\n«Sono qui!» grida.",
       "scelte": ["Guardi in alto"]
+    },
+    "328": {
+      "text": "Cuce coi punti lunghi, come si rammenda una vela, e ogni tanto si dà un colpetto sulla pancia perché quello là dentro stia fermo.\n\n«A Nerrin chiedo di lui» dice. «Poi a Velm, poi al forte di Skarn. Un soldato grosso così, coi baffi: lo trovi per forza.» Fa un nodo, lo taglia coi denti. «È un anno che non scrive. Quando l'ho trovato gliela do io, la penna.»",
+      "scelte": ["Le dai le undici lettere", "«Nella stanza bianca c'è un soldato»", "Non dici niente, e ti fai rammendare il giaccone"]
     },
     "329": {
       "text": "Se li infila e non dice più niente fino alla curva. Gli stanno grandi: deve tenere i pugni chiusi per non perderli.\n\nSe li guarda. «Questi me li ricordo» fa. «Erano sul banco. Di fianco al coltello col manico rifatto.»\n\nTu di averlo avuto in bottega non te lo ricordi, e a uno così avresti detto di stare attento alla testa, che il soffitto è basso. Intanto le tue mani sono già rosse. Le infili sotto le ascelle, e tiri la slitta con le spalle.",
@@ -750,6 +998,10 @@ window.TESTI2 = {
       "text": "Togli la mano troppo presto. Lei lo sente, si tira su con tre zampe e con la quarta ti prende in pieno fianco; e dopo ci vogliono altri due colpi, che nel cortile contano tutti.\n\n«Bravo» dice il vecchio Brack. La sua metà se la sceglie con calma.\n\nC'è un bambino, lì vicino, con un cartellino cucito al bavero. Vorrebbe chiederti una cosa, si vede, ma guarda la neve intorno a te e la domanda se la tiene.",
       "scelte": ["Ti pulisci le mani e torni in cortile"]
     },
+    "334": {
+      "text": "Ci pensi troppo. Lo spiedo del vecchio Brack ti passa accanto all'orecchio, passa accanto al suo, e si pianta nel tronco. Lei lo guarda tremare. Guarda il vecchio. Poi guarda te, e decide di no.\n\nSe ne va in salita, senza correre. Il camoscio è rimasto lì, pulito, con la pelle piegata da una parte; e quando lo tirate su vi accorgete che è già diviso in pezzi da portare.",
+      "scelte": ["Tornate col camoscio"]
+    },
     "335": {
       "text": "Un tiro a testa, chi fa di più si prende tutto. Jorn appoggia il dado sul tavolo e prima di lasciarlo gli dà un'occhiata, di quelle che si danno a un cavallo.\n\n[dado] (Quello limato di Hask ce l'hai tu in tasca, e Jorn da due giorni si chiede dove sia finito.)"
     },
@@ -764,9 +1016,20 @@ window.TESTI2 = {
       "text": "«Quello tuo ce l'ha, una manopola» dici. «Guarda qui.»\n\nNon sai se capisce le parole. La mano però la capisce: prende quella di Eik, la destra, la apre, cerca fra le dita. Non c'è niente di rosso. Ci resta così male che per un pezzo guarda il pavimento.\n\nDopo si volta verso la prima fila, e ricomincia da capo, dal primo. Un conto intero: avete quello, per uscire.",
       "scelte": ["Uscite"]
     },
+    "340": {
+      "text": "La sciarpa resta dov'è. Sopra la sciarpa, gli occhi vanno alla pentola, poi alle gemelle, poi al coperchio."
+    },
     "341": {
       "text": "Li muove. Dice che li sta muovendo. Dopo un po' non ne parla più, e tu pensi che gli sia passata.\n\nAl Ricovero, più tardi, ci vorranno Maren per tenerlo, Dagny che ha la mano ferma, e il tuo coltello. «Quattro» dirà Eik, quando glielo lasciano guardare. «Da questa parte, quattro.»",
       "scelte": ["Il Ricovero si vede già"]
+    },
+    "343": {
+      "text": "Sette. Si sente la mano che trova la porta, poi il paletto, poi l'aria.\n\nFuori Matts dice buonasera, e chiede se è lontano. Non gli risponde nessuno. Una coperta si apre, e viene lisciata due volte.\n\n(Per fare finta di dormire, di solito, respiri più piano.)",
+      "scelte": ["La porta è rimasta aperta", "Ti alzi, e tiri il paletto"]
+    },
+    "344": {
+      "text": "«Grazie» dice, e dopo un minuto dorme.\n\nTu no. Tu conti le assi del soffitto, che sono diciannove, e poi le riconti partendo dall'altra parte.",
+      "scelte": ["Verso l'alba smette il rumore"]
     },
     "347": {
       "text": "Entrano i muli, entrano le slitte, entrate voi, e l'ultimo tira una tela davanti al buco. Dentro puzza di lana e di mulo. Fuori la bufera continua a bussare, come quelli che hanno dimenticato le chiavi.\n\nIl vecchio Brack si toglie un guanto coi denti e vi conta toccandovi la testa, uno per uno, perché ci si vede poco.\n\n[!morto-runa] «Tredici» dice. «Ci siamo tutti.»\n\n[morto-runa] «Dodici» dice. «Ci siamo tutti.»\n\nIl numero è giusto, e si siedono contenti. A te qualcosa non torna; ma siccome i numeri non sono il tuo forte guardi le facce.",
@@ -800,12 +1063,36 @@ window.TESTI2 = {
       "text": "Il Salto è un taglio nella montagna, largo venti passi. Ci passa sopra un ponte di corde e di assi, e d'inverno la nebbia del torrente lo copre, una notte dopo l'altra, finché di corda non se ne vede più: un ponte di ghiaccio, con dentro il ricordo di un ponte.\n\nI muli passano per primi, che non guardano giù. Poi si passa uno per volta. Eik deve andare sulle spalle di qualcuno e ha scelto te, perché sei largo.\n\n«Se cadiamo» ti chiede da lassù, già comodo, «contiamo per uno o per due?»",
       "scelte": ["«Per due. Tieniti»", "Ti levi gli stivali: coi piedi nudi la corda si sente"]
     },
+    "357": {
+      "text": "Ti passa accanto. Sale da sola, si siede dritta, si sistema la cesta sulle ginocchia; e quando arriva la coperta dice che va bene, che è della misura giusta.\n\nRipartono. Prima le slitte che cantavano erano tre. Adesso canta l'ultima, da sola, e per tutta la strada.\n\nSulla soglia, quando vai a chiudere, c'è una manopola rossa, piccola, sinistra. Non l'ha persa. L'ha messa lì.",
+      "scelte": ["Tiri il paletto"]
+    },
+    "358": {
+      "text": "«Fa freddo» gli dici.\n\n«Eh» dice Matts, «meno male.» Però si lascia riportare indietro, e rimettere giù, e ti lascia anche sistemare la coperta. Poi ti siedi con la schiena contro la porta: per uscire ti dovrebbe passare sopra.\n\nTi sveglia lo spiffero. Sei sdraiato di fianco, coperto bene, con una giacca arrotolata sotto la testa, e la porta è aperta di un palmo. Ti ha spostato lui. A settantotto anni, e senza svegliarti.",
+      "scelte": ["Sulla soglia c'è qualcuno", "Tiri il paletto"]
+    },
     "359": {
       "text": "La pialla si ferma. Tolk guarda cosa c'è fra te e la porta."
+    },
+    "360": {
+      "text": "In due ci state. Lui si toglie i guanti e appoggia le mani aperte alla pietra; dopo un po' le dita gli diventano rosse, e se le guarda contento.\n\n«Il locandiere no» dice, «che devi ridere. Uno che apre un cancello. Arriva qualcuno, è tardi, e tu sei lì.» E di giorno? «Di giorno lo vernicio.»\n\nDal bosco stanno tornando gli altri, a mani vuote, litigando. E dietro la casa, dalla parte dove non guardano, esce lei: grande, bianca di gelo, con qualcosa sulla spalla. Posa un camoscio davanti alla porta, lo raddrizza, e prima di andarsene guarda in su.\n\nQuello col cappello alza una mano. Lei ci pensa. Poi la alza anche lei, e le dita sono quattro.",
+      "scelte": ["Scendete a vedere le facce degli altri"]
     },
     "361": {
       "text": "Ci pensa. Poi ti mette le mani davanti alla faccia, tutte e due aperte. Dieci. Le chiude, ne riapre una: quattro dita, col pollice piegato.\n\nIl quarto dito, l'ultimo, lo guarda. Te lo avvicina perché lo guardi anche tu; e siccome tu non dici niente, lo piega, piano, e riprende le cinghie.\n\nHa fatto il giro di tutte le tende. La tua coperta, quando torni, è già rimboccata, senza nessuno dentro.",
       "scelte": ["Aspetti che venga giorno"]
+    },
+    "362": {
+      "text": "È in una conca, sotto un larice, e vi dà la schiena. È grande, questo bisogna dirlo; bianca dove il pelo ha preso il gelo, e scura sotto. Sta pulendo un camoscio. Lavora piano, con attenzione, e mette da una parte quello che si mangia e dall'altra quello che no.\n\nIl vecchio Brack ti tocca il gomito: prima il tuo gancio, poi il suo spiedo. Siete a sei passi.\n\n(Questo pezzo, se non ti dispiace, lo racconto in fretta.)",
+      "scelte": ["Pesti un ramo secco, forte", "Colpisci, alla spalla"]
+    },
+    "364": {
+      "text": "Le orme salgono nel bosco, comode, una dietro l'altra. Dopo mezz'ora si dividono: una fila va a destra, giù per un canalone, e quelle sono più fonde sul calcagno. È andata avanti, è tornata indietro mettendo i piedi nelle stesse buche, e poi ha saltato di lato. Un gran bel lavoro, se posso dirlo.\n\nIl vecchio Brack si gratta la barba. «Di qua o di là?»\n\nA sinistra c'è un abete scarico di neve, uno solo, e vento non ce n'è.",
+      "scelte": ["«A sinistra» dici", "«A destra» dici"]
+    },
+    "365": {
+      "text": "Ti ascolta fino in fondo. Vuole sapere se aveva la coperta, e ce l'aveva, dici: rimboccata da tutte e due le parti.\n\n«Bene» dice Maren. Cerca nella cesta finché non trova un maglione da uomo, grigio, finito da un pezzo, e te lo misura sulle spalle. «Era largo quasi come te.» Le maniche ti arrivano a metà braccio. Le tira lo stesso, forte, come se fosse colpa delle maniche.\n\nPer tutto il pomeriggio non canticchia, e vi accorgete che ci eravate abituati.",
+      "scelte": ["Torni dagli altri"]
     },
     "366": {
       "text": "Lo gira. Sul corno, vicino al bordo, qualcuno ha inciso col coltello due tacche. Sull'altro, il suo, ce n'è una.\n\n«Sarà per misurare» dice il vecchio Brack, e ci passa sopra il pollice due o tre volte, casomai la misura venisse fuori.\n\n[duetacche] Una tacca, due tacche: questa cosa ti ricorda un ramo, del ghiaccio, uno in piedi su un ceppo che diventa rosso. Poi il mulo scivola e c'è da tenere il mulo.",
@@ -827,12 +1114,24 @@ window.TESTI2 = {
       "text": "Pianti i talloni e tiri. Pesa come un bue, e viene. Ci sono dentro otto giorni di mangiare per tutti: lo pensi mentre tiri, e lo ripensi.\n\nRuna non grida. Dice «ah», come chi si è scordato una cosa a casa. Poi il baule va giù, e siccome la cinghia se l'era girata intorno al polso, va giù anche lei.\n\nQuello col cappello lo tirate su per ultimo. Ha ancora la mano aperta, e per chiuderla si deve aiutare con l'altra.",
       "scelte": ["Guardi giù. C'è solo la nebbia"]
     },
+    "371": {
+      "text": "«Allora è ancora fuori» dice Aud.\n\nSi siede per terra, sulla soglia, con la neve che le entra nella cesta. Ne fa una all'anno, dice. Ogni anno un po' più grande, perché cresce.\n\nTi ritrovi in mano la prima: rossa, sinistra, con un buco sul pollice. Le dita te le chiude lei. «Tu vai sempre a vedere» dice. «Quando ci vai, portagliela.»\n\nQuello delle slitte aspetta ancora un po'. Poi si rimette le cinghie.",
+      "scelte": ["Tiri il paletto"]
+    },
     "372": {
       "text": "Il primo colpo glielo dai nel sonno, ed è il motivo per cui dopo, quando ne parli, il primo colpo non lo racconti."
+    },
+    "373": {
+      "text": "Aud è sulla soglia, in calze, con la cesta sotto il braccio. Guarda fuori.\n\n«C'è posto» dice, senza voltarsi. «Se raccoglie quelli che restano indietro, sa dove sono.»\n\n[!nils] Parla di suo figlio. Si chiama Nils, aveva sei anni, e nove inverni fa è sparito da una slitta, qui sotto. Te lo dice in due righe, come si dice l'ora.\n\n[nils] Detta così fila. A quell'ora di notte filano tante cose.",
+      "scelte": ["Le fai vedere la manopola: «Questa l'ha vista. Nils lo sta cercando anche lui»", "«I posti piccoli li ho visti. Sono vuoti»", "La prendi per la vita, e non la lasci", "Ti sposti"]
     },
     "375": {
       "text": "«Eh» dice Sverre.\n\nGira il cucchiaio. Il vecchio, in fondo al tavolo, sta raccontando a Kaspar di quella volta dell'orso, e all'orso ha già messo due zampe in più.\n\n«Lui senza di me parte con sei sacchi» dice. «E dice che sono sette.»\n\nMa ventidue rami in una calza li ha messi via lo stesso, e stasera si è lavato le mani prima di venire a tavola, e ti ha chiesto quanto costa una porta.",
       "scelte": ["Gli dici che a Nerrin guardate insieme", "Gli dici che un fratello è un fratello"]
+    },
+    "377": {
+      "text": "Sverre. Sverre Brack, ventun anni. Ti aveva tenuto il posto a tavola. Vuole un mestiere fermo, con una porta. Suo fratello sbaglia sempre chiodo, e lui ogni tanto glielo chiede apposta. Sono quattro giorni che ti dorme a due passi, e tu lo chiami quello col cappello.\n\nDagny ha finito coi lacci. Tende la mano. «È di qualcuno?» chiede, e la mano resta lì, aperta.",
+      "scelte": ["Urli il nome, verso la casa", "Lo scrivi sul taccuino, in fretta, col ferro ancora in mano", "Te lo metti in tasca"]
     },
     "378": {
       "text": "Dall'alto, in piedi su una slitta, il giro si vede tutto. Quante volte si è fermato?",
@@ -862,6 +1161,18 @@ window.TESTI2 = {
     "388": {
       "text": "Il resto del ponte cade mentre state ancora riprendendo fiato. Sull'altra riva rimane un palo con un pezzo di corda che gira.\n\n«Benissimo» dice Kaspar. «E per tornare?»\n\n«A primavera ne fanno uno nuovo» dice il vecchio Brack.\n\n[morto-runa] Del baule non parla nessuno. Jorn si toglie il berretto e non sa dove metterlo. Eik ha tirato fuori la bacchetta, ha trovato una tacca e ci tiene sopra un dito; poi chiede a Matts se in un caso così si raschia o si lascia. «Si lascia» dice Matts.\n\n[slittapersa] Quello che si mangia, da adesso, è quello che avevate in spalla. Il vecchio Brack lo conta due volte, e tutte e due le volte gli viene poco.\n\n[slittasalva&!morto-runa] Runa si è seduta sul baule e ride, coi singhiozzi. Le gemelle le battono sulla schiena, una per parte.",
       "scelte": ["Su, prima che faccia buio"]
+    },
+    "389": {
+      "text": "Verso mezzanotte, fuori, del ferro sul gelato: due note, una alta e una bassa. Girano intorno alla casa. La neve ormai arriva alle finestre, e lui vi conta attraverso il muro; si ferma dove c'è una cuccetta, riparte, si ferma un'altra volta. Siete tutti svegli, e ognuno si crede l'unico.\n\n[portatoresa] Dalla parte dove dorme Aud si ferma più che dalle altre.\n\n[eiksalvo&!morto-runa] «Quattordici» dice Eik, nel buio, quando è finita.\n\n[eiksalvo&morto-runa] «Tredici» dice Eik, nel buio, quando è finita. «Però Runa l'ha cercata.»\n\nPoi c'è un tonfo sul tetto, e un raschio. Il vecchio Brack dice che è la neve che si assesta.\n\n(Anche.)",
+      "scelte": ["Aspettate giorno"]
+    },
+    "390": {
+      "text": "Dagny ti guarda la tasca. In mano le è venuto un coltello corto, da lavoro, e non te lo punta contro. Lo tiene.\n\n«Se arrivo su senza» dice, «scendono in venti, e il ferro lo prendono qui. Ne basta uno, uno qualunque.» Guarda verso la casa. Là dentro qualcuno ha tossito, e un altro gli ha detto salute.\n\nGlielo ridai. Fra le dita ti resta il freddo, poi va via anche quello, e le chiedi se è lunga, la strada.",
+      "scelte": ["Dagny rimette via l'involto"]
+    },
+    "392": {
+      "text": "Scendi. Cioè: arrivi. Dalla neve ti spuntano gli stivali, e quello col cappello ti tira fuori per quelli, uno alla volta, e dopo ti ritrova anche il gancio.\n\n«A mio fratello» comincia; ma poi ci ripensa.",
+      "scelte": ["Risali dall'altra parte"]
     },
     "394": {
       "text": "«Cinque» dice Jorn, e conta cinque rami, e te li spinge col gomito perché gli fa male usare la mano.\n\n[primo-c] Poi dice: «Till avrebbe chiesto la rivincita.» Aspetta. Non la chiede, e rimette il dado accanto all'altro.\n\n[!primo-c] «Questo a Till non lo scrivo» dice.",
@@ -902,6 +1213,12 @@ window.TESTI2 = {
       "titolo": "Capitolo terzo. La slitta vuota",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Undicesimo giorno. Luogo: non saprei.",
       "text": "Da stamattina non vedo la carovana. Per completezza: non vedo nemmeno le mie mani.\n\nHo scavato una buca, come dice il manuale. Il manuale dice anche che in una buca ci si scalda col proprio fiato, e dopo un'ora in effetti si stava bene. Il fiato, però, arrivava da dietro. Ho preferito non voltarmi. Sapeva di cane, ma grande.\n\nGli stivali li ho messi dentro la giacca perché non gelassero. Adesso gelano i piedi. Chiedo istruzioni.\n\nLa lanterna l'ho mossa sette volte. Da qui si vede fino a un metro."
+    },
+    "4": {
+      "scopo": "Fai bastare quello che c'è, e decidi per chi.",
+      "titolo": "Capitolo quarto. Chi non mangia",
+      "intestazione": "Al capitano Rauk, dalla vedetta Joss. Dodicesimo giorno, sopra il Ricovero.",
+      "text": "Il soggetto e la carovana sono chiusi in una casa di pietra. Dal fumo del camino si capisce che cuociono poco.\n\nStamattina, davanti alla mia buca, c'erano mezza lepre già pulita e la mia lanterna, che avevo perso il nono giorno. Ne ho mangiata una parte. L'altra l'ho lasciata lì, per educazione, e dopo un'ora non c'era più.\n\nQuanti siano, là dentro, non lo scrivo. Ogni volta che lo scrivo cambia.\n\nLa lanterna l'ho mossa otto volte. Gli stivali si sono aperti in punta, e da lì si vede benissimo quanti siamo noi: dieci, per ora."
     }
   },
   "spiega": {
@@ -922,7 +1239,9 @@ window.TESTI2 = {
   "gesti": {
     "salita": ["Un passo", "Un altro", "Un altro ancora", "Quello dopo"],
     "quarto": ["Lo prendi con la tenaglia", "Lo giri di un quarto", "Tiri"],
-    "scavo": ["Scavi col gancio", "Scavi con le mani", "Butti fuori la neve", "Ti ci infili"]
+    "scavo": ["Scavi col gancio", "Scavi con le mani", "Butti fuori la neve", "Ti ci infili"],
+    "slega": ["Sciogli il laccio", "Un altro giro", "Apri il cuoio"],
+    "catena": ["Sfili la catena", "Togli il cerchio", "Alzi il coperchio"]
   },
   "altro": {
     "torcia": "La torcia di Sverre",
@@ -930,7 +1249,13 @@ window.TESTI2 = {
     "limato": "Il dado ce l'hai tu",
     "tappi": "I tappi di cera",
     "sonno": "Dormiva",
-    "amicotuo": "Quello col cappello"
+    "amicotuo": "Quello col cappello",
+    "tolkvoto": "Tolk ti deve un favore",
+    "marenvoto": "Maren vota per prima",
+    "buferavoto": "È uscito nella bufera con te",
+    "spiedo": "Lo spiedo del vecchio Brack",
+    "fame": "Hanno tutti fame",
+    "baulesalvo": "Il baule gliel'avete salvato voi"
   },
   "oggetti": {
     "coperta": ["Coperta", "Lana grossa. Scalda uno, o due che si vogliono bene."],
@@ -988,7 +1313,27 @@ window.TESTI2 = {
     "letteremaren": "Le lettere per Maren le hai tu.",
     "portatoresa": "Quello delle slitte cerca un bambino con una manopola sola. Ha visto la sinistra, e ha lasciato andare Eik.",
     "eiksalvo": "Eik è tornato.",
-    "eikquattro": "A Eik, sul piede destro, sono rimaste quattro dita."
+    "eikquattro": "A Eik, sul piede destro, sono rimaste quattro dita.",
+    "eskil": "Sul muro del Ricovero c'è scritto «Eskil. 14.» Sotto, un'altra mano ha corretto: 13. Nessuno sa chi fosse.",
+    "marensa": "Maren ha saputo di suo marito.",
+    "prosciutto": "C'è il prosciutto di Runa: due ciotole in più, per l'ultima cena al Ricovero.",
+    "barilesai": "Nel barile di Kaspar c'è carne di bestia. Sai che cos'erano, prima, le bestie.",
+    "zittokaspar": "Kaspar ti ha pagato perché non dica cosa c'è nel barile.",
+    "dagnysa": "Dagny porta al forte un chiodo avvolto nel cuoio. Non sa di chi è, e ha guardato a lungo quello col cappello.",
+    "mattsdetto": "Matts ti ha chiesto di tirare il paletto, dopo che è uscito.",
+    "mattsspago": "Le gemelle legano uno spago al piede del nonno, di notte.",
+    "chiamato": "Una notte hai detto il suo nome, e lui l'ha sentito.",
+    "promesso": "Gli hai promesso che quando succede ci pensi tu, e non suo fratello.",
+    "promessonerrin": "Gli hai promesso di riprendere il suo chiodo e ripiantarlo a Nerrin.",
+    "saputo": "Hai stretto in mano il chiodo che Dagny porta al forte. Per un minuto hai saputo di chi era.",
+    "scrittonome": "Con la tua calligrafia: «Il chiodo con due tacche è di quello col cappello. Si chiama Sverre. Va al forte. Riprenderlo.»",
+    "camoscio": "C'è un camoscio: tre ciotole in più.",
+    "carnelupo": "C'è carne di lupo: tre ciotole in più.",
+    "feritazitta": "Hai piantato il gancio nella spalla di quella con quattro dita. Non ti ha fatto niente.",
+    "salutata": "Quella con quattro dita ha lasciato da mangiare davanti alla porta. Quello col cappello l'ha salutata, e lei ha risposto.",
+    "gentesa": "Hai detto a tutti che le bestie, prima, erano gente.",
+    "carnebarile": "Avete cotto la carne del barile: tre ciotole in più. Agli altri non hai detto cos'era.",
+    "casa27": "A Nerrin c'è una casa chiusa, a cinque passi dall'Albero. Ci abitavano in tre."
   },
   "nemici": {
     "lupo": "Il lupo",
@@ -1050,16 +1395,16 @@ window.TESTI2 = {
   },
   "ciotole": {
     "brack": {
-      "si": ["«Basta così» dice, e tiene fuori la ciotola finché non ne versi ancora.", "Conta i pezzi di carne. Gliene risultano tre, poi quattro."],
+      "si": ["«Basta così» dice, e tiene fuori la ciotola finché non ne versi ancora.", "Conta i pezzi di carne. Gliene risultano tre, poi quattro.", "Mangia con la ciotola contro il petto, e il gomito fuori."],
       "no": ["«Ho capito» dice il vecchio Brack, e si vede che ha capito un'altra cosa.", "Posa la ciotola a faccia in giù, piano, davanti a tutti."],
       "solo": ["Il vecchio Brack la ciotola se l'è già riempita. Una volta ha saltato; due, dice, saltano i muli."]
     },
     "eik": {
-      "si": ["Mangia contando i cucchiai. Quando arriva a quattordici ricomincia.", "Si scotta la lingua, e dice che non era niente."],
-      "no": ["«Io sono piccolo» dice Eik, «mi basta l'odore.» Questa frase gliel'ha insegnata qualcuno.", "Guarda la ciotola vuota e ci fa dentro un segno con l'unghia."]
+      "si": ["Mangia contando i cucchiai. Quando arriva a quattordici ricomincia.", "Si scotta la lingua, e dice che non era niente.", "Ne lascia un dito in fondo, per dopo, e il dopo dura poco."],
+      "no": ["«Io sono piccolo» dice Eik, «mi basta l'odore.» Questa frase gliel'ha insegnata qualcuno.", "Guarda la ciotola vuota e ci fa dentro un segno con l'unghia.", "Chiede se può tenere il mestolo. Solo tenerlo."]
     },
     "aud": {
-      "si": ["Mangia coi ferri da calza sotto il braccio, per fare prima.", "La tiene in mano finché non è fredda, e poi la mangia fredda."],
+      "si": ["Mangia coi ferri da calza sotto il braccio, per fare prima.", "La tiene in mano finché non è fredda, e poi la mangia fredda.", "«Scotta» dice, e ci soffia sopra per qualcuno che non c'è."],
       "no": ["«Fa freddo lo stesso» dice Aud, e riprende a contare i punti.", "Fa sì con la testa, come se la cosa riguardasse un'altra."]
     },
     "matts": {
@@ -1067,7 +1412,7 @@ window.TESTI2 = {
       "no": ["«Bravo» ti dice Matts.", "«Alla mia età è roba sprecata» dice, tutto contento."]
     },
     "inge": {
-      "si": ["«È troppo» dice Inge.", "Ne mangia metà, e poi si accorge che Liv la sta guardando."],
+      "si": ["«È troppo» dice Inge.", "Ne mangia metà, e poi si accorge che Liv la sta guardando.", "«È» dice, e poi mangia, e la frase resta lì."],
       "no": ["«Non abbiamo» comincia Inge, e aspetta che qualcuno finisca.", "«Tanto oggi ero io Liv» dice."]
     },
     "liv": {
@@ -1075,11 +1420,11 @@ window.TESTI2 = {
       "no": ["«...fame» dice Liv. L'inizio della frase se l'è tenuto.", "Guarda dentro la ciotola di sua sorella, e poi da un'altra parte."]
     },
     "maren": {
-      "si": ["La finisce prima che tu abbia posato il mestolo.", "«Questo è per lui» dice, e dopo un altro cucchiaio: «Questo è mio.»"],
+      "si": ["La finisce prima che tu abbia posato il mestolo.", "«Questo è per lui» dice, e dopo un altro cucchiaio: «Questo è mio.»", "Ti restituisce la ciotola pulita. Sarebbe inutile lavarla."],
       "no": ["Si mette le mani sulla pancia. «Hai sentito cos'ha detto?» chiede, e non sta parlando con te.", "«Ho mangiato della neve» dice Maren. «Tanta.»"]
     },
     "sverre": {
-      "si": ["La prende con tutt'e due le mani. Dice grazie, poi guarda se l'hai sentito.", "Ne dà un cucchiaio al vecchio Brack, che lo mangia senza chiedersi di chi è la mano."],
+      "si": ["La prende con tutt'e due le mani. Dice grazie, poi guarda se l'hai sentito.", "Ne dà un cucchiaio al vecchio Brack, che lo mangia senza chiedersi di chi è la mano.", "Aspetta che sia per lui davvero. Guarda dietro di sé. Poi la prende."],
       "no": ["Si tira giù il cappello, e dopo un po' non si ricorda nessuno che c'è.", "«È giusto» dice. Poteva dire qualunque altra cosa."]
     },
     "tolk": {
