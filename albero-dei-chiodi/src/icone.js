@@ -27,5 +27,7 @@ const ICONE = {
   martello: () => [curva([[6, 8, S], [30, 5, S], [42, 12], [30, 18, S], [6, 18, S]]) + curva([[15, 17, S], [22, 17, S], [25, 46, S], [17, 46, S]]), taglio(10, 11, 27, 9, 2) + taglio(19, 24, 21, 42, 1.8)],
   dado: () => [curva([[5, 14, S], [25, 5, S], [43, 12, S], [44, 34, S], [25, 45, S], [6, 36, S]]) + tondo(24, 13, 4, 2.2) + tondo(14, 23, 2.4, 3.2) + tondo(20, 34, 2.4, 3.2), curva([[26, 23, S], [42, 15, S], [42, 33, S], [26, 42, S]]) + tondo(34, 29, 2.6, 3.6)],
 };
-Object.assign(ICONE, { gancio: ICONE.mano, pelle: ICONE.conciata, pelle2: ICONE.conciata });
+Object.assign(ICONE, {
+  taccuino: () => [curva([[8, 4, S], [38, 3, S], [41, 8], [40, 45, S], [10, 46, S], [7, 40]]) + taglio(16, 15, 34, 14, 2.2) + taglio(16, 23, 33, 22, 2.2) + taglio(16, 31, 28, 31, 2.2), curva([[29, 34, S], [37, 33, S], [37, 47, S], [33, 43, S], [29, 47, S]])],
+  gancio: ICONE.mano, pelle: ICONE.conciata, pelle2: ICONE.conciata });
 function icona(k) { const [nero, tinta] = ICONE[k](); return `<svg class="icona" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="${nero}"/><path class="t" d="${tinta}"/></svg>`; }

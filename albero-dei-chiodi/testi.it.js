@@ -15,15 +15,11 @@ window.TESTI = {
     "ruggine": "Ruggine",
     "suoniOn": "Suoni: sì",
     "suoniOff": "Suoni: no",
-    "tiraAttacco": "Quanto picchi",
-    "tiraAttaccoTesto": "Un tiro di dado, più dieci. Lo zero vale dieci, come in tutte le osterie oneste.",
-    "tiraVita": "Quanto reggi",
-    "tiraVitaTesto": "Un altro tiro, più venti. È la Vita: quando finisce si ricomincia il libro da capo.",
     "talenti": "Cosa sai fare",
-    "talentiTesto": "Dodici anni di mestiere insegnano parecchio. Scegline cinque: gli altri arrivano con i prossimi libri, se ci arrivi tu.",
+    "talentiTesto": "Dodici anni di mestiere insegnano parecchio. Scegline cinque. Ognuno apre strade tue; quelle che non puoi prendere le troverai scritte lo stesso, spente, così sai cosa ti sei perso.",
     "talentiMancano": "Ne mancano {n}",
     "talentiFatto": "Questi cinque",
-    "dado": "Lancia il dado: trascinalo o toccalo",
+    "dado": "Toccalo, trascinalo, o tienilo premuto per scuoterlo",
     "aLeggere": "Apri il libro",
     "toccaImmagine": "Puoi anche toccare il disegno.",
     "vinto": "È a terra.",
@@ -35,7 +31,6 @@ window.TESTI = {
     "fretta": "Tocca la scena per fare prima",
     "contro": "{nome}: Attacco {a}, Vita {v}",
     "controZuffa": "{nome}: Attacco {a}. Niente ferri: si perde il fiato, e solo un terzo diventa Vita",
-    "fiato": "Fiato",
     "tuoAttacco": "Il tuo Attacco: {tot}",
     "combatti": "Combatti",
     "prova": "Serve almeno {n}",
@@ -45,14 +40,13 @@ window.TESTI = {
     "scheda": "Scheda",
     "chiudi": "Chiudi",
     "armi": "In mano",
-    "zaino": "Zaino ({n} su 8)",
+    "zaino": "Zaino: {n} su 8",
     "cimeli": "Addosso",
     "ricordano": "Chi si ricorda di te",
     "nessuno": "Per ora nessuno.",
     "usa": "Usa",
     "pensaci": "Pensaci: Ruggine −2",
     "pensatoGia": "Ci hai già pensato",
-    "ruggineAiuto": "A dieci non torni più indietro.",
     "bestia": "da bestia",
     "serve": "serve {nome}",
     "costa": "{n} rami, ne hai {ho}",
@@ -77,7 +71,7 @@ window.TESTI = {
     "dillo": "Dici così",
     "scappa": "Scappi",
     "come": "Come combatti",
-    "modi": { "picchia": ["Picchi", "come sempre"], "rischia": ["Rischi", "dai di più, prendi di più"], "coperto": ["Ti copri", "dai meno, prendi la metà"] },
+    "modi": { "picchia": ["Picchi", "dai e prendi il giusto"], "rischia": ["Rischi", "tutto addosso, senza riparo"], "coperto": ["Ti copri", "poco male, ben riparato"] },
     "porti": "Cosa ti porti via",
     "talentoNuovo": "Un talento in più",
     "talentoNuovoTesto": "Sei giorni così qualcosa insegnano. Scegline uno, e te lo tieni.",
@@ -89,7 +83,29 @@ window.TESTI = {
     "talentoFatto": "Questo",
     "talentoManca": "Scegline uno",
     "salvata": "La scheda di {nome} è da parte, su questo apparecchio. Quando esce il secondo libro riparte da qui.",
-    "finito": "Fine del libro primo"
+    "finito": "Fine del libro primo",
+    "senzaPrologo": "Salta il prologo",
+    "senzaPrologoNota": "Se hai già giocato: due dadi, i talenti e si parte.",
+    "regole": "Come si gioca",
+    "comeFunziona": "Come funziona",
+    "taccuinoBreve": "Taccuino",
+    "adesso": "Cosa devi fare",
+    "pagine": { "zaino": "Zaino", "tu": "Tu", "taccuino": "Taccuino", "regole": "Regole" },
+    "zainoAiuto": "Il grasso di tasso lo usi tu, da qui, quando vuoi. Il resto serve da solo: se un oggetto può aiutarti, nella pagina compare una scelta in più.",
+    "postiLiberi": "Posti liberi: {n}.",
+    "zainoPieno": "È pieno. Per prendere altro devi lasciare qualcosa.",
+    "terraAiuto": "Quello che lasci resta qui finché non volti pagina.",
+    "cimeliAiuto": "Non occupa posto nello zaino.",
+    "ricordanoAiuto": "A ciascuno puoi pensare una volta sola, e la Ruggine scende di due.",
+    "spiegaNumeri": { "vita": "A zero si ricomincia il libro da capo.", "attacco": "Negli scontri si confronta con quello dell'altro.", "rami": "I soldi di qui.", "ruggine": "Sale quando fai cose da bestia. A dieci non torni più indietro." },
+    "mosse": { "guardia": "Sta in guardia.", "slancio": "Prende slancio.", "scoperto": "Si scopre.", "buio": "Al buio." },
+    "consigli": { "guardia": "Contro chi sta in guardia conviene picchiare.", "slancio": "Questo arriva forte: copriti.", "scoperto": "Non può difendersi: rischia." },
+    "faiPrendi": "fai {f}, prendi {p}",
+    "conto": "Dado {d}{g}: togli {f}, perdi {p}.",
+    "contoPiu": ", +{g} di Attacco",
+    "contoMeno": ", −{g} di Attacco",
+    "prova1": "Gli dai il primo colpo",
+    "basta": "Basta così"
   },
   "talenti": {
     "passo": ["Passo leggero", "Arrivi dove gli altri ti sentirebbero."],
@@ -163,7 +179,8 @@ window.TESTI = {
     "rospo": "Bestia dell'argine",
     "ebbe": "L'inquilino del relitto",
     "holm": "L'uomo nelle radici",
-    "lavandaia": "La Lavandaia"
+    "lavandaia": "La Lavandaia",
+    "quarto": "Quarto di bue"
   },
   "gesti": {
     "lava": ["Lava l'anello", "Strofina ancora", "Ancora un po'"],
@@ -180,7 +197,8 @@ window.TESTI = {
     "stringe": ["Chiudi la mano", "Più forte", "Non la apri"],
     "mattine": ["«Grazie»", "È mattina, e bussano", "È mattina, e bussano", "È mattina, e bussano"],
     "trottola": ["Lo fai girare con un dito", "Ancora", "Un'altra volta, più forte"],
-    "conta": ["Trentadue", "Settantasei", "Cento e nove", "Centoquarantuno"]
+    "conta": ["Trentadue", "Settantasei", "Cento e nove", "Centoquarantuno"],
+    "notti": ["La prima notte", "La seconda", "La terza", "La quarta"]
   },
   "taccuino": {
     "acqua": "La bestia ha detto una parola prima di morire. Tu hai capito «acqua».",
@@ -259,29 +277,35 @@ window.TESTI = {
     "1": {
       "titolo": "Capitolo primo. Il banco",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Primo giorno a Hask.",
+      "scopo": "Compra la bestia dei Brack, aprila, e guarda cosa c'è dentro. Poi arriva a domattina.",
       "text": "Ho trovato il soggetto. Abita in fondo al paese, dove finisce la strada e comincia l'odore. In giornata ha comprato due pecore malate (il venditore le dava per sane), ha litigato con un cane e ha perso. La sera parla da solo davanti al fuoco; stavolta di stivali.\n\nA questo proposito: i miei fanno acqua dal secondo giorno di marcia. Ne chiedo un paio.\n\nDormo in un fienile. Ho l'impressione che qualcun altro, qui fuori, lo stia guardando."
     },
     "2": {
+      "scopo": "Scopri di chi è l'anello che hai trovato. Prima che faccia buio hai tempo per tre posti.",
       "titolo": "Capitolo secondo. Hask di giorno",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Secondo giorno, prima di colazione.",
       "text": "Il soggetto ha comprato una bestia dai fratelli Brack. La bestia non era morta. Secondo me non lo sapeva nessuno dei tre, e certamente non lo sapevo io, che ero sul tetto.\n\n[#22] Si sono uditi colpi, un banco rovesciato (il suo) e una parola che non riporto.\n\n[acqua] Dalla finestra, a testa in giù, ho visto che le dava da bere. Sul modulo non c'è la casella.\n\n[sepolta] Più tardi l'ha sepolta dietro casa, con uno straccio sul muso. Mi avevate detto di aspettarmi un macellaio.\n\n[secchi] Più tardi ha finito il lavoro. Cantava, credo. Oppure era la raspa.\n\n[#300&!rubato&!venduto] Ha avuto uno scambio di opinioni con Sverre Brack, che adesso respira dalla bocca.\n\n[rubato] Ha avuto uno scambio di opinioni con Sverre Brack e se l'è cavata con un livido. I Brack sono ripartiti di corsa con una cosa piccola in tasca.\n\n[venduto] Ai Brack ha poi venduto una cosa piccola. Sono ripartiti di corsa.\n\n[fienile] Stanotte sullo steccato è comparsa una scodella di zuppa. L'ho trattata come materiale d'indagine e l'ho finita.\n\nConfermo che lo sorveglia anche qualcun altro. È molto grosso e gli ha messo in ordine la legna. Volevo seguirlo, poi ho guardato il prato, che era bagnato, e i miei stivali, dei quali ho già scritto."
     },
     "3": {
+      "scopo": "Arriva a domattina. Se ti riesce, portaci anche qualcun altro.",
       "titolo": "Capitolo terzo. La prima notte",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Secondo giorno, notte.",
       "text": "Il soggetto ha passato la giornata in paese. Di solito non lo fa, e infatti gli hanno chiesto tutti chi era morto.\n\n[visita-locanda] Alla locanda è rimasto un'ora ed è uscito che camminava dritto. Lo segnalo perché mi sembra raro, per quella zuppa.\n\n[visita-fucina] Alla fucina il fabbro gli ha tenuto la mano a lungo. Non ho capito a che scopo.\n\n[#333] Nel pomeriggio è entrato nel mulino dalla finestra, e per un bel po' è rimasto metà dentro e metà fuori. Chiedo scusa se dal fienile si è sentito ridere.\n\n[#42] È stato al guado vecchio a guardare delle impronte. Le avevo già viste io, ma nessuno me l'ha chiesto.\n\nDue ore dopo il tramonto si è spento uno dei fuochi. Mi trovavo lì vicino per un bisogno. Ho visto passare una persona molto alta con della biancheria.\n\nSo come suona. Allego, come prova, l'impronta del mio piede: quella col buco sotto è la sinistra."
     },
     "4": {
+      "scopo": "Entra in palude e trova chi spegne i fuochi.",
       "titolo": "Capitolo quarto. La palude",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Terzo giorno, dalla palude.",
       "text": "Il soggetto è entrato in palude e io dietro. Lo stivale destro si è riempito subito. Il sinistro lo era già.\n\n[tenuto] Ieri notte ha tenuto fermo un bambino in riva al canale, e non l'ha mollato nemmeno quando gliel'hanno chiesto per piacere.\n\n[primo-a] Ieri notte è morto un bambino. Il soggetto l'ha cercato in acqua fino a giorno. Non avevo mai visto nessuno cercare così una cosa che sapeva di non trovare.\n\n[taglia] Gli hanno promesso venti rami per una pelle.\n\n[collare] Riguardo all'altro sorvegliante: l'ha tirato fuori dall'acqua per la collottola, come un gatto. Io ero più vicino. Non ci ho pensato in tempo, e volevo scriverlo.\n\nNon so se è questo il genere di cose che vi serve. Se mi rispondeste, una volta, mi regolerei."
     },
     "5": {
+      "scopo": "Il paese cerca un colpevole. Salva il collo, poi scopri cosa c'è sotto l'albero.",
       "titolo": "Capitolo quinto. Sotto l'albero",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Quinto giorno, dal tetto del fienile.",
       "text": "Il soggetto torna in paese. Ha dormito al lavatoio e ne è uscito riposato, cosa che in paese noteranno.\n\n[pezze] Aggiorno sugli stivali. Non fanno più acqua. Il cuoio e il filo appartengono al soggetto, che me li ha lasciati su un sasso facendo finta di niente. Chiedo se devo dichiararli.\n\n[!pezze] Aggiorno sugli stivali. Il destro è rimasto in palude. Ho segnato il punto sulla mappa, nel caso la Veglia volesse recuperarlo.\n\n[!pezze] Saltello.\n\nStanotte, mentre il soggetto dormiva, l'altro sorvegliante gli ha tirato su il bavero. Con due dita. Poi ha guardato nella mia direzione e ha soffiato, piano, come si fa coi piccioni.\n\nIn paese hanno tirato fuori una corda."
     },
     "6": {
+      "scopo": "È rimasto un fuoco solo. Lei stasera torna, e come va a finire lo decidi tu.",
       "titolo": "Capitolo sesto. L'ultimo fuoco",
       "intestazione": "Al capitano Rauk, dalla vedetta Joss. Sesto giorno, da sopra la stalla.",
       "text": "Resta un fuoco. Gli altri quattro li ho visti spegnersi. Ogni volta ho pensato che dovevo fare qualcosa, e ogni volta ho preso appunti.\n\n[pezze] Gli stivali tengono. Ho camminato apposta nelle pozzanghere.\n\n[!pezze] Lo stivale che mi resta lo porto un giorno per piede.\n\n[libero] Ieri il soggetto è stato processato in una locanda. L'hanno assolto a formaggio. Non so come si scrive in un rapporto.\n\n[#343] Ieri hanno impiccato il soggetto. La corda si è rotta. Prima che si rompesse, sul tetto di fronte al mio c'era l'altro sorvegliante. Io ho guardato altrove, che di solito è quello che mi rimproverate.\n\n[appeso] Hanno impiccato un raccoglitore di sanguisughe. Ero a venti passi. Non l'ha fatto per niente di quello che c'era scritto nelle accuse.\n\nSe stasera devo intervenire, capitano, ditemelo prima. Se no faccio di testa mia."
@@ -1944,6 +1968,13 @@ window.TESTI = {
       "pari": ["Ti strofina la faccia contro la sua, e tutti e due sanguinate sul pulito.", "Tu le strappi una treccia e lei ti strizza un braccio."],
       "male": ["Ti solleva per il collo e ti scuote, come si scuote una tovaglia.", "Ti ficca la testa nell'abbeveratoio. Conta fino a dieci, ad alta voce."],
       "nulla": ["Si ferma a raccogliere una forcella e la appoggia al muro, in ordine.", "Si volta verso la porta del mulino. Le era sembrato di sentirsi chiamare."]
+    },
+    "quarto": {
+      "forte": ["Le pelli appese si muovono tutte.", "Se fosse stato vivo, adesso non lo sarebbe più."],
+      "bene": ["Lo prendi sulla costa, e la costa suona.", "Gli resta un buco. Domani lo spieghi a chi lo compra."],
+      "pari": ["Tu colpisci lui, e lui tornando colpisce te.", "Vi date una spallata a testa."],
+      "male": ["Torna indietro e ti prende in piena faccia. Pesa più di te.", "È morto da tre giorni e ti ha battuto. Non lo racconto a nessuno."],
+      "nulla": ["Gli passi accanto. Dondola.", "Tu da una parte e lui dall'altra."]
     }
   },
   "finali": {
@@ -1951,5 +1982,58 @@ window.TESTI = {
     "fine-morta": "Linne è morta.",
     "fine-palude": "Linne è tornata in palude, e suo padre con lei.",
     "fine-sola": "Linne è in palude, da sola. La sera la sentono cantare."
+  },
+  "spiega": {
+    "scelte": "Ogni chiodo è una scelta. Lo tocchi, lo pianti, e indietro non si torna. Il numero a destra è la pagina dove finisci.",
+    "talento": "Una scelta spenta chiede un talento che non hai. Resta scritta lo stesso, per la prossima volta.",
+    "rami": "I rami sono i soldi di qui. Quelli che hai sono in alto.",
+    "bestia": "Un chiodo arrugginito è una cosa che una persona non dovrebbe saper fare. Funziona, e alza la Ruggine: a dieci non torni più indietro.",
+    "ruggine": "La Ruggine è salita. A dieci non torni più indietro. Per farla scendere si pensa a qualcuno che si ricorda di te, dalla scheda.",
+    "prova": "Qui decide il dado. Al tiro si sommano i vantaggi scritti sotto: se arrivi al numero, ti va bene.",
+    "scontro": "Ogni giro guardi cosa sta per fare l'altro, scegli come rispondere e lanci il dado. Più è alto, meglio è per te; lo zero vale dieci. Se sta in guardia picchi, se prende slancio ti copri, se si scopre rischi.",
+    "zuffa": "Una zuffa si fa a mani nude. Perdi Fiato al posto della Vita, e alla fine un terzo di quello che hai perso diventa male vero.",
+    "tieni": "Premi e non staccare il dito finché la barra è piena. Se molli la barra torna indietro, e a zero hai mollato davvero.",
+    "svelto": "Qui il tempo passa sul serio. Quando la barra finisce, qualcun altro sceglie per te.",
+    "cerca": "Nel disegno c'è qualcosa da toccare. Se non lo trovi, in fondo alla pagina c'è un aiuto.",
+    "gira": "Appoggia il dito sul disegno e fallo girare in tondo. Il verso conta.",
+    "zaino": "Quello che prendi lo ritrovi in basso, toccando lo zaino. Lì c'è scritto anche a cosa serve.",
+    "pieno": "Lo zaino ha otto posti. Aprilo in basso, lascia qualcosa, e raccogli quello che è per terra prima di voltare pagina.",
+    "ricorda": "Qualcuno si ricorderà di te. Dalla scheda puoi pensarci, una volta sola, e la Ruggine scende di due.",
+    "segno": "Quello che capisci finisce nel taccuino, in basso a destra. Rileggilo quando hai perso il filo."
+  },
+  "regole": {
+    "Andare avanti": "Leggi, poi scegli un chiodo e piantalo. Il numero accanto è la pagina dove finisci. Indietro non si torna. La partita si salva da sola a ogni passo: puoi chiudere tutto e riprendere da lì.",
+    "Il disegno": "Spesso si tocca anche quello. Un cerchio verde che si muove è una scelta. Altre volte c'è da cercare, da martellare a tempo, da tenere premuto o da girare col dito, e la pagina te lo dice.",
+    "Il dado": "Ha dieci facce, da zero a nove. Lo zero vale dieci ed è il tiro migliore. Lo tocchi, lo trascini, oppure lo tieni premuto per scuoterlo e poi lo lasci andare.",
+    "Lo scontro": "Ogni giro l'altro ti fa vedere cosa sta per fare. Tu scegli come rispondere e lanci. Al dado si aggiunge metà della differenza fra il tuo Attacco e il suo: più è alto il totale, più gliene dai e meno ne prendi. Con lo zero non prendi niente.\n\nEcco cosa succede di solito, ad Attacco pari:\n\nTAVOLA\n\nAl buio non si vede cosa sta per fare, a meno di avere il Fiuto.",
+    "Le zuffe": "Con la gente capita di battersi a mani nude. Si perde Fiato al posto della Vita, e alla fine un terzo di quello che hai perso diventa male vero.",
+    "Le prove": "Un tiro solo. Si sommano i vantaggi scritti sotto, e se arrivi al numero richiesto ti va bene.",
+    "I talenti": "Ne scegli cinque su dieci. Una scelta che ne chiede uno che non hai resta scritta, spenta. Alla fine del libro ne prendi un altro.",
+    "Lo zaino": "Ha otto posti, e quello che trovi ci finisce da solo. Le armi stanno in mano e le cose piccole addosso: non occupano posto. Quando il libro dice che mangi se ne va una razione. Se non ne hai, perdi tre Vita.",
+    "La Ruggine": "I chiodi arrugginiti sono cose che una persona non dovrebbe saper fare. Funzionano bene, e alzano la Ruggine. A dieci il libro finisce lì. Scende quando pensi a qualcuno che si ricorda di te: si fa dalla scheda, una volta sola per ciascuno.",
+    "I cinque fuochi": "In alto vedi quanti ne restano accesi.",
+    "Morire": "Se la Vita arriva a zero ricominci il libro dall'inizio, con lo stesso personaggio e senza rifare il prologo."
+  },
+  "prologo": {
+    "p1": { "titolo": "Dove sei", "text": "Hask sta in fondo al Drevast, dove la strada finisce e comincia la palude. Ha una trentina di case, un mulino e una locanda. Della zuppa parliamo un'altra volta.\n\nIn mezzo al paese c'è un albero pieno di chiodi. Quando nasce qualcuno, il fabbro gli fa il suo, con un segno diverso da quello di tutti gli altri, e lo pianta nel tronco. Da quel giorno sei di Hask, e se esci dalla locanda senza pagare sanno dove cercarti.\n\nIn palude ci stanno le bestie. Per questo ogni strada che esce dal paese ha un fuoco in fondo, e la sera si accendono tutti e cinque. Stasera li accendi tu.", "nota": "Tocca le cataste di legna nel disegno.", "cerca": [["L'Argine", "È quello verso la palude. Ci mettono di guardia il più giovane, così impara."], ["Il Sale", "Sta sulla strada dei carri del sale. Chi è di turno lì ha sempre sete."], ["Il Guado", "In fondo alla strada vecchia, dove l'acqua ti arriva al ginocchio. I cacciatori tornano da lì, quando tornano."], ["Il Passo", "Guarda la montagna. Da lì vengono i mercanti, e ogni autunno i soldati della Veglia. Preferisco i mercanti."], ["Il Mulino", "È sempre l'ultimo. Lo accende Wim, il mugnaio, e mentre aspetta che prenda spazza per terra."]], "scelte": ["«E io chi sono?»"] },
+    "p2": { "titolo": "Chi sei", "text": "{nome}, quarantadue anni. Grosso, un po' curvo, con un naso che ti hanno rotto una volta e che ti sei rimesso a posto da solo, senza specchio.\n\nScuoi bestie. I cacciatori te le portano morte e tu le paghi in rami, che sono i soldi di qui. Vendi la pelle a chi passa e il grasso al paese, per i fuochi. Qualcuno ti saluta. Gli altri fanno il giro largo, per via dell'odore.\n\nAbiti a Hask da dodici anni. Sei arrivato con un carretto e hai detto a tutti che venivi da Nerrin.", "nota": "Guardati bene: tocca la faccia e le due mani.", "cerca": [["La faccia", "Se ti chiedono com'eri da ragazzo rispondi subito, e subito dopo cambi discorso."], ["La mano sinistra", "Porti un anello di ferro nero. Non viene via. Da dove arriva lo racconti ogni volta in un modo diverso."], ["La destra", "Il gancio da macello. Ha retto buoi. La gente, quando lo vede, si ricorda le buone maniere."]], "scelte": ["«E cosa devo fare?»"] },
+    "p3": { "titolo": "Cosa devi fare", "text": "Fino a stasera niente. Vivere, e non è poco.\n\nTra poco però bussano i fratelli Brack con una bestia da vendere, e nella pancia di quella bestia c'è una cosa che ti riguarda. Cosa, non te lo dico. Ti dico che da domani i fuochi di Hask cominciano a spegnersi, uno per notte, e che la mattina dopo si trova sempre qualcuno morto.", "dopo": "Ne resta uno.\n\nHai sei giorni. Devi scoprire da dove viene quella cosa e chi spegne i fuochi, e devi riuscirci prima che si spenga l'ultimo. Quanti ne restano lo vedi sempre in alto, nelle cinque fiammelle.\n\nSe muori ricominci il libro da capo. È già successo a gente più sveglia di te.", "scelte": ["Si comincia dai dadi"] },
+    "p4": { "titolo": "Quanto picchi", "text": "Si gioca con un dado d'osso a dieci facce, da zero a nove. Lo zero vale dieci, come in tutte le osterie oneste.\n\nIl primo tiro è il tuo Attacco: dieci, più quello che esce. Quando ti batti si confronta con quello di chi hai davanti.", "scelte": ["Avanti"] },
+    "p5": { "titolo": "Quanto reggi", "text": "Il secondo tiro è la Vita: venti, più quello che esce. La perdi quando ti battono e quando fai sciocchezze. A zero si ricomincia.", "scelte": ["Avanti"] },
+    "p6": { "titolo": "Cosa sai fare", "text": "Scegli cinque talenti.", "scelte": ["Avanti"] },
+    "p7": { "titolo": "Come ci si batte", "text": "In bottega c'è un quarto di bue appeso al trave, e non ti guarda nessuno. (Io sì, ma di me non ti devi preoccupare.) Dagli qualche colpo per scaldarti. Il quarto di bue dondola, e quando torna indietro picchia anche lui.\n\nQui è per finta: la Vita che perdi ti torna tutta.", "scelte": ["Sai già come si fa: lasci stare"] },
+    "p8": { "titolo": "Cosa ti porti", "text": "Prima che bussino, la roba. Gancio e coltello si tengono in mano. Il resto va nello zaino, che ha otto posti e non uno di più.\n\nMetti via quello che c'è sul banco: poi lo ritrovi sempre qui in basso.", "nota": "Tocca le cose nel disegno, e guarda dove finiscono.", "cerca": [["Il gancio", "In mano, sempre. Con un ferro in mano la gente discute meno."], ["Il coltello", "Il manico l'hai rifatto tre volte. La lama è ancora la sua."], ["Due razioni", "Pane nero e lardo. Quando il libro dice che mangi ne va via una. Se non ne hai, perdi tre Vita."], ["Il grasso di tasso", "Questo lo usi tu quando vuoi: apri lo zaino, premi Usa, e riprendi cinque Vita. Puzza parecchio."]], "scelte": ["Bussano. Vai ad aprire"] }
+  },
+  "mosse": {
+    "fosso": { "guardia": ["Ti gira intorno piano e ti guarda le mani.", "Soffia, ma resta dov'è."], "slancio": ["Si raccoglie sulle zampe di dietro. Sta per saltarti addosso.", "Abbassa la testa e raschia il pavimento con le unghie."], "scoperto": ["Scivola nella sua stessa acqua e ti mostra la pancia.", "Si volta verso la porta, e il collo resta lì."] },
+    "sverre": { "guardia": ["Tiene i pugni alti, come gli hanno insegnato.", "Saltella. Il fango non lo aiuta."], "slancio": ["Tira indietro il braccio fin dietro la schiena. Lo vedrebbe anche suo fratello.", "Abbassa la testa come un caprone."], "scoperto": ["Si volta a vedere se il fratello guarda.", "Si asciuga il naso con la manica."] },
+    "cane": { "guardia": ["Ti gira largo, coi denti fuori.", "Ti annusa gli stivali da lontano."], "slancio": ["Si acquatta, e smette di gocciolare.", "Ringhia basso, con l'acqua in gola."], "scoperto": ["Si scrolla, e intanto non vede niente.", "Tossisce acqua."] },
+    "capo": { "guardia": ["Cammina avanti e indietro e ti pesa con gli occhi.", "Aspetta che cominci tu."], "slancio": ["Drizza il pelo e pianta le zampe. Questo farà male.", "Gli altri si scostano per fargli posto."], "scoperto": ["Alza il muso per chiamare gli altri, e la gola è tutta lì.", "Una zampa gli sprofonda nel fango."] },
+    "rospo": { "guardia": ["Ti guarda. Non capisce cosa vuoi.", "Resta dov'è, largo come un carro."], "slancio": ["Gonfia la gola. Quando la gola è piena, si muove.", "Si tira su sulle zampe, e ti fa ombra."], "scoperto": ["Si volta a contare i rospi piccoli.", "Chiude gli occhi, prima uno e poi l'altro."] },
+    "ebbe": { "guardia": ["Tiene il remo di traverso e aspetta che tu ti sieda.", "Allunga la mano, per farsi pagare."], "slancio": ["Alza il remo sopra la testa.", "Punta i piedi contro la panca."], "scoperto": ["Si gira a guardare l'acqua che entra.", "Si ferma a contare i passeggeri."] },
+    "holm": { "guardia": ["Le radici si muovono piano, tutte insieme.", "Strizza gli occhi, come davanti a una lanterna."], "slancio": ["Tutta la galleria si tira indietro, come quando si prende fiato.", "Stringe i pugni, e dentro i muri qualcosa si tende."], "scoperto": ["Con una spalla tiene su il soffitto, e l'altro fianco è scoperto.", "Si è messo a contare qualcosa sottovoce."] },
+    "lavandaia": { "guardia": ["Si rimbocca le maniche.", "Ti guarda il colletto. È sporco."], "slancio": ["Prende il lenzuolo per i due capi e comincia a girarlo.", "Alza il braccio, come si fa col battipanni."], "scoperto": ["Si volta a vedere se il fuoco fuma ancora.", "Si sistema una treccia con tutte e due le mani."] },
+    "quarto": { "guardia": ["Pende, e gira un po' su se stesso.", "Sta fermo. È carne."], "slancio": ["È tornato indietro fino al muro, e adesso arriva.", "Ha preso la rincorsa, per quello che può."], "scoperto": ["Si è girato, e ti dà la schiena.", "Dondola storto, con le coste al vento."] },
+    "buio": ["Non si vede niente. Vai a orecchio.", "Senti che si muove. Da che parte, è un'altra faccenda."]
   }
 };

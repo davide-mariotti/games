@@ -1,9 +1,16 @@
 // Lo scontro: due figure con le molle, un dado per round, la pagina che si macchia.
 
+// Cosa sta per fare l'altro, e come rispondi: quanto fai e quanto prendi. Contro chi è in guardia si picchia, contro chi prende slancio ci si copre, con chi si scopre si rischia
+const MODI = {
+  guardia: { picchia: [1, 1], rischia: [1.4, 1.8], coperto: [0.35, 0.7] },
+  slancio: { picchia: [0.9, 1.8], rischia: [1.3, 2.8], coperto: [0.5, 0.4] },
+  scoperto: { picchia: [1.1, 0.8], rischia: [1.8, 0.9], coperto: [0.35, 0.6] },
+};
+const mossaNuova = () => { const r = Math.random(); return r < 0.4 ? 'guardia' : r < 0.7 ? 'slancio' : 'scoperto'; };
+const medie = (gap, modo, mossa) => [0, 1].map((k) => Math.round([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((a, n) => a + esitoRound(gap, n, modo, mossa)[k], 0) / 10)); // quello che succede di solito
 // gap = tuo Attacco - Attacco del nemico; n = cifra del dado (lo 0 vale 10). Restituisce [Vita persa dal nemico, Vita persa da te].
-const MODI = { picchia: [1, 1], rischia: [1.5, 1.7], coperto: [0.45, 0.5] }; // quanto fai e quanto prendi
-function esitoRound(gap, n, modo = 'picchia') {
-  const [fai, prendi] = MODI[modo];
+function esitoRound(gap, n, modo = 'picchia', mossa = 'guardia') {
+  const [fai, prendi] = MODI[mossa][modo];
   const dado = n === 0 ? 10 : n, tot = dado + Math.max(-12, Math.min(12, gap)) / 2;
   return [Math.max(0, Math.round(tot * 1.1 * fai)), dado === 10 ? 0 : Math.round(Math.max(0, Math.min(8, Math.round((11 - tot) * 0.45))) * prendi)];
 }
@@ -11,7 +18,7 @@ function esitoRound(gap, n, modo = 'picchia') {
 // Chi c'è di fronte: figura, posizione e grandezza sul palco
 const AVVERSARI = { fosso: [FOSSO, 915, 133, 1.25], sverre: [SVERRE, 905, 148, 1.2], cane: [CANE, 900, 163, 1.15], capo: [CAPO, 955, 73, 1.45], rospo: [ROSPO, 980, 103, 1.35], ebbe: [EBBE, 950, 43, 1.55], holm: [HOLM, 930, 124, 1.3], lavandaia: [LAVANDAIA, 935, 115, 1.32] };
 
-class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore), buio (la lampada si spegne a metà), spenta (buio da subito), dove (la scena di sfondo)
+class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore), finta (allenamento), buio (la lampada si spegne a metà), spenta (buio da subito), dove (la scena di sfondo)
   constructor(palco, macchie, eroe, nemico, calmo, opz = {}) {
     Object.assign(this, { palco, macchie, eroe, nemico, calmo, opz, fretta: 1, gelo: 0, seme: 1 });
     const [figN, nx, ny, nk] = AVVERSARI[opz.chi]; this.posto = [nx, ny, nk]; palco.classList.toggle('buio', !!opz.spenta);
@@ -38,8 +45,9 @@ class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore),
   riposo(fig, c) { if (c.vita > 0) { const p = c.vita <= c.max / 3 ? 'stanco' : 'fermo'; if (this.calmo) fig.subito(p); else fig.posa(p, 110, 14); } }
   anima(el, fotogrammi, ms, altro = {}) { return this.calmo ? null : el.animate(fotogrammi, { duration: ms / Math.min(this.fretta, 2), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards', ...altro }); }
 
-  async round(n, modo) {
-    this.fretta = 1; const [dN, dE] = esitoRound(this.eroe.attacco - this.nemico.attacco, n, modo);
+  annuncia(mossa) { const p = { guardia: 'fermo', slancio: 'carica', scoperto: 'ferito' }[mossa]; if (this.calmo) this.fN.subito(p); else this.fN.posa(p, 70, 11); } // si vede prima che cosa sta per fare
+  async round(n, modo, mossa) {
+    this.fretta = 1; const [dN, dE] = esitoRound(this.eroe.attacco - this.nemico.attacco, n, modo, mossa);
     const mio = () => this.attacco(this.fE, this.fN, this.nemico, dN, 1), suo = () => this.attacco(this.fN, this.fE, this.eroe, dE, -1);
     const primo = dN >= dE ? mio : suo, secondo = dN >= dE ? suo : mio;
     await primo(); if (this.nemico.vita > 0 && this.eroe.vita > 0 && (dN >= dE ? dE : dN) > 0) await secondo();
@@ -90,7 +98,7 @@ class Scontro { // opz: chi (chiave di AVVERSARI), zuffa (pugni, nessuno muore),
   async finale() {
     const vinto = this.nemico.vita <= 0, cade = vinto ? this.fN : this.fE; this.fretta = 1; if (this.calmo) cade.subito('terra'); else cade.posa('terra', 46, 9);
     await this.aspetta(420); suoni.tonfo(); this.scossa(12); await this.aspetta(620);
-    if (this.opz.zuffa) { if (vinto) this.fE.posa('stanco', 90, 13); return vinto; }
+    if (this.opz.zuffa || this.opz.finta) { if (vinto) this.fE.posa('stanco', 90, 13); return vinto; }
     if (vinto) { // la bestia si scioglie in inchiostro
       const g = this.palco.querySelector('#gN'), [x, y] = [720, 512], p = this.nodo(macchia(x, y, 120, this.r, 14), 'var(--ink)', this.pozze); this.anima(p, [{ transform: 'scale(0,.1)' }, { transform: 'scale(1.5,.34)' }], 1500); if (this.calmo) p.style.transform = 'scale(1.5,.34)';
       const t0 = performance.now(); await new Promise((ok) => { const f = (t) => { const k = this.calmo ? 1 : Math.min(1, (t - t0) / 1300), e = k * k; const [nx, ny, nk] = this.posto; g.setAttribute('transform', `translate(${nx} ${ny + (508 - ny) * e}) scale(${-nk - e * 0.25} ${nk * (1 - e) + 0.001})`); if (k < 1) requestAnimationFrame(f); else ok(); }; requestAnimationFrame(f); });
