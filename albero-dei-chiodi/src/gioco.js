@@ -18,7 +18,7 @@ function carica() {
 }
 
 // Un paragrafo con [condizione] davanti si vede solo se è vera
-const paragrafi = (t) => t.split('\n\n').map((p) => p.match(/^(?:\[([^\]]+)\] )?([^]*)$/)).filter((m) => vale(stato, m[1])).map((m) => `<p>${esc(m[2])}</p>`).join('');
+const paragrafi = (t) => t.split('\n\n').map((p) => p.match(/^(?:\[([^\]]+)\] )?([^]*)$/)).filter((m) => vale(stato, m[1])).map((m) => `<p>${esc(metti(m[2], stato))}</p>`).join('');
 const CHIODO = '<svg class="chiodo" viewBox="0 0 64 24" aria-hidden="true"><path class="legno" d="M0 3L9 1L7 8L10 13L6 18L9 23L0 22Z"/><path class="ferro" d="M6 12Q26 8.6 50 9.4L50 3.5Q57 4 58 12Q57 20 50 20.5L50 14.6Q26 15.4 6 12Z"/></svg>';
 const bottone = (testo, n = '', i = 0, altro = {}) => `<button type="button" class="scelta${altro.bestia ? ' bestia' : ''}" data-i="${i}"${altro.spento ? ' disabled' : ''}>${CHIODO}<span>${esc(testo)}${altro.nota ? `<small>${esc(altro.nota)}</small>` : ''}</span>${n ? `<b>${esc(n)}</b>` : ''}</button>`;
 
@@ -128,13 +128,13 @@ async function creazione(nome) {
   const scelti = await scegliTalenti();
   inizio = nuovaScheda(nome, ...tiri, scelti); daCapo();
 }
-async function scegliTalenti() {
+async function scegliTalenti(lista = LIBRO.talenti, quanti = 5, [titolo, testo, fatto, mancano] = [UI.talenti, UI.talentiTesto, UI.talentiFatto, UI.talentiMancano]) {
   const scelti = new Set();
-  foglio(`<h2 tabindex="-1">${esc(UI.talenti)}</h2><p>${esc(UI.talentiTesto)}</p><div class="talenti">${LIBRO.talenti.map((t) => `<button type="button" class="talento" aria-pressed="false" data-t="${t}">${icona(t)}<span>${esc(T.talenti[t][0])}<small>${esc(T.talenti[t][1])}</small></span></button>`).join('')}</div><div class="poi" aria-live="polite"></div>`);
+  foglio(`<h2 tabindex="-1">${esc(titolo)}</h2><p>${esc(testo)}</p><div class="talenti">${lista.map((t) => `<button type="button" class="talento" aria-pressed="false" data-t="${t}">${icona(t)}<span>${esc(T.talenti[t][0])}<small>${esc(T.talenti[t][1])}</small></span></button>`).join('')}</div><div class="poi" aria-live="polite"></div>`);
   return new Promise((ok) => {
     const conta = () => {
-      for (const b of pagina.querySelectorAll('.talento')) { b.setAttribute('aria-pressed', scelti.has(b.dataset.t)); b.disabled = scelti.size === 5 && !scelti.has(b.dataset.t); }
-      $('.poi').innerHTML = scelti.size === 5 ? bottone(UI.talentiFatto) : `<p class="nota">${esc(metti(UI.talentiMancano, { n: 5 - scelti.size }))}</p>`; ascolta(() => ok([...scelti]));
+      for (const b of pagina.querySelectorAll('.talento')) { b.setAttribute('aria-pressed', scelti.has(b.dataset.t)); b.disabled = scelti.size === quanti && !scelti.has(b.dataset.t); }
+      $('.poi').innerHTML = scelti.size === quanti ? bottone(fatto) : `<p class="nota">${esc(metti(mancano, { n: quanti - scelti.size }))}</p>`; ascolta(() => ok([...scelti]));
     };
     for (const b of pagina.querySelectorAll('.talento')) b.onclick = () => { scelti.delete(b.dataset.t) || scelti.add(b.dataset.t); suoni.osso(0.5); conta(); };
     conta();
@@ -173,7 +173,8 @@ function mostra(avvisi = []) { // disegna il punto in cui si è: si usa sia anda
     const nota = `<p class="nota">${esc(metti(f.zuffa ? UI.controZuffa : UI.contro, { nome, a: e.attacco, v: f.vita || e.vita }))}<br>${esc(metti(UI.tuoAttacco, { tot }))}${voci.length ? ` (${esc([stato.attacco, ...voci.map(([n, q]) => `${(T.talenti[n] || [T.altro[n]])[0]} ${conSegno(q)}`)].join(', '))})` : ''}</p>`;
     foglio(testa + elenca(avvisi) + nota + bottone(UI.combatti, '', 'x') + scelte()); pronte((i) => (Number.isNaN(i) ? combatti(f) : vai(i))); return;
   }
-  foglio(testa + dopo()); pronte();
+  foglio((s.svelto && !calmo ? `<div class="svelto" style="--sec:${s.svelto.sec}s"><i></i></div>` : '') + testa + dopo()); pronte();
+  if ($('.svelto')) $('.svelto i').onanimationend = () => { if ($('.scelta:not(:disabled)', pagina)) vaiA(s.svelto.vai); }; // chi non sceglie in tempo
 }
 
 // Un gesto da fare con le dita: ogni tocco fa avanzare --g, e il disegno risponde
@@ -231,7 +232,7 @@ function tieni(p, voci, testa) {
   b.onpointerdown = (e) => { e.preventDefault(); giu = true; b.setPointerCapture(e.pointerId); }; b.onpointerup = b.onpointercancel = su; b.oncontextmenu = (e) => e.preventDefault();
   b.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); giu = true; } }; b.onkeyup = b.onblur = su;
   const passo = (t) => {
-    if (!b.isConnected || stato?.dove !== qui) return; const dt = Math.min(0.05, (t - prima) / 1000); prima = t; const gia = k > 0;
+    if (!b.isConnected || stato?.dove !== qui) return; const dt = Math.max(0, Math.min(0.05, (t - prima) / 1000)); prima = t; const gia = k > 0; // il primo fotogramma può essere datato prima di adesso: senza il max si molla da soli
     k = giu ? k + dt / p.sec : Math.max(0, k - dt / p.sec * 1.6); barra.style.transform = `scaleX(${k})`; palco.style.setProperty('--g', k); palco.classList.toggle('strattoni', giu);
     while (voce < voci.length && k > (voce + 0.4) / voci.length) { $('.voci').insertAdjacentHTML('beforeend', `<p>${esc(voci[voce++])}</p>`); suoni.acqua(); }
     if (k >= 1) chiudi(true); else if (gia && k === 0) chiudi(false); else requestAnimationFrame(passo);
@@ -273,10 +274,21 @@ async function prova(p, testa) {
   $('.esito').textContent = metti(bene ? UI.provaRiuscita : UI.provaFallita, { tot: somma ? `${n} + ${somma} = ${n + somma}` : n }); $('.poi').innerHTML = bottone(UI.continua, dove); await premi(); vaiA(dove);
 }
 
-function fine(s, testa, avvisi) {
-  const n = s.capitolo, pronto = LIBRO.capitoli[n]; // finito un capitolo si volta pagina; se il prossimo non c'è ancora, la partita aspetta qui
-  foglio(testa + elenca(avvisi) + (pronto ? bottone(UI.capitoloDopo, '', 2) : (n ? `<p class="nota">${esc(UI.nonAncora)}</p>` : '') + bottone(UI.ricomincia) + bottone(UI.daCapo, '', 1)));
-  ascolta((i) => { if (i === 2) { stato.dove = `rapporto${n}`; salva(); mostra(); } else if (i) copertina(); else daCapo(); });
+async function fine(s, testa, avvisi) {
+  const n = s.capitolo; if (n) { foglio(testa + elenca(avvisi) + bottone(UI.capitoloDopo)); await premi(); stato.dove = `rapporto${n}`; salva(); mostra(); return; }
+  if (s.fine === 'libro') testa = await epilogo(testa);
+  foglio(testa + elenca(avvisi) + bottone(UI.ricomincia) + bottone(UI.daCapo, '', 1)); if (await premi()) copertina(); else daCapo();
+}
+// Finito il libro: un talento in più, un po' di forza, e la scheda messa da parte per il prossimo. Si sceglie una volta sola
+async function epilogo(testa) {
+  if (!stato.finito) {
+    foglio(`<div class="rapporto">${testa}</div>${bottone(UI.porti)}`); await premi();
+    const [t] = await scegliTalenti(LIBRO.talenti.filter((x) => !stato.talenti.includes(x)), 1, [UI.talentoNuovo, UI.talentoNuovoTesto, UI.talentoFatto, UI.talentoManca]);
+    foglio(`<h2 tabindex="-1">${esc(UI.crescita)}</h2><p>${esc(UI.crescitaTesto)}</p>${bottone(UI.piuAttacco)}${bottone(UI.piuVita, '', 1)}`); if (await premi()) stato.max += 3; else stato.attacco++;
+    stato.talenti.push(t); stato.vita = stato.max; stato.finito = true; salva(); try { localStorage.setItem('chiodi_libro1', JSON.stringify({ v: 1, stato })); } catch { /* come per la partita */ }
+  }
+  const conta = (o) => Object.keys(o).length, gente = Object.keys(stato.ricordano).map((p) => `<div class="voce">${icona('parola')}<div>${esc(T.persone[p][0])}<small>${esc(T.persone[p][1])}</small></div></div>`).join('');
+  return `<p class="occhiello">${esc(UI.sottotitolo)}</p><h2 tabindex="-1">${esc(UI.finito)}</h2><p>${esc(T.finali[stato.segni.find((x) => T.finali[x])])}</p><p>${esc(metti(UI.letture, { n: stato.viste.length, m: conta(LIBRO.sezioni), a: stato.segni.filter((x) => T.taccuino[x]).length, b: conta(T.taccuino) }))}</p><h3>${esc(UI.ricordano)}</h3>${gente || `<p class="nota">${esc(UI.nessuno)}</p>`}<p class="nota">${esc(metti(UI.salvata, stato))}</p>`;
 }
 
 async function combatti(f) {

@@ -2,10 +2,10 @@
 // se: condizione per vedere la scelta. talento: senza, la scelta si vede ma non si può fare. fa: effetti. bestia: usa la parte che non dovresti avere. qui: [x, y, raggio] nel disegno. gira: 1 o -1, il verso del dito.
 window.LIBRO = {
   talenti: ['passo', 'lacci', 'fiuto', 'sentieri', 'conciata', 'mano', 'testa', 'olio', 'parola', 'ferri'],
-  oggetti: { gancio: 'armi', coltello: 'armi', razione: 'zaino', unguento: 'zaino', pelle: 'zaino', anello: 'cimeli', anello2: 'cimeli', bottone: 'cimeli', corda: 'zaino', fiasco: 'zaino', tappi: 'zaino', azzurro: 'cimeli', dado: 'cimeli', pelle2: 'zaino', striscia: 'cimeli', chiodo: 'cimeli', tenaglia: 'cimeli' },
-  nemici: { fosso: { attacco: 17, vita: 22 }, sverre: { attacco: 15, vita: 12 }, cane: { attacco: 14, vita: 14 }, capo: { attacco: 17, vita: 17 }, rospo: { attacco: 9, vita: 16 }, ebbe: { attacco: 17, vita: 20 }, holm: { attacco: 17, vita: 21 } },
+  oggetti: { gancio: 'armi', coltello: 'armi', razione: 'zaino', unguento: 'zaino', pelle: 'zaino', anello: 'cimeli', anello2: 'cimeli', bottone: 'cimeli', corda: 'zaino', fiasco: 'zaino', tappi: 'zaino', azzurro: 'cimeli', dado: 'cimeli', pelle2: 'zaino', striscia: 'cimeli', chiodo: 'cimeli', tenaglia: 'cimeli', martello: 'armi' },
+  nemici: { fosso: { attacco: 17, vita: 22 }, sverre: { attacco: 15, vita: 12 }, cane: { attacco: 14, vita: 14 }, capo: { attacco: 17, vita: 17 }, rospo: { attacco: 9, vita: 16 }, ebbe: { attacco: 17, vita: 20 }, holm: { attacco: 17, vita: 21 }, lavandaia: { attacco: 18, vita: 24 } },
   usa: { unguento: { vita: 5 } },
-  capitoli: { '1': { inizio: 1, scena: 'strada' }, '2': { inizio: 147, scena: 'fienile' }, '3': { inizio: 222, scena: 'spento' }, '4': { inizio: 287, scena: 'partenza', giorno: true }, '5': { inizio: 351, scena: 'lavatoio' } },
+  capitoli: { '1': { inizio: 1, scena: 'strada' }, '2': { inizio: 147, scena: 'fienile' }, '3': { inizio: 222, scena: 'spento' }, '4': { inizio: 287, scena: 'partenza', giorno: true }, '5': { inizio: 351, scena: 'lavatoio' }, '6': { inizio: 25, scena: 'unico' } },
   perso: 332,
   sezioni: {
     // I Brack e la bestia
@@ -364,12 +364,66 @@ window.LIBRO = {
     388: { scena: 'sera', capitolo: 6 },
     263: { scena: 'morte', fine: 'morte' },
     382: { scena: 'holm', fine: 'morte' },
+    // Capitolo 6
+    25: { scena: 'tavolo', giorno: true, gesto: { nome: 'trottola', volte: 3, suono: 'osso' }, scelte: [{ vai: 69 }] },
+    69: { scena: 'piazza', giorno: true, scelte: [{ vai: 272, se: '!giro-loc', qui: [182, 395, 74] }, { vai: 236, se: '!giro-fuc', qui: [828, 400, 70] }, { vai: 70, se: '!giro-mul', qui: [318, 318, 50] }, { vai: 398, se: '!giro-ulla', qui: [520, 320, 82] }, { vai: 223 }] },
+    272: { scena: 'locanda', giorno: true, fa: { segni: ['giro-loc'] }, scelte: [{ vai: 16, se: 'tove' }, { vai: 179, se: 'grettebimba' }, { vai: 384 }, { vai: 69 }] },
+    16: { scena: 'bottoni', giorno: true, fa: [{ segni: ['grettesa'], ruggine: -1 }, { se: 'bottone', segni: ['sestobottone'], lascia: ['bottone'] }], scelte: [{ vai: 69 }, { vai: 179, se: 'grettebimba&!#179' }, { vai: 384 }] },
+    179: { scena: 'locanda', giorno: true, fa: { segni: ['ebbesa'] }, scelte: [{ vai: 16, se: 'tove&!#16' }, { vai: 384 }, { vai: 69 }] },
+    384: { scena: 'locanda', giorno: true, fa: { segni: ['gentegrette'] }, scelte: [{ vai: 69 }] },
+    236: { scena: 'fucina', giorno: true, fa: { segni: ['giro-fuc', 'affilato'], prendi: ['martello'] }, scelte: [{ vai: 69 }] },
+    398: { scena: 'custode', giorno: true, fa: { segni: ['giro-ulla', 'ripianta'] }, scelte: [{ vai: 296, se: 'vista' }, { vai: 69 }] },
+    296: { scena: 'volto-ulla', giorno: true, fa: { segni: ['vistomezzo'] }, scelte: [{ vai: 69 }] },
+    70: { scena: 'ruota-ferma', giorno: true, cerca: { punti: [[360, 330, 64], [590, 470, 70], [500, 180, 58]], basta: 2 }, fa: { segni: ['giro-mul'] }, scelte: [{ vai: 166, se: 'chiodo' }, { vai: 69 }, { vai: 314, bestia: true }] },
+    314: { scena: 'ruota-ferma', giorno: true, fa: [{ ruggine: 2 }, { segni: ['nelsonno'] }, { se: 'chiodo', lascia: ['chiodo'] }], scelte: [{ vai: 344 }, { vai: 28 }] },
+    166: { scena: 'volto-wim', fa: { lascia: ['chiodo'], segni: ['wimsa'] }, scelte: [{ vai: 69, se: '!#223', fa: { segni: ['wimchiama'] } }, { vai: 27, se: '!#223' }, { vai: 41, se: '#223', fa: { segni: ['wimchiama'] } }, { vai: 171, se: '#223' }] },
+    27: { scena: 'wim-acqua', giorno: true, tieni: { sec: 8, riesci: 171, fallisci: 313 } },
+    313: { scena: 'wim-lavato', giorno: true, fa: { prendi: ['chiodo'], segni: ['wimmorto'] }, scelte: [{ vai: 69 }] },
+    171: { scena: 'palude-insieme', fa: { segni: ['fine-palude'] }, scelte: [{ vai: 35 }, { vai: 35, talento: 'sentieri', fa: { segni: ['stradaasciutta'] } }] },
+    223: { scena: 'ultimo-fuoco', fa: { mangia: true }, scelte: [{ vai: 159 }] },
+    159: { scena: 'canto-tutti', scelte: [{ vai: 243, se: 'tappi' }, { vai: 243, talento: 'testa' }, { vai: 243, se: 'canzone' }, { vai: 173 }] },
+    173: { scena: 'canto-tutti', tieni: { sec: 8, riesci: 243, fallisci: 57 } },
+    57: { scena: 'abbeveratoio', fa: { vita: -6 }, scelte: [{ vai: 243 }] },
+    243: { scena: 'lei-piazza', fa: { segni: ['spento-mulino'] }, scelte: [{ vai: 41, se: 'chiodo' }, { vai: 41, se: 'wimchiama&!wimmorto' }, { vai: 166, se: 'chiodo&!wimmorto' }, { vai: 235, se: '!#235' }, { vai: 256, se: 'chiodo', bestia: true }, { vai: 105 }] },
+    235: { scena: 'strizza', scelte: [{ vai: 131, gira: -1 }, { vai: 322, gira: 1 }] },
+    131: { scena: 'segue', fa: { segni: ['segue'] }, scelte: [{ vai: 41, se: 'chiodo' }, { vai: 41, se: '!chiodo' }, { vai: 61 }] },
+    322: { scena: 'strizza', fa: { vita: -6 }, scelte: [{ vai: 243 }] },
+    256: { scena: 'pugno', gesto: { nome: 'stringe', volte: 3, suono: 'battito' }, fa: [{ se: 'testa', ruggine: 1 }, { se: '!testa', ruggine: 2 }], scelte: [{ vai: 41, fa: { segni: ['segue'], ruggine: 1 } }, { vai: 61, fa: { ruggine: 1 } }, { vai: 200, bestia: true, fa: { ruggine: 1 } }] },
+    200: { scena: 'siede', fa: [{ lascia: ['chiodo'], segni: ['fine-morta', 'bruciata'], dimentica: ['linne'] }], scelte: [{ vai: 35 }] },
+    61: { scena: 'palude-sola', fa: { segni: ['fine-sola'] }, scelte: [{ vai: 35 }] },
+    41: { scena: 'buco', fa: { se: '!chiodo', prendi: ['chiodo'] }, scelte: [{ vai: 169 }, { vai: 283, talento: 'passo' }, { vai: 283, se: 'corda', fa: { lascia: ['corda'] } }] },
+    169: { scena: 'forche', prova: { soglia: 9, bonus: [{ se: 'grette', nome: 'dgrette', n: 2 }, { se: 'gentegrette', nome: 'dpatto', n: 1 }, { se: 'dorran', nome: 'ddorran', n: 2 }, { se: 'bram', nome: 'dbram', n: 1 }, { se: 'sobrio&!appeso', nome: 'dodo', n: 1 }, { se: 'libero', nome: 'dlibero', n: 1 }, { se: 'segue', nome: 'dsegue', n: 2 }, { se: 'wimchiama', nome: 'dwim', n: 2 }, { se: 'condiviso', nome: 'dzitta', n: 3 }, { se: 'parola', nome: 'parola', n: 2 }, { se: 'conciata', nome: 'conciata', n: 1 }], riesci: 334, fallisci: 122 } },
+    334: { scena: 'fianco', scelte: [{ vai: 283 }] },
+    122: { scena: 'forche', fa: { vita: -5 }, scelte: [{ vai: 283 }] },
+    283: { scena: 'buco', colpi: { volte: 4, vel: 1.9 }, scelte: [{ vai: 182 }] },
+    182: { scena: 'spinge', tieni: { sec: 10, riesci: 277, fallisci: 23 } },
+    23: { scena: 'lei-piazza', fa: { vita: -4, ruggine: 1 }, scelte: [{ vai: 283 }, { vai: 105 }] },
+    277: { scena: 'prezzo', svelto: { sec: 24, vai: 260 }, scelte: [{ vai: 234, se: 'grette', fa: { dimentica: ['grette'] } }, { vai: 234, se: 'dorran', fa: { dimentica: ['dorran'] } }, { vai: 234, se: 'pell', fa: { dimentica: ['pell'] } }, { vai: 234, se: 'bram', fa: { dimentica: ['bram'] } }, { vai: 234, se: 'odo', fa: { dimentica: ['odo'] } }, { vai: 234, se: 'ulla', fa: { dimentica: ['ulla'] } }, { vai: 234, se: 'fienile', fa: { dimentica: ['fienile'] } }, { vai: 363, se: 'anello2&risata' }, { vai: 385 }] },
+    234: { scena: 'prezzo', fa: { segni: ['pagato'] }, scelte: [{ vai: 271 }] },
+    363: { scena: 'prezzo', fa: { segni: ['pagato', 'cedutavoce'] }, scelte: [{ vai: 271 }] },
+    385: { scena: 'prezzo', fa: [{ ruggine: 3 }, { segni: ['pagato', 'senzanome'] }], scelte: [{ vai: 271 }] },
+    260: { scena: 'prezzo', fa: [{ dimentica: ['grette', 'dorran', 'linne'] }, { segni: ['pagato', 'sceltolui'] }], scelte: [{ vai: 271 }] },
+    271: { scena: 'linne-torna', fa: [{ lascia: ['chiodo'], segni: ['fine-torna'] }, { se: '!sceltolui', ricorda: ['linne'] }, { se: 'azzurro', segni: ['vestita'], lascia: ['azzurro'] }], scelte: [{ vai: 325 }, { vai: 24 }] },
+    325: { scena: 'mani-neve', fa: { segni: ['linnesa'], ruggine: -1 }, scelte: [{ vai: 35 }] },
+    24: { scena: 'mani-neve', fa: { segni: ['linnebugia'], ruggine: 1 }, scelte: [{ vai: 35 }] },
+    105: { scena: 'lei-piazza', scontro: { nemico: 'lavandaia', vinci: 400, perdi: 316, dove: 'piazza-notte', bonus: [{ se: 'olio', nome: 'olio', n: 2 }, { se: 'tappi', nome: 'cera', n: 1 }, { se: 'sinistra', nome: 'versogiusto', n: 1 }, { se: 'conciata', nome: 'conciata', n: 1 }] } },
+    400: { scena: 'lei-terra', fa: { se: 'chiodo', lascia: ['chiodo'] }, scelte: [{ vai: 344 }, { vai: 28 }] },
+    344: { scena: 'pelle-stesa', fa: [{ se: '#399', rami: 10 }, { se: '!#399', rami: 20 }, { ruggine: 1 }, { segni: ['fine-morta', 'pellelinne'], dimentica: ['linne'] }], scelte: [{ vai: 35 }] },
+    28: { scena: 'rimboccata', fa: [{ ruggine: -1 }, { segni: ['fine-morta'], dimentica: ['linne'] }, { se: '#399', rami: -10 }], scelte: [{ vai: 35 }] },
+    35: { scena: [['fine-torna&!sceltolui', 'focacce'], 'porta-vuota'], giorno: true, fa: [{ vita: 6 }, { se: 'martello', lascia: ['martello'] }], scelte: [{ vai: 386 }] },
+    386: { scena: 'cenere-giorno', giorno: true, scelte: [{ vai: 331, fa: { rami: 10, ruggine: 1, segni: ['grassovenduto'] } }, { vai: 331, fa: { segni: ['bastagrasso'] } }, { vai: 331, talento: 'olio', fa: { segni: ['bastagrasso', 'torba'], ruggine: -1 } }] },
+    331: { scena: 'custode', giorno: true, gesto: { nome: 'conta', volte: 4, suono: 'ferro' }, scelte: [{ vai: 112 }] },
+    112: { scena: 'volto-ulla', giorno: true, fa: { segni: ['nonce'] }, scelte: [{ vai: 52 }] },
+    52: { scena: 'cassa', scelte: [{ vai: 237, fa: { segni: ['cassa-ulla'] } }, { vai: 237, fa: { segni: ['cassa-gente'], ruggine: -1 } }, { vai: 237, fa: { segni: ['cassa-tua'], ruggine: 1 } }] },
+    237: { scena: 'partenza7', giorno: true, fa: { se: '!anello2', prendi: ['anello2'], segni: ['anellotornato'] }, scelte: [{ vai: 46 }] },
+    46: { scena: 'partenza', giorno: true, fine: 'libro' },
+    316: { scena: 'letti', giorno: true, fine: 'morte' },
   },
 };
 // I numeri nelle scelte si scrivono come numeri, ma le chiavi sono testo: qui si allineano una volta sola
 for (const s of Object.values(window.LIBRO.sezioni)) {
   for (const c of s.scelte || []) c.vai = String(c.vai);
-  for (const o of [s.scontro, s.prova, s.tieni, s.parola]) for (const k of ['vinci', 'perdi', 'fuga', 'riesci', 'fallisci']) if (o?.[k]) o[k] = String(o[k]);
+  for (const o of [s.scontro, s.prova, s.tieni, s.parola, s.svelto]) for (const k of ['vinci', 'perdi', 'fuga', 'riesci', 'fallisci', 'vai']) if (o?.[k]) o[k] = String(o[k]);
 }
 for (const c of Object.values(window.LIBRO.capitoli)) c.inizio = String(c.inizio);
 window.LIBRO.perso = String(window.LIBRO.perso);
