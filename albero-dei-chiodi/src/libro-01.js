@@ -1,6 +1,7 @@
 // Libro primo: la struttura. I testi stanno in testi.it.js, con gli stessi numeri e le scelte nello stesso ordine.
 // se: condizione per vedere la scelta. talento: senza, la scelta si vede ma non si può fare. fa: effetti. bestia: usa la parte che non dovresti avere. qui: [x, y, raggio] nel disegno. gira: 1 o -1, il verso del dito.
 window.LIBRO = {
+  dopo: 'libro-2.html',
   talenti: ['passo', 'lacci', 'fiuto', 'sentieri', 'conciata', 'mano', 'testa', 'olio', 'parola', 'ferri'],
   oggetti: { gancio: 'armi', coltello: 'armi', razione: 'zaino', unguento: 'zaino', pelle: 'zaino', anello: 'cimeli', anello2: 'cimeli', bottone: 'cimeli', corda: 'zaino', fiasco: 'zaino', tappi: 'zaino', azzurro: 'cimeli', dado: 'cimeli', pelle2: 'zaino', striscia: 'cimeli', chiodo: 'cimeli', tenaglia: 'cimeli', martello: 'armi' },
   nemici: { fosso: { attacco: 18, vita: 25 }, sverre: { attacco: 16, vita: 14 }, cane: { attacco: 15, vita: 17 }, capo: { attacco: 18, vita: 21 }, rospo: { attacco: 9, vita: 18 }, ebbe: { attacco: 18, vita: 24 }, holm: { attacco: 17, vita: 22 }, lavandaia: { attacco: 18, vita: 28 } },

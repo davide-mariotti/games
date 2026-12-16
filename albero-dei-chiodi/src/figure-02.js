@@ -65,6 +65,7 @@ const TIRATORE = {
     colpo: { bacino: 8, busto: 30, testa: -10, barba: -24, bracciaA: -46, manoA: 20, bracciaB: -36, manoB: 10, gambaA: -24, gambaB: 22, x: 80, y: 4 },
     parata: { bacino: -4, busto: -2, testa: 14, barba: -6, bracciaA: -80, manoA: -50, bracciaB: -70, manoB: -40, gambaA: -8, gambaB: 10, x: -14, y: 2 },
     ferito: { bacino: -8, busto: -20, testa: -18, barba: 14, bracciaA: 24, manoA: 0, bracciaB: 34, manoB: 0, gambaA: -14, gambaB: 4, x: -34, y: 2 },
+    siede: { bacino: 0, busto: 10, testa: 22, barba: -16, bracciaA: -26, manoA: -30, bracciaB: -30, manoB: -34, gambaA: -80, gambaB: -76, x: 0, y: 92 },
     stanco: { bacino: 2, busto: 30, testa: 16, barba: -24, bracciaA: -20, manoA: 6, bracciaB: -24, manoB: 6, gambaA: -8, gambaB: 10, x: -4, y: 4 },
     terra: { bacino: -84, busto: -6, testa: -10, barba: 10, bracciaA: -30, manoA: 0, bracciaB: 20, manoB: 0, gambaA: 8, gambaB: -8, x: -46, y: 58 },
   },
@@ -128,5 +129,35 @@ const SENTINELLA = {
     ferito: { bacino: -8, busto: -20, testa: -16, collare: -4, bracciaA: 24, manoA: -10, bracciaB: 30, manoB: 0, gambaA: -14, gambaB: 4, x: -36, y: 2 },
     stanco: { bacino: 0, busto: 6, testa: 10, collare: 2, bracciaA: -4, manoA: 0, bracciaB: -6, manoB: 0, gambaA: -4, gambaB: 4, x: 0, y: 0 },
     terra: { bacino: -4, busto: 12, testa: 18, collare: 4, bracciaA: -20, manoA: -6, bracciaB: -24, manoB: -8, gambaA: -92, gambaB: 78, x: -20, y: 96 },
+  },
+};
+
+// Bianco e lungo, con la testa piccola: sta in piedi sui pugni chiusi, e il pollice lo tiene dentro. Addosso ha ancora la giacca
+const dita4 = (x, y, r) => pieno([0, 11, 22].map((d) => taglio(x + d, y, x + d + 2, y + 20, 2.4, 3)).join('') + taglio(x - 8, y + 1, x + 32, y - 2, 2.4, -4) + tondo(x + 7, y + 24, 8, 3.6, 8));
+const PUGNO = {
+  terra: 300, centro: 140, seme: 163,
+  pezzi: [
+    { id: 'gambaB', su: 'bacino', perno: [84, 188], disegno: (r) => pallida([[66, 178], [102, 178], [106, 222], [96, 252], [106, 284], [126, 299, S], [72, 300, S], [80, 254]], r) },
+    { id: 'bracciaB', su: 'busto', perno: [170, 96], disegno: (r) => pallida([[154, 84], [184, 86], [206, 132], [216, 188], [192, 196], [172, 142]], r) },
+    { id: 'manoB', su: 'bracciaB', perno: [204, 190], disegno: (r) => pallida([[192, 184], [216, 182], [228, 230], [234, 258], [248, 272], [246, 298, S], [210, 301, S], [204, 276], [212, 256], [200, 222]], r, 1) + dita4(216, 274, r) },
+    { id: 'gambaA', su: 'bacino', perno: [102, 190], disegno: (r) => pallida([[78, 176], [124, 176], [126, 224], [114, 256], [126, 286], [148, 299, S], [90, 300, S], [94, 254]], r) + pieno(tratteggio(88, 196, 98, 284, 7, 16, 5, 1.8, r)) },
+    { id: 'testa', su: 'busto', perno: [172, 80], disegno: (r) => pallida([[160, 86], [156, 58], [164, 40], [182, 33], [200, 41], [206, 54], [217, 63, S], [206, 69], [202, 80], [188, 92], [172, 96]], r, 0.8) + sagoma([[156, 66], [150, 44], [166, 24], [190, 22], [204, 36, S], [184, 40], [172, 50], [168, 70]], r, 1.6) + pieno(tondo(194, 55, 3.4, 3.4, 7) + taglio(186, 46, 202, 47, 2.2, -2) + taglio(192, 77, 204, 76, 2) + taglio(176, 62, 180, 72, 1.6, 4)) },
+    { id: 'busto', su: 'bacino', perno: [98, 192], disegno: (r) => pallida([[66, 208], [58, 166], [66, 124], [92, 88], [132, 66], [168, 70], [188, 90], [182, 124], [156, 150], [134, 182], [126, 210]], r, 1.8) + pieno(tratteggio(72, 160, 78, 202, 5, 16, 5, 1.8, r) + tratteggio(128, 150, 112, 196, 5, 14, 6, 1.6, r))
+      + sagoma([[78, 104], [106, 76], [144, 62], [174, 74], [182, 104], [160, 112, S], [150, 102, S], [138, 134, S], [120, 120, S], [106, 152, S], [90, 132, S], [72, 158, S], [68, 124]], r, 1.8) + segni(tratteggio(88, 104, 150, 76, 8, 10, 18, 1.6, r)) },
+    { id: 'bracciaA', su: 'busto', perno: [148, 100], disegno: (r) => pallida([[132, 90], [164, 88], [182, 134], [188, 192], [160, 200], [142, 146]], r) + sagoma([[128, 92], [146, 80], [168, 88], [180, 126], [170, 142, S], [162, 130, S], [152, 148, S], [138, 124]], r, 1.4) + segni(tratteggio(138, 98, 156, 126, 4, 16, 2, 1.5, r)) },
+    { id: 'manoA', su: 'bracciaA', perno: [174, 194], disegno: (r) => pallida([[159, 188], [188, 186], [200, 232], [206, 260], [222, 274], [220, 299, S], [180, 302, S], [174, 276], [182, 258], [168, 224]], r, 1) + pieno(tratteggio(170, 200, 190, 250, 6, 12, 3, 1.6, r)) + dita4(188, 275, r) },
+  ],
+  pose: {
+    fermo: { bacino: 0, busto: 0, testa: 0, bracciaA: 0, manoA: 0, bracciaB: 0, manoB: 0, gambaA: 0, gambaB: 0, x: 0, y: 0 },
+    cammina: { bacino: 0, busto: 2, testa: -4, bracciaA: 16, manoA: -8, bracciaB: -12, manoB: 6, gambaA: -18, gambaB: 14, x: 0, y: 2 },
+    piega: { bacino: 0, busto: 4, testa: 22, bracciaA: -4, manoA: 0, bracciaB: -4, manoB: 0, gambaA: 0, gambaB: 0, x: 0, y: 0 },
+    apre: { bacino: 0, busto: -26, testa: 14, bracciaA: 26, manoA: 0, bracciaB: -48, manoB: -14, gambaA: -2, gambaB: 2, x: 0, y: 0 },
+    seduto: { bacino: 0, busto: -6, testa: 22, bracciaA: -38, manoA: -26, bracciaB: -44, manoB: -30, gambaA: -80, gambaB: -76, x: 0, y: 92 },
+    carica: { bacino: -4, busto: -36, testa: 18, bracciaA: -136, manoA: -24, bracciaB: -150, manoB: -20, gambaA: -8, gambaB: 12, x: -26, y: 0 },
+    colpo: { bacino: 4, busto: 12, testa: -18, bracciaA: -52, manoA: 8, bracciaB: -30, manoB: -10, gambaA: -22, gambaB: 22, x: 76, y: 4 },
+    parata: { bacino: -2, busto: -18, testa: 10, bracciaA: -84, manoA: -66, bracciaB: -74, manoB: -70, gambaA: -6, gambaB: 8, x: -12, y: 0 },
+    ferito: { bacino: -8, busto: -26, testa: -20, bracciaA: 18, manoA: -12, bracciaB: -56, manoB: -10, gambaA: -14, gambaB: 4, x: -36, y: 2 },
+    stanco: { bacino: 0, busto: 8, testa: 20, bracciaA: -6, manoA: 0, bracciaB: -8, manoB: 0, gambaA: -4, gambaB: 4, x: 0, y: 0 },
+    terra: { bacino: -4, busto: 14, testa: 24, bracciaA: -22, manoA: -4, bracciaB: -26, manoB: -6, gambaA: -90, gambaB: 76, x: -20, y: 94 },
   },
 };

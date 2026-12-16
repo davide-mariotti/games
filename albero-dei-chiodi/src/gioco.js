@@ -142,14 +142,18 @@ const vassoio = () => `<button type="button" class="vassoio" aria-label="${esc(U
 // --- Copertina e personaggio ---
 function copertina() {
   stato = null; inizio = null; novita.clear(); document.body.classList.remove('fissa'); const p = carica(), nome = p?.stato.nome; scena('titolo'); if (LIBRO_N > 1) { seguito(p, nome); return; }
-  foglio(`<p class="occhiello">${esc(UI.sottotitolo)}</p><h1 tabindex="-1">${esc(UI.titolo)}</h1>${p ? bottone(metti(UI.riprendi, { nome }), /^\d/.test(p.stato.dove) ? p.stato.dove : '', 1) : ''}<label for="nome">${esc(UI.nome)}</label><input id="nome" maxlength="12" autocomplete="off" spellcheck="false" value="Halden"><p class="nota">${esc(UI.nomeAiuto)}</p>${bottone(UI.inizia)}${bottone(UI.senzaPrologo, '', 2, { nota: UI.senzaPrologoNota })}${p ? `<p class="nota">${esc(metti(UI.sostituisce, { nome }))}</p>` : ''}<button type="button" class="guarda regole">${esc(UI.regole)}</button>`);
+  foglio(`<p class="occhiello">${esc(UI.sottotitolo)}</p><h1 tabindex="-1">${esc(UI.titolo)}</h1>${alSeguito()}${p ? bottone(metti(UI.riprendi, { nome }), /^\d/.test(p.stato.dove) ? p.stato.dove : '', 1) : ''}<label for="nome">${esc(UI.nome)}</label><input id="nome" maxlength="12" autocomplete="off" spellcheck="false" value="Halden"><p class="nota">${esc(UI.nomeAiuto)}</p>${bottone(UI.inizia)}${bottone(UI.senzaPrologo, '', 2, { nota: UI.senzaPrologoNota })}${p ? `<p class="nota">${esc(metti(UI.sostituisce, { nome }))}</p>` : ''}<button type="button" class="guarda regole">${esc(UI.regole)}</button>`);
   $('#nome').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('.scelta[data-i="0"]').click(); }); $('.guarda').onclick = () => apriScheda('regole');
-  ascolta((i) => { if (i === 1) { ({ stato, inizio } = p); mostra(); } else creazione($('#nome').value.trim().slice(0, 12) || 'Halden', i === 2); });
+  ascolta((i) => { if (i === 3) location.href = LIBRO.dopo; else if (i === 1) { ({ stato, inizio } = p); mostra(); } else creazione($('#nome').value.trim().slice(0, 12) || 'Halden', i === 2); });
 }
+
+// La scheda messa da parte alla fine di un libro, se c'è
+const schedaDi = (n) => { try { return JSON.parse(localStorage.getItem(`chiodi_libro${n}`))?.stato; } catch { return null; /* finestra privata */ } };
+const alSeguito = () => (LIBRO.dopo && schedaDi(LIBRO_N) ? bottone(UI.alSeguito, '', 3) : '');
 
 // Dal secondo libro in poi si parte dalla scheda messa da parte alla fine di quello prima. Con ?prova nell'indirizzo, per chi collauda, da una scheda qualunque
 function seguito(p, nome) {
-  let prima = null; try { prima = JSON.parse(localStorage.getItem(`chiodi_libro${LIBRO_N - 1}`))?.stato; } catch { /* finestra privata */ }
+  let prima = schedaDi(LIBRO_N - 1);
   if (!prima && location.search === '?prova') prima = LIBRO.prova;
   foglio(`<p class="occhiello">${esc(UI.sottotitolo)}</p><h1 tabindex="-1">${esc(UI.titolo)}</h1>${p ? bottone(metti(UI.riprendi, { nome }), /^\d/.test(p.stato.dove) ? p.stato.dove : '', 1) : ''}${prima ? bottone(metti(UI.parti, prima), '', 0, { nota: UI.partiNota }) : `<p>${esc(UI.mancaPrima)}</p>${bottone(UI.vaiPrima, '', 2)}`}<button type="button" class="guarda regole">${esc(UI.regole)}</button>`);
   $('.guarda').onclick = () => apriScheda('regole');
@@ -381,7 +385,7 @@ async function prova(p, testa) {
 async function fine(s, testa, avvisi) {
   const n = s.capitolo; if (n) { foglio(testa + elenca(avvisi) + bottone(UI.capitoloDopo)); await premi(); stato.dove = `rapporto${n}`; salva(); mostra(); return; }
   if (s.fine === 'libro') testa = await epilogo(testa);
-  foglio(testa + elenca(avvisi) + bottone(UI.ricomincia) + bottone(UI.daCapo, '', 1)); if (await premi()) copertina(); else daCapo();
+  foglio(testa + elenca(avvisi) + (s.fine === 'libro' ? alSeguito() : '') + bottone(UI.ricomincia) + bottone(UI.daCapo, '', 1)); const i = await premi(); if (i === 3) location.href = LIBRO.dopo; else if (i) copertina(); else daCapo();
 }
 // Finito il libro: un talento in più, un po' di forza, e la scheda messa da parte per il prossimo. Si sceglie una volta sola
 async function epilogo(testa) {
