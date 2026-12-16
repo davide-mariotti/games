@@ -66,7 +66,7 @@ scheda.addEventListener('click', (e) => { if (e.target === scheda) { const q = s
 // Il disegno compare a pennellate: strisce del colore della pagina che si ritirano.
 function scena(nome, notte = true) {
   document.body.classList.toggle('giorno', !notte);
-  if (palco.dataset.scena === nome) return;
+  if (palco.dataset.scena === nome && !SCENE[nome].viva) return; // una scena viva si ridisegna: mostra quello che è appena cambiato
   palco.dataset.scena = nome;
   const r = caso(nome.length * 7 + 3); let velo = '';
   for (let i = 0; i < 13; i++) { const y = -30 + i * 52, p = [[-60, y, S], [1060, y + (r() - 0.5) * 26, S], [1090, y + 34, S], [1060, y + 66 + r() * 18, S], [-60, y + 64, S]]; velo += `<path style="animation-delay:${(r() * 0.42).toFixed(2)}s" d="${curva(irregolare(p, r, 12, 46))}"/>`; }

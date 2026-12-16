@@ -120,3 +120,32 @@ const EBBE = {
     terra: { bacino: -82, busto: -6, testa: -12, bracciaA: -30, manoA: -20, bracciaB: 30, manoB: 10, gambaA: 8, gambaB: -8, x: -56, y: 54 },
   },
 };
+
+// L'uomo nelle radici: lui resta seduto, si muove tutto il resto
+const radica = (lista, r, f = INK) => `<path ${f} ${BORDO} d="${lista.map((a) => taglio(...a)).join('')}"/>` + segni(lista.filter((a) => a[4] > 5).map(([a, b, c, d, w, q = 0]) => taglio(a + (c - a) * 0.2, b + (d - b) * 0.2 + w * 0.2, a + (c - a) * 0.7, b + (d - b) * 0.7, w * 0.14, q * 0.7)).join(''));
+const HOLM = {
+  terra: 300, centro: 130, seme: 131,
+  pezzi: [
+    { id: 'bracciaB', su: 'busto', perno: [84, 122], disegno: (r) => sagoma([[96, 104], [66, 108], [44, 134], [34, 170], [52, 180], [68, 152], [96, 140]], r, 1.6) },
+    { id: 'manoB', su: 'bracciaB', perno: [42, 172], disegno: (r) => radica([[44, 168, -20, 196, 9, 10], [44, 170, -8, 224, 9, 8], [44, 172, 14, 246, 9, 6], [46, 172, 44, 250, 8, -8], [40, 166, -24, 164, 8, -10]], r) },
+    { id: 'radici', su: 'bacino', perno: [130, 280], disegno: (r) => sagoma([[-30, 300, S], [10, 262], [50, 214], [90, 196], [170, 196], [214, 216], [250, 260], [300, 300, S]], r, 4) + radica([[60, 230, -60, 298, 16, 14], [80, 220, -20, 150, 13, -22], [200, 220, 300, 280, 16, -12], [190, 214, 268, 130, 13, 20], [110, 240, 40, 300, 14, 10], [160, 240, 236, 302, 14, -10]], r) + segni(tratteggio(30, 270, 230, 262, 12, 6, 24, 1.6, r)) },
+    { id: 'busto', su: 'bacino', perno: [132, 222], disegno: (r) => sagoma([[92, 92], [66, 108], [58, 142], [64, 184], [80, 232, S], [190, 232, S], [206, 182], [208, 140], [196, 108], [170, 92]], r, 2)
+      + segni(tratteggio(74, 128, 84, 216, 9, 16, 5, 1.6, r) + tratteggio(196, 130, 190, 216, 8, -14, 6, 1.5, r) + taglio(134, 132, 138, 226, 1.8, 4) + [150, 172, 194].map((y) => tondo(142, y, 2.6)).join(''))
+      // le radici che entrano dal colletto, e le sciarpe
+      + radica([[96, 104, 20, 60, 8, -14], [176, 104, 246, 56, 8, 14], [84, 190, 10, 130, 7, -12]], r)
+      + `<path ${CARTA} stroke="var(--ink)" stroke-width="2.4" d="${curva(irregolare([[92, 84, S], [176, 82, S], [186, 98], [172, 106], [136, 112], [96, 106], [84, 96]], r, 1.4))}${curva(irregolare([[90, 106], [136, 116], [180, 104], [188, 120], [140, 134], [86, 122]], r, 1.4))}${curva(irregolare([[160, 124, S], [184, 118, S], [194, 206, S], [168, 208, S]], r, 1.4))}"/>` + segni(tratteggio(98, 90, 172, 90, 9, 3, 12, 1.4, r) + tratteggio(94, 112, 178, 112, 10, 2, 12, 1.4, r) + tratteggio(168, 136, 184, 132, 3, 3, 64, 1.5, r) + [0, 1, 2, 3].map((i) => taglio(169 + i * 7, 206, 168 + i * 8, 218, 2)).join(''), INK) },
+    { id: 'testa', su: 'busto', perno: [134, 92], disegno: (r) => radica([[112, 34, 70, -34, 8, -14], [126, 26, 112, -46, 8, 8], [140, 26, 168, -36, 7, -10], [104, 46, 40, 14, 7, -10]], r) + `<g transform="translate(130 96) scale(.94)">${testaDi(r, { capelli: 'calvo', barba: 2, rughe: 1, occhi: 'bassi' })}</g>` + segni(taglio(118, 60, 108, 96, 1.6, 6) + taglio(146, 108, 150, 130, 1.4, 4)) },
+    { id: 'coperta', su: 'bacino', perno: [130, 280], disegno: (r) => `<path ${CARTA} stroke="var(--ink)" stroke-width="3" d="${curva(irregolare([[76, 222, S], [140, 214], [206, 222, S], [240, 262], [232, 296, S], [140, 300], [52, 296, S], [58, 254]], r, 2))}"/>` + segni(tratteggio(80, 236, 220, 238, 9, -6, 50, 1.6, r) + taglio(62, 256, 234, 258, 2.4, 6) + taglio(58, 280, 236, 282, 2.4, 6), INK) },
+    { id: 'bracciaA', su: 'busto', perno: [178, 124], disegno: (r) => sagoma([[158, 106], [192, 104], [212, 138], [222, 172], [204, 186], [182, 164], [166, 142]], r, 1.6) + segni(tratteggio(170, 118, 204, 170, 7, 15, 3, 1.6, r)) },
+    { id: 'manoA', su: 'bracciaA', perno: [212, 176], disegno: (r) => radica([[208, 174, 276, 150, 9, -8], [210, 176, 288, 172, 10, -8], [212, 178, 290, 196, 10, -6], [212, 180, 282, 222, 10, -4], [210, 180, 266, 244, 9, 4], [206, 180, 240, 250, 9, 8], [204, 170, 244, 128, 8, 8]], r) + sagoma([[200, 164], [222, 162], [236, 180], [226, 198], [204, 192]], r, 1.2) },
+  ],
+  pose: {
+    fermo: { bacino: 0, busto: 3, testa: 6, bracciaA: 14, manoA: 10, bracciaB: 4, manoB: -4, radici: 0, coperta: 0, x: 0, y: 0 },
+    carica: { bacino: -2, busto: -12, testa: 4, bracciaA: -128, manoA: -24, bracciaB: 40, manoB: 20, radici: -3, coperta: 2, x: -12, y: 0 },
+    colpo: { bacino: 3, busto: 22, testa: -8, bracciaA: -40, manoA: 26, bracciaB: -30, manoB: 10, radici: 4, coperta: -2, x: 70, y: 2 },
+    parata: { bacino: -2, busto: -4, testa: 10, bracciaA: -76, manoA: -50, bracciaB: 10, manoB: 0, radici: -2, coperta: 1, x: -10, y: 0 },
+    ferito: { bacino: -4, busto: -18, testa: -16, bracciaA: 40, manoA: 20, bracciaB: 30, manoB: 14, radici: -5, coperta: 2, x: -26, y: 2 },
+    stanco: { bacino: 0, busto: 14, testa: 22, bracciaA: 8, manoA: 18, bracciaB: -8, manoB: 0, radici: 1, coperta: 0, x: 0, y: 2 },
+    terra: { bacino: 2, busto: 30, testa: 34, bracciaA: 10, manoA: 34, bracciaB: -16, manoB: 10, radici: 4, coperta: -2, x: 6, y: 14 },
+  },
+};
